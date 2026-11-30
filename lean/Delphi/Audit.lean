@@ -16,6 +16,7 @@ import Delphi.Blueprint
 import Delphi.Thompson
 import Delphi.Turing
 import Delphi.CellGeometry
+import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
 
@@ -75,3 +76,10 @@ import Delphi.Constraints
 #print axioms Delphi.Turing.turing_instability_iff
 #print axioms Delphi.Turing.no_instability_of_equal_diffusivity
 #print axioms Delphi.Turing.witness
+#print axioms embeds_strongly_tri_quad
+#print axioms embeds_strongly_quad_hex
+#print axioms HP_quad_bounds_tri
+#print axioms HP_hex_bounds_quad
+#print axioms P_tri_lin_bound
+#print axioms P_rect_lin_bound
+#print axioms P_hex_lin_bound
