@@ -12,6 +12,7 @@ import Delphi.Thompson
 import Delphi.Turing
 import Delphi.CellGeometry
 import Delphi.Crystals
+import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
 import Delphi.Hygromorphs
