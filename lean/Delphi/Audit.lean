@@ -18,6 +18,7 @@ import Delphi.Turing
 import Delphi.CellGeometry
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
+import Delphi.BioelectricMemory
 
 #print axioms Delphi.NeutralChain.fixedBy_tendsto
 #print axioms Delphi.NeutralChain.fixedBy_sub_le
@@ -75,3 +76,10 @@ import Delphi.Constraints
 #print axioms Delphi.Turing.turing_instability_iff
 #print axioms Delphi.Turing.no_instability_of_equal_diffusivity
 #print axioms Delphi.Turing.witness
+#print axioms Delphi.BioelectricMemory.bistable_memory_law
+#print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_above
+#print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_below
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.cut_fragment_preserves_depol_memory
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_depol_basin_invariant
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_hyper_basin_invariant
+#print axioms Delphi.BioelectricMemory.bistableVmem_nonvacuous
