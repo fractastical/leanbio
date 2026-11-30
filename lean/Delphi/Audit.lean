@@ -19,6 +19,7 @@ import Delphi.CellGeometry
 import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
+import Delphi.BioelectricMemory
 
 #print axioms Delphi.NeutralChain.fixedBy_tendsto
 #print axioms Delphi.NeutralChain.fixedBy_sub_le
@@ -83,3 +84,10 @@ import Delphi.Constraints
 #print axioms P_tri_lin_bound
 #print axioms P_rect_lin_bound
 #print axioms P_hex_lin_bound
+#print axioms Delphi.BioelectricMemory.bistable_memory_law
+#print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_above
+#print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_below
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.cut_fragment_preserves_depol_memory
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_depol_basin_invariant
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_hyper_basin_invariant
+#print axioms Delphi.BioelectricMemory.bistableVmem_nonvacuous

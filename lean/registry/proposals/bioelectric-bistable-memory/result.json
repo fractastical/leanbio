@@ -1,0 +1,228 @@
+{
+  "law_id": "bioelectric-bistable-memory",
+  "status": "candidate",
+  "lawset": "1.6.0",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.BioelectricMemory.bistable_memory_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Delphi.BioelectricMemory.bistableVmem_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.BioelectricMemory.bistable_memory_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.BioelectricMemory.bistableVmem_nonvacuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.BioelectricMemory.bistableVmem_nonvacuous",
+      "statement": "theorem bistableVmem_nonvacuous : Nonempty BistableVmem",
+      "via": "names the declaration"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.6.0",
+      "peers": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "quantities": [
+        "V_depol",
+        "V_hyper",
+        "V_thresh",
+        "areaExponent",
+        "eta",
+        "finRatio",
+        "ionicConductance",
+        "massExponent",
+        "o2Delivery",
+        "oxycaloric",
+        "uptakeInAir",
+        "wingLoadingExponent"
+      ],
+      "outcome": "jointly consistent (witness constructed)",
+      "witness": [
+        "joint_0",
+        "joint_1"
+      ],
+      "contradicts": [],
+      "file_sha256": "f3a740470cbc5d976661f38b7211ae129d6f28c1c6b85040fb033689d639eac9",
+      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:47: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:58: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:47: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:58: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:130: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:141: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:200: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:211: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:268: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:279: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:130: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-8"
+    },
+    "bridge": {
+      "ok": true,
+      "forward": true,
+      "backward": true
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 5722,
+          "line": 96,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 5751,
+          "line": 97,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 5770,
+          "line": 98,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "bioelectric-bistable-memory",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction network",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/Delphi/BioelectricMemory.lean",
+      "theorem": "Delphi.BioelectricMemory.bistable_memory_law",
+      "structure": "Delphi.BioelectricMemory.BistableVmem",
+      "commit": "9b93b860db8095706480eca74e304aa961ab0c34",
+      "statement_sha256": "14c08bb0b5c305202647fe0f17d23e0e8133b262a560d1f7e44a54de02fefc76",
+      "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
+    },
+    "statement_en": "For a non-excitable cell with cubic bistable ionic restoring current I(V) = g*(V - V_hyper)*(V - V_thresh)*(V - V_depol) satisfying V_hyper < V_thresh < V_depol and g > 0 (named hypothesis BistableVmem): (1) V_hyper and V_depol are linearly stable (I' > 0) while V_thresh is linearly unstable (I' < 0); (2) no autonomous single-cell trajectory V'(t) = -I(V(t)) can cross V_thresh in either direction without external forcing; (3) in any n-cell gap-junction-coupled network with conductances G_ij >= 0, both uniform memory states remain exact equilibria after deleting any subset of edges or excising any tissue fragment, and by a discrete maximum principle any tissue state initialized wholly above (or wholly below) V_thresh remains trapped in that memory basin for all t >= t0.",
+    "hypotheses": [
+      {
+        "name": "Delphi.BioelectricMemory.BistableVmem",
+        "statement": "Single-cell membrane potential dynamics obey dV/dt = -g*(V - V_hyper)*(V - V_thresh)*(V - V_depol) with V_hyper < V_thresh < V_depol (mV) and g > 0 (nS/mV^2, unit capacitance absorbed into time).",
+        "unit": "mV; nS/mV^2",
+        "source": "Law & Levin (2015) Theor. Biol. Med. Model. 12:22, doi:10.1186/s12976-015-0019-9; Cervera, Manzanares & Mafe (2015) J. Phys. Chem. B 119(7):2968-2978, doi:10.1021/jp512900x (both verified via Crossref 2026-11-30; note that 10.1021/jp5124906 is invalid/404); Allen Discovery Center White Paper (2016) pp. 7-8, 10 (refs [56, 103])."
+      },
+      {
+        "name": "Delphi.BioelectricMemory.GapJunctionNetwork",
+        "statement": "Cells i, j in Fin n share BistableVmem kinetics and couple passively via nonnegative gap-junction conductances G_ij >= 0 (nS), giving dV_i/dt = -I_ion(V_i) + sum_j G_ij*(V_j - V_i).",
+        "unit": "nS",
+        "source": "Oviedo et al. (2010) Dev. Biol. 339(1):188-199, doi:10.1016/j.ydbio.2009.12.012; Cervera, Manzanares & Mafe (2015) doi:10.1021/jp512900x; Durant et al. (2017) Biophys. J. 112:2231-2243, doi:10.1016/j.bpj.2017.04.011 (all verified via Crossref 2026-11-30)."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "V_hyper": {
+          "min": -100,
+          "max": -40,
+          "unit": "mV"
+        },
+        "V_depol": {
+          "min": -40,
+          "max": 20,
+          "unit": "mV"
+        }
+      },
+      "basis": "Deterministic ODE model of non-excitable cells with a cubic N-shaped I-V characteristic and passive nonnegative resistive gap-junction coupling. Excludes stochastic channel noise, voltage-gated gap-junction rectification G(DeltaV), slow transcriptional remodeling, and finite-coupling spatial domain walls. Whether real somatic tissues instantiate these hypotheses is an empirical question."
+    },
+    "shared_scope": {
+      "atoms": [
+        "q.V_hyper < q.V_thresh",
+        "q.V_thresh < q.V_depol",
+        "0 < q.ionicConductance"
+      ],
+      "quantities": {
+        "V_hyper": {
+          "unit": "mV",
+          "description": "hyperpolarized resting membrane potential equilibrium"
+        },
+        "V_thresh": {
+          "unit": "mV",
+          "description": "unstable voltage separatrix separating hyperpolarized and depolarized memory basins"
+        },
+        "V_depol": {
+          "unit": "mV",
+          "description": "depolarized resting membrane potential equilibrium"
+        },
+        "ionicConductance": {
+          "unit": "nS/mV^2",
+          "description": "positive effective conductance scale factor in the cubic bistable ionic current"
+        }
+      },
+      "bridge": "bioelectric-bistable-memory: bridge_fwd/bridge_bwd (generated by propose.mjs)",
+      "witness_values": {
+        "V_hyper": "-65",
+        "V_thresh": "-42",
+        "V_depol": "-20",
+        "ionicConductance": "1"
+      }
+    },
+    "evidence": {
+      "sources": [
+        "doi:10.1186/s12976-015-0019-9",
+        "doi:10.1021/jp512900x",
+        "doi:10.1016/j.ydbio.2009.12.012",
+        "doi:10.1016/j.bpj.2017.04.011",
+        "doi:10.1038/s41567-019-0765-4"
+      ],
+      "observations": [
+        "Independent optogenetic engineering of bistable Kir2.1 + Nav1.5 + Cx43 mammalian monolayers confirmed bistable bioelectric domain walls in vitro (McNamara et al. 2020, Nature Physics, doi:10.1038/s41567-019-0765-4).",
+        "Breaking mutations verified against propose.mjs mutant check: (1) flipping h_lo: V_hyper < V_thresh to >= breaks physiological witness (-65 < -42) and ionicSlope_hyper_pos; (2) flipping h_hi: V_thresh < V_depol to >= breaks physiological witness (-42 < -20) and ionicSlope_depol_pos; (3) flipping hg: 0 < g to >= breaks physiological witness (0 < 1) and flips stability signs of all three equilibria."
+      ],
+      "note": "A machine-checked proof that bistable barrier retention and cut invariance follow from BistableVmem and GapJunctionNetwork. It does NOT prove that real planarian or vertebrate tissues obey cubic Vmem kinetics."
+    },
+    "sources": [
+      "doi:10.1186/s12976-015-0019-9",
+      "doi:10.1021/jp512900x",
+      "doi:10.1016/j.ydbio.2009.12.012"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.BioelectricMemory.bistableVmem_nonvacuous",
+      "statement": "theorem bistableVmem_nonvacuous : Nonempty BistableVmem",
+      "file": "lean/Delphi/BioelectricMemory.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cursor-session",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-11-30",
+        "change": "propose.mjs against lawset 1.6.0: candidate"
+      }
+    ],
+    "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
+  },
+  "checked_at": "2026-11-30T16:11:59.345Z"
+}
