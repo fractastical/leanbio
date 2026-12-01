@@ -1,0 +1,164 @@
+{
+  "law_id": "phyllotaxis-fibonacci-pairs",
+  "status": "candidate",
+  "lawset": "1.6.0",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Patterns.PhyllotaxisGate.fibonacci_pairs' does not depend on any axioms\n'Patterns.PhyllotaxisGate.fibonacci_pairs_consecutive' does not depend on any axioms\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Patterns.PhyllotaxisGate.fibonacci_pairs": [],
+        "Patterns.PhyllotaxisGate.fibonacci_pairs_consecutive": []
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Patterns.PhyllotaxisGate.fibonacci_pairs_consecutive",
+      "statement": "theorem fibonacci_pairs_consecutive : (1, 2) = (Nat.fib 2, Nat.fib 3) ∧ (2, 3) = (Nat.fib 3, Nat.fib 4) ∧ (3, 5) = (Nat.fib 4, Nat.fib 5) ∧ (5, 8) = (Nat.fib 5, Nat.fib 6) ∧ (8, 13) = (Nat.fib 6, Nat.fib 7)",
+      "via": "names the declaration"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.6.0",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 4299,
+          "line": 79,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4343,
+          "line": 79,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4391,
+          "line": 80,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4436,
+          "line": 80,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4485,
+          "line": 81,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "phyllotaxis-fibonacci-pairs",
+    "version": "1.0.0",
+    "kind": "physical",
+    "class": "theorem",
+    "status": "candidate",
+    "label": "At divergence 34/89 the two visible spirals are consecutive Fibonacci numbers, (1,2) up to (8,13)",
+    "level": "organ",
+    "lean_ref": {
+      "module": "lean/registry/proposals/phyllotaxis-fibonacci-pairs/law.lean",
+      "theorem": "Patterns.PhyllotaxisGate.fibonacci_pairs",
+      "structure": null,
+      "commit": "a6321f3d462b45fd7be93449071b96e152c3096c",
+      "statement_sha256": "7c9ed5f909a0f3f1bf389371ab1ba099f6a9ec7d628a8d78e4c5b6ad63b95b00",
+      "content_hash": "2d767b82447e61f8bf0746492c6c9cf1cdfb5a4bfcc7e4d81e4330b6c55ddece"
+    },
+    "statement_en": "On a cylinder, put point n at n times 34/89 of a turn round and n times the rise up. The pair of spirals the eye picks out is given by the two shortest vectors from a point to another point, one winding each way. With the rise at 1/8, 1/20, 1/50, 1/130 and 1/340 of the circumference that pair is (1,2), (2,3), (3,5), (5,8) and (8,13): consecutive Fibonacci numbers, climbing the series as the rise falls while the angle stays the same. A statement about this lattice at these five rises; it does not say which divergence a plant has, or why.",
+    "hypotheses": [
+      {
+        "name": "phyllotaxis-fibonacci-pairs#assumed-1",
+        "statement": "The lattice of Patterns.Phyllotaxis.Lattice: every point placed by one divergence p/q (in turns) and one rise a/b (in units of the circumference) on a cylinder of constant girth. A surface whose girth changes, such as a cone or a disc, is outside the statement."
+      },
+      {
+        "name": "phyllotaxis-fibonacci-pairs#assumed-2",
+        "statement": "'The pair the eye picks out' is defined as the shortest right-winding and the shortest left-winding lattice vector (Lattice.pair), searched up to order q. That this is what an observer counts on a plant is not part of the statement."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {},
+      "basis": "Exact integer arithmetic on one rational lattice; applies wherever the hypotheses in scope.assumed hold",
+      "kernelChecked": [
+        "For divergence 34/89 and rises 1/8, 1/20, 1/50, 1/130, 1/340: Lattice.pair = (1,2), (2,3), (3,5), (5,8), (8,13), by kernel evaluation (fibonacci_pairs).",
+        "Each of those pairs is (Nat.fib k, Nat.fib (k+1)) for k = 2..6 (fibonacci_pairs_consecutive). The statement has no hypotheses to satisfy; this companion is what is named as the witness."
+      ],
+      "assumed": [
+        "A cylinder lattice with one divergence and one rise.",
+        "Conspicuous pair defined as the two shortest opposed lattice vectors."
+      ],
+      "not_covered": [
+        "Any rise other than the five evaluated, and any divergence other than 34/89 (8/29 is evaluated separately in tThree_pairs and gives non-Fibonacci pairs).",
+        "A third spiral family: the order-21 family used by the phyllotaxis pavilion is computed in its build script, not in Lean."
+      ]
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "On Growth and Form (1917), chapter XIV (claims thompson1917-ch14-05 and thompson1917-ch14-09, as listed in lean/Patterns/out/phyllotaxis.json and lean/Patterns/PhyllotaxisGate.lean)"
+      ],
+      "observations": [],
+      "faithfulness": "not assessed"
+    },
+    "sources": [
+      "On Growth and Form (1917), chapter XIV (claims thompson1917-ch14-05, thompson1917-ch14-09)"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Patterns.PhyllotaxisGate.fibonacci_pairs_consecutive",
+      "statement": "theorem fibonacci_pairs_consecutive : (1, 2) = (Nat.fib 2, Nat.fib 3) ∧ (2, 3) = (Nat.fib 3, Nat.fib 4) ∧ (3, 5) = (Nat.fib 4, Nat.fib 5) ∧ (5, 8) = (Nat.fib 5, Nat.fib 6) ∧ (8, 13) = (Nat.fib 6, Nat.fib 7)",
+      "file": "lean/registry/proposals/phyllotaxis-fibonacci-pairs/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "renders-thread",
+      "kind": "agent",
+      "from": "registration of an existing Lean theorem (lean/Patterns/PhyllotaxisGate.lean) at the project lead's request on 2026-11-21, so that the rule the phyllotaxis pavilion is built on can be shown as a law of the registry; no Lean was written or changed"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-11-21",
+        "change": "propose.mjs against lawset 1.6.0: candidate"
+      }
+    ],
+    "content_hash": "2d767b82447e61f8bf0746492c6c9cf1cdfb5a4bfcc7e4d81e4330b6c55ddece"
+  },
+  "checked_at": "2026-11-21T13:02:37.591Z"
+}

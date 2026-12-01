@@ -43,13 +43,13 @@
   "shared_scope": null,
   "evidence": {
     "sources": [
-      "On Growth and Form (1917), chapter XVI (claim thompson1917-ch16-14; Lean port of ThompsonLaws.TwelvePentagons.pentagons_eq_twelve)"
+      "On Growth and Form (1917), chapter IX (claims thompson1917-ch09-07, thompson1917-ch09-14 and thompson1917-ch09-15: the Lean report claim-sources/thompson-growth-form/lean/reports/TwelvePentagons.json relates the theorem to these and marks each not-formalized; Lean port of ThompsonLaws.TwelvePentagons.pentagons_eq_twelve)"
     ],
     "observations": [],
     "faithfulness": "not assessed"
   },
   "sources": [
-    "On Growth and Form (1917), chapter XVI (claim thompson1917-ch16-14)"
+    "On Growth and Form (1917), chapter IX (claims thompson1917-ch09-07, thompson1917-ch09-14 and thompson1917-ch09-15, related to the theorem and not formalized by it)"
   ],
   "non_vacuity_witness": {
     "lean": "Delphi.CellGeometry.pentagons_eq_twelve_witness",
@@ -73,6 +73,11 @@
       "version": "1.0.0",
       "date": "2026-11-03",
       "change": "propose.mjs against lawset 1.6.0: candidate"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-21",
+      "change": "source citation corrected, no version change: chapter XVI and claim thompson1917-ch16-14 (“Fish vertebral processes are set at about 120° to one another for uniform stiffness”) replaced by chapter IX and the three claims the Lean report names (thompson1917-ch09-07, thompson1917-ch09-14 and thompson1917-ch09-15). Only sources and evidence.sources changed; both are outside the content hash, which is unchanged."
     }
   ],
   "content_hash": "cdd596d6bc7832b60c60d4b477999dc09e4ff4321224e2b8f37b3e51f8df0208"
