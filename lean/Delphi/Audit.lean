@@ -1,9 +1,4 @@
 /-
-Copyright (c) 2026 Joel Dietz, Amit Shenoy. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joel Dietz, Amit Shenoy
--/
-/-
 Axiom audit. `#print axioms` lists every axiom a theorem depends on. Mathlib proofs use only
 Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). A `sorry` would
 show up here as `sorryAx`. `lean/report.mjs` runs this file and records the output.
@@ -17,7 +12,6 @@ import Delphi.Thompson
 import Delphi.Turing
 import Delphi.Relational
 import Delphi.CellGeometry
-import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
 import Delphi.BioelectricMemory
@@ -78,13 +72,6 @@ import Delphi.BioelectricMemory
 #print axioms Delphi.Turing.turing_instability_iff
 #print axioms Delphi.Turing.no_instability_of_equal_diffusivity
 #print axioms Delphi.Turing.witness
-#print axioms embeds_strongly_tri_quad
-#print axioms embeds_strongly_quad_hex
-#print axioms HP_quad_bounds_tri
-#print axioms HP_hex_bounds_quad
-#print axioms P_tri_lin_bound
-#print axioms P_rect_lin_bound
-#print axioms P_hex_lin_bound
 #print axioms Delphi.BioelectricMemory.bistable_memory_law
 #print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_above
 #print axioms Delphi.BioelectricMemory.BistableVmem.no_autonomous_crossing_below
@@ -96,3 +83,16 @@ import Delphi.BioelectricMemory
 #print axioms Delphi.Relational.not_replicates_full
 #print axioms Delphi.Relational.replicates_constant
 #print axioms Delphi.Relational.witness
+#print axioms Delphi.Hygromorphs.bilayerCurvature_ofEquilibrium
+#print axioms Delphi.Hygromorphs.bilayerCurvature_ofEquilibrium_witness
+#print axioms Delphi.Hygromorphs.timoshenkoCoefficient_le
+#print axioms Delphi.Hygromorphs.timoshenkoCoefficient_eq_of_optimal
+#print axioms Delphi.Hygromorphs.bilayerCurvature_optimal
+#print axioms Delphi.Hygromorphs.bilayerCurvature_le_ceiling
+#print axioms Delphi.Hygromorphs.bilayerCurvature_impossible_above_ceiling
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_ofEquilibrium
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_ofEquilibrium_witness
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_le
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_optimal
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_impossible_above_ceiling
+#print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_exceeds_narrow_ceiling

@@ -4,6 +4,25 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Proposal & scope refinement note (2026-12-01, no law set change)
+
+Triggered by the CalculiX 2.24 finite-element comparison in `tracks/compare/bilayer/REPORT.md` (#333):
+
+- `bilayer-curvature` bumped `1.0.0 → 1.1.0` (`1.0.0` archived in `law-versions/bilayer-curvature@1.0.0.json`),
+  adding the explicit narrow-strip uniaxial plane-stress scope condition (`w ≪ h`; CalculiX width sweep gives
+  `+0.6%` at `w/h = 0.3`, `+6.5%` at `w/h = 1`, `1.300×` at `w/h = 100` for `ν = 0.3`) and porting the narrow-strip
+  modulus-independent ceiling and optimality theorems (`timoshenkoCoefficient_le`,
+  `timoshenkoCoefficient_eq_of_optimal`, `bilayerCurvature_optimal`, `bilayerCurvature_le_ceiling`,
+  `bilayerCurvature_impossible_above_ceiling`) into `lean/Delphi/Hygromorphs.lean`. Status remains `candidate`
+  (`approval: null`).
+- `bilayer-curvature-wide-strip` `1.0.0` (physical, `candidate`, `approval: null`) added via `propose.mjs --write`:
+  proves the wide-strip plane-strain equilibrium law (`ε_z = 0`, equal Poisson's ratio `−1 < ν < 1`),
+  `Delphi.Hygromorphs.bilayerCurvature_planeStrain_ofEquilibrium`, its exact ceiling `(3 (1 + ν) / (2 h)) Δε`
+  (`1.300×` narrow ceiling at `ν = 0.3`), optimality at `m² n = 1`, strict exceedance over the narrow-strip ceiling
+  for `ν > 0, Δε > 0`, and non-vacuity witness at `ν = 3/10`. All checker steps passed and 8 of 8 statement mutants
+  were rejected (`proposals/bilayer-curvature-wide-strip/result.json`). Linked to claim `hygromorph-bilayer-curvature`.
+  Mirrored symmetrically to `fractastical/leanbio`. Law set `1.8.1` is unchanged.
+
 ## Citation note (2026-11-21, no law set change)
 
 `twelve-pentagons` 1.0.0 cited the wrong source: "chapter XVI (claim thompson1917-ch16-14)", which is Thompson's
