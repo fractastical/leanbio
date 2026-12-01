@@ -1,0 +1,2522 @@
+{
+ "about": "Snapshot of the fields scripts/law-links/build.mjs uses from two public Delphi files. Written by `node scripts/law-links/build.mjs --refresh`; do not edit. `laws` is from the law graph; `claims` (label, data-test runs, dataset names) is from the data embedded in the claim graph page, for the claims the law graph joins to a law or a law file here declares.",
+ "law_graph": {
+  "url": "https://delphibio.org/laws/graph.json",
+  "retrieved_at": "2026-12-01T20:02:23Z",
+  "last_modified": "Tue, 01 Dec 2026 14:52:59 GMT",
+  "bytes": 544018,
+  "sha256": "7a16b997e4375f7ae00fc4bd384ee7f7361076b987dbfccf4a24e5bffe80856f",
+  "lawset": "1.8.1",
+  "source_fingerprint": "sha256:52b715ed7c74e777e20c5492c0825f556ed2645b6ffbef7aff4d0ca51460919a",
+  "laws": 77
+ },
+ "claim_page": {
+  "url": "https://delphibio.org/claim-graph.html",
+  "retrieved_at": "2026-12-01T20:02:23Z",
+  "available": true,
+  "last_modified": "Tue, 01 Dec 2026 14:53:00 GMT",
+  "bytes": 19434600,
+  "sha256": "b6290570de9d97e1fcb65fbb85572f7fd853e7bdc43dc39647e8a44a1d407409",
+  "built": "2026-12-01 13:02",
+  "claims_on_page": 4691
+ },
+ "laws": [
+  {
+   "law_id": "E1",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Isometry fails within a species",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "E2",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "The fitted mass exponent lies in [2.90, 3.02]",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "E3",
+   "version": "2.1.0",
+   "status": "accepted",
+   "label": "Efficiency and O2 delivery lie in the ranges the cited sources support (widened after measured zebrafish)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "E4",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Gills do not ventilate in air",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "E5",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "The observed pectoral/SL range",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "E6",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "\"required for\" is never propagated down part_of",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "E7",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "A lever lethal before the scoring stage cannot produce the phenotype",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Danio rerio",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "E8",
+   "version": "1.0.0",
+   "status": "retired",
+   "label": "A part cannot appear before its precursor",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Danio rerio",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "aerobic-power-bound",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "Sustained mechanical power is bounded by oxygen delivery (Fick) times efficiency",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "altitude-coupling",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Demand rises and supply falls with height together, so the flyable heights reach down to the ground",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "aspect-ratio-induced-drag",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Induced drag falls with wing aspect ratio (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "bee-cell-rhombic-closure",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "The bee's cell has least surface when its closing rhombi satisfy cos θ = 1/√3",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-11",
+     "label": "The bee’s cell is a hexagonal prism capped by rhombic-dodecahedral facets",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-11",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-11/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0,
+     "data_kind": "none"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "bilayer-curvature",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Bilayer curvature: a bonded two-layer strip bends in proportion to the strain mismatch between its layers (Timoshenko)",
+   "claims": [
+    {
+     "id": "hygromorph-bilayer-curvature",
+     "label": "Bilayer curvature from differential swelling (Timoshenko)",
+     "via": "declared",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "hygromorph-bilayer-curvature",
+     "path": "test-data/claim-tests/plant-hygromorph-mechanics/hygromorph-bilayer-curvature/result.json",
+     "verdict": "supports",
+     "confidence": 0.4,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "bioelectric-bistable-memory",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction network",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "blueprint-well-formedness",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "An emitted anatomical blueprint graph is well-formed under its own rules",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "bragg-cubic-ratio",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Bragg's law on a cubic lattice: the (100), (110), (111) glancing angles have sines in the ratio 1 : √2 : √3",
+   "claims": [
+    {
+     "id": "bragg1913s-01",
+     "label": "Reflection from lattice planes satisfies n lambda = 2 d sin theta (Bragg's law)",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    },
+    {
+     "id": "bragg1915-01",
+     "label": "The spacing of the (100) planes of rock salt is 2.81 x 10^-8 cm",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "bragg1915-06",
+     "label": "Calcite's (100) rhombohedral spacing is 3.07 x 10^-8 cm from the palladium line at 5.35 degrees",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "bragg1915-01",
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-01/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "physical"
+    },
+    {
+     "claim_id": "bragg1915-06",
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-06/result.json",
+     "verdict": "supports",
+     "confidence": 0.85,
+     "data_kind": "physical"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "crystallographic-restriction",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "The crystallographic restriction: a lattice has only 1-, 2-, 3-, 4- or 6-fold rotation axes",
+   "claims": [
+    {
+     "id": "bravais1850-01",
+     "label": "A lattice can only have two-, three-, four- or six-fold symmetry axes",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    },
+    {
+     "id": "thompson1917-ch09-17",
+     "label": "Regular dodecahedral radiolarian shells cannot arise by crystal-like space partitioning",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "development-growth-asymptote",
+   "version": "1.2.0",
+   "status": "candidate",
+   "label": "A von Bertalanffy grower stays strictly below its asymptotic length, and K alone sets the shape",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "disc-flying-fish-fin-ratio-gap",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Flying fish pectoral/SL >= 0.406 > other beloniforms (machine-proposed)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Beloniformes",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "disc-heterurus-mass-exponent",
+   "version": "1.0.0",
+   "status": "contested",
+   "label": "C. heterurus mass exponent 0.48-1.48 (machine-proposed, contested)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "disc-measured-wing-loading-band",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Measured flying-fish wing loading 37-46 N/m^2 (machine-proposed)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "disc-pectoral-length-allometry",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Flying-fish pectoral length scales as SL^1.02-1.10 (machine-proposed)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Exocoetidae",
+     "resolved": true,
+     "accepted_name": "Exocoetidae",
+     "rank": "family",
+     "datasets_total": 7,
+     "datasets": [
+      {
+       "id": "gbif-backbone-taxonomy-2026-10-31",
+       "label": "GBIF Backbone Taxonomy: name matches for 92 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+       "doi": "10.15468/39omei"
+      },
+      {
+       "id": "gbif-occurrences-exocoetidae-2026-10-31",
+       "label": "GBIF occurrence records for Exocoetidae (taxonKey 2968), count retrieved 2026-10-31",
+       "identifier": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+       "doi": null
+      },
+      {
+       "id": "ncbi-taxonomy-2026-10-31",
+       "label": "NCBI Taxonomy: taxid lookups for 91 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.ncbi.nlm.nih.gov/taxonomy",
+       "doi": "10.1093/database/baaa062"
+      },
+      {
+       "id": "pbdb-occurrence-counts-2026-10-31",
+       "label": "Paleobiology Database fossil occurrence counts for slice taxa (data service 1.2), retrieved 2026-10-31",
+       "identifier": "https://paleobiodb.org/",
+       "doi": null
+      },
+      {
+       "id": "wikidata-taxon-items-2026-10-31",
+       "label": "Wikidata taxon items for 93 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.wikidata.org/",
+       "doi": null
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "worms-aphia-records-2026-10-31",
+       "label": "World Register of Marine Species: AphiaRecordsByName lookups for 85 slice taxa, retrieved 2026-10-31",
+       "identifier": "https://www.marinespecies.org/",
+       "doi": "10.14284/170"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "elastic-similarity",
+   "version": "2.0.0",
+   "status": "candidate",
+   "label": "Elastic similarity: diameter proportional to length^(3/2) and mass to diameter^2 * length give diameter proportional to mass^(3/8)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "favored-fixation-lower-bound",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Fixation is at least i/M when selection does not oppose the mutant",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "fick-principle",
+   "version": "1.3.0",
+   "status": "accepted",
+   "label": "Fick principle: aerobic supply is at most eta E Q (Ca - Cv)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "fin-length-ratio",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Fin length over body length (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "fisher-ftns",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Fisher's fundamental theorem of natural selection (partial-change form)",
+   "claims": [
+    {
+     "id": "fisher-ftns",
+     "label": "Fisher's fundamental theorem of natural selection (partial-change form)",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "fisher-kpp-speed",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Fisher-KPP: c^2 = 4sD is the minimum of the linear speed relation, attained at one decay rate",
+   "claims": [
+    {
+     "id": "fisher-kpp-speed",
+     "label": "Fisher-KPP wave of advance of an advantageous gene",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "fisher-sex-ratio",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "No sex allocation is uninvadable unless investment in the two sexes is equal",
+   "claims": [
+    {
+     "id": "fisher-sex-ratio",
+     "label": "Fisher's principle of equal investment in the sexes",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    },
+    {
+     "id": "hamilton-lmc",
+     "label": "Local mate competition sex ratio",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "fisher-sex-ratio",
+     "path": "test-data/claim-tests/math-bio-claims/fisher-sex-ratio/result.json",
+     "verdict": "mixed",
+     "confidence": 0.85,
+     "data_kind": "biological"
+    },
+    {
+     "claim_id": "hamilton-lmc",
+     "path": "test-data/claim-tests/math-bio-claims/hamilton-lmc/result.json",
+     "verdict": "inconclusive",
+     "confidence": 1,
+     "data_kind": "none"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "flight-allometry-law",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "General allometry: measured exponents compose (W = a L^b)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "flight-climb-glide-law",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Climb from excess power and the range of a steady glide",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "gene-regulatory-dynamics",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Gene regulatory dynamics (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "genotype-developmental-ordering",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "No structure develops from a precursor that appears later than it does",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Danio rerio",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "genotype-genetic-code",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "A claimed amino-acid change is impossible below the code distance",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "genotype-pleiotropy-closure",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "An edit to a gene must be shown changing every node the map links that gene to",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Danio rerio",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "genotype-substitution-time",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "The time N independent substitutions need lies between N/(M mu) and N/mu",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "gill-o2-uptake",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Gill O2 uptake sets arterial O2 (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "haldane-cost-of-selection",
+   "version": "1.0.0",
+   "status": "contested",
+   "label": "From Haldane's cost accounting (a hypothesis, not proved here): N substitutions need at least c N / e generations",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "hamilton-rule",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Hamilton's rule: the sign of the change in a social trait is the sign of rb - c",
+   "claims": [
+    {
+     "id": "hamilton-rule",
+     "label": "Hamilton's rule",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "hamilton-rule",
+     "path": "test-data/claim-tests/math-bio-claims/hamilton-rule/overnight-hamiltons-moran/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0.99,
+     "data_kind": "computational"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "hexagon-of-120",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "A straight-walled cell whose every corner is 120 degrees has six sides",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-09",
+     "label": "Cylinders or spheres pressed into full surface contact form hexagons",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-09",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-09/pupal-wing-timelapse/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "hexagonal-lattice-density",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Equal discs on the hexagonal lattice fill π/(2√3) of the plane, more than the square lattice's π/4",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-08",
+     "label": "Hexagons are regular only where cells are equal in size and forces uniform",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-08",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/result.json",
+     "verdict": "mixed",
+     "confidence": 0.6,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "hexagonal-on-average",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "In a trivalent closed lattice the mean number of sides per face is 6 - 12/F",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-08",
+     "label": "Hexagons are regular only where cells are equal in size and forces uniform",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "thompson1917-ch07-10",
+     "label": "Close-packed corallites of varying size are on average hexagonal",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-08",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/result.json",
+     "verdict": "mixed",
+     "confidence": 0.6,
+     "data_kind": "biological"
+    },
+    {
+     "claim_id": "thompson1917-ch07-10",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-10/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "kimura-fixation-probability",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Kimura fixation probability of a mutant allele",
+   "claims": [
+    {
+     "id": "kimura-fixation-probability",
+     "label": "Kimura fixation probability of a mutant allele",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "kimura-fixation-probability",
+     "path": "test-data/claim-tests/math-bio-claims/kimura-fixation-probability/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "kimura-heterozygosity",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Neutral equilibrium heterozygosity rises strictly with Ne times mu",
+   "claims": [
+    {
+     "id": "kimura-heterozygosity",
+     "label": "Neutral equilibrium heterozygosity (Kimura-Crow)",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "kimura-heterozygosity",
+     "path": "test-data/claim-tests/math-bio-claims/kimura-heterozygosity/result.json",
+     "verdict": "refutes",
+     "confidence": 0.9,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "kimura-substitution-rate",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Neutral substitution rate equals the mutation rate",
+   "claims": [
+    {
+     "id": "kimura-substitution-rate",
+     "label": "Neutral substitution rate equals the mutation rate",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "maynardsmith-hawk-dove",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Hawk-Dove: the escalation probability p*C = V is invaded from neither side and costs the population",
+   "claims": [
+    {
+     "id": "maynardsmith-hawk-dove",
+     "label": "Hawk-Dove mixed ESS",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "maynardsmith-hitchhiking",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Genetic hitchhiking: a sweep's reduction of linked variation grows as c/s falls",
+   "claims": [
+    {
+     "id": "maynardsmith-hitchhiking",
+     "label": "Genetic hitchhiking (selective sweep)",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "maynardsmith-hitchhiking",
+     "path": "test-data/claim-tests/math-bio-claims/maynardsmith-hitchhiking/result.json",
+     "verdict": "supports",
+     "confidence": 0.85,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "maynardsmith-twofold-cost",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Twofold cost of sex",
+   "claims": [
+    {
+     "id": "maynardsmith-twofold-cost",
+     "label": "Twofold cost of sex",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "muscle-power-premise",
+   "version": "1.0.0",
+   "status": "retired",
+   "label": "Thompson's muscle-power premise P = f p M (retired)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-current",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "No holding station in a current above U_crit or the aerobic drag bound",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-depth-cap",
+   "version": "1.0.0",
+   "status": "contested",
+   "label": "No teleost below about 8200 m (osmolyte cap; contested)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-energy-balance",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Intake below (R + Act) / (a (1 - s)) means mass loss",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-isa-vmin",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Minimum flight speed rises with altitude (ISA troposphere)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-pressure",
+   "version": "2.0.0",
+   "status": "candidate",
+   "label": "Boyle's law: a closed swim bladder shrinks with depth (pressure p0 + rho g d)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-thermal",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "No sustained power outside the thermal window; Q10 bound inside",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "perturb-wind-glide",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Glide ground range in wind is at most h (L/D)max (1 + w/u)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "phyllotaxis-fibonacci-pairs",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "At divergence 34/89 the two visible spirals are consecutive Fibonacci numbers, (1,2) up to (8,13)",
+   "claims": [
+    {
+     "id": "thompson1917-ch14-05",
+     "label": "Parastichy numbers change when the structure varies greatly in size",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "thompson1917-ch14-09",
+     "label": "Which parastichies are conspicuous depends on leaf proportions, not on divergence",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch14-05",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch14-05/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "physiology-laplace",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Laplace wall stress: pressure in a thin-walled vessel is limited by wall strength, thickness and radius",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "physiology-q10",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Q10 temperature scaling: the ratio between two temperatures is Q10 raised to their difference over ten",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "plateau-tetrahedral-angle",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Plateau's second rule: four equal-tension walls meet at arccos(-1/3), about 109.5 degrees",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-11",
+     "label": "The bee’s cell is a hexagonal prism capped by rhombic-dodecahedral facets",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-11",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-11/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0,
+     "data_kind": "none"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "plateau-triple-junction-120",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Plateau's first rule: three equal-tension walls meet at 120 degrees",
+   "claims": [
+    {
+     "id": "thompson1917-ch07-04",
+     "label": "Tissue cell walls meet three at a time at 120°, regardless of cell size",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch07-04",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-04/eye-bank-hexagonality/result.json",
+     "verdict": "mixed",
+     "confidence": 0.55,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "rosen-replication-condition",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Rosen's replication condition: replication in an (M,R)-system exists iff evaluation is one-to-one on the repairs",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "scaling-area-law",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "Area law and wing loading under isometry (R2, R3)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "scaling-bending-law",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Bending strength of an isometric member via the section modulus (R9)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "scaling-strength-law",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "Strength scales as L^2: the missing half of Galileo's square-cube argument (R7)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "taxiing-thrust",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Taxiing thrust on the water surface (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "test-loop-only-density-sanity",
+   "version": "1.0.0",
+   "status": "retired",
+   "label": "TEST-LOOP-ONLY: a teleost design's bulk density is at most a million times water",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Teleostei",
+     "resolved": true,
+     "accepted_name": "Teleostei",
+     "rank": "infraclass",
+     "datasets_total": 3,
+     "datasets": [
+      {
+       "id": "anage-build-15",
+       "label": "AnAge: The Animal Ageing and Longevity Database, build 15 (released 2023-07-03)",
+       "identifier": "https://genomics.senescence.info/species/",
+       "doi": "10.1093/nar/gkx1042"
+      },
+      {
+       "id": "fishbase-v25-04",
+       "label": "FishBase version 04/2025 (species and families tables, rOpenSci/rfishbase parquet mirror)",
+       "identifier": "https://www.fishbase.se/",
+       "doi": null
+      },
+      {
+       "id": "pbdb-occurrences-teleostei-2026-10-31",
+       "label": "Paleobiology Database fossil occurrences for Teleostei (count retrieved 2026-10-31)",
+       "identifier": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+       "doi": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "law_id": "tetrahedral-bond-angle",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "The tetrahedral angle: any two bonds of the diamond lattice meet with cosine exactly -1/3",
+   "claims": [
+    {
+     "id": "bragg1915-03",
+     "label": "In diamond each carbon atom is surrounded tetrahedrally by four others on two interpenetrating face-centred lattices",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "lean"
+    },
+    {
+     "id": "thompson1917-ch09-10",
+     "label": "Triradiate spicules form at three-cell junctions with rays at 120°, four-rayed at ~109°",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "bragg1915-03",
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-03/result.json",
+     "verdict": "supports",
+     "confidence": 0.95,
+     "data_kind": "physical"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "thompson1917-ch02-06",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Power needed for flight grows as length^3.5 while muscle power grows as length^3",
+   "claims": [
+    {
+     "id": "thompson1917-ch02-06",
+     "label": "Power needed for flight grows as length^3.5 while muscle power grows as length^3",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "thompson1917-ch02-07",
+   "version": "1.0.0",
+   "status": "accepted",
+   "label": "Ostrich and moa have passed the size at which muscular flight is possible",
+   "claims": [
+    {
+     "id": "thompson1917-ch02-07",
+     "label": "Ostrich and moa have passed the size at which muscular flight is possible",
+     "via": "same-id",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "thompson1917-ch02-10",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "Speed varies as the square root of linear size in swimming, flight and walking",
+   "claims": [
+    {
+     "id": "thompson1917-ch02-10",
+     "label": "Speed varies as the square root of linear size in swimming, flight and walking",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "thompson1917-ch03-07",
+   "version": "1.1.0",
+   "status": "accepted",
+   "label": "Weight tends to vary as the cube of linear dimensions during growth",
+   "claims": [
+    {
+     "id": "thompson1917-ch03-07",
+     "label": "Weight tends to vary as the cube of linear dimensions during growth",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "thompson1917-ch03-07",
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch03-07/result.json",
+     "verdict": "mixed",
+     "confidence": 0.75,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "turing-ddi",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Diffusion-driven instability exists, and equal diffusivities cannot produce it",
+   "claims": [
+    {
+     "id": "turing-ddi",
+     "label": "Turing diffusion-driven instability",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "turing-ddi-linear-condition",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Turing's condition for diffusion-driven instability (two species, linear)",
+   "claims": [
+    {
+     "id": "turing-ddi",
+     "label": "Turing diffusion-driven instability",
+     "via": "mentioned",
+     "status": "proved",
+     "proof": "literature"
+    },
+    {
+     "id": "turing-morphogen-hypothesis",
+     "label": "Reaction-diffusion of morphogens accounts for biological pattern",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "turing-wavelength",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Turing onset wavenumber is fixed by diffusivities and det J alone, and scales as 1/m",
+   "claims": [
+    {
+     "id": "turing-wavelength",
+     "label": "Turing wavelength selection",
+     "via": "same-id",
+     "status": "proved",
+     "proof": "literature"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "turing-wavelength",
+     "path": "test-data/claim-tests/math-bio-claims/turing-wavelength/schnakenberg-1d/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "computational"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "twelve-pentagons",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "A trivalent closed lattice of pentagons and hexagons has exactly twelve pentagons",
+   "claims": [
+    {
+     "id": "thompson1917-ch09-07",
+     "label": "Cell-sized skeletal elements are shaped by molecular forces, large ones by mechanics",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "thompson1917-ch09-14",
+     "label": "Hexagonal lattice shells form as silica collects in grooves between surface vesicles",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "thompson1917-ch09-15",
+     "label": "Lattice-shell form is independent of the material, being moulded on vesicles",
+     "via": "mentioned",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "walking-pendulum-speed",
+   "version": "1.0.0",
+   "status": "proposed",
+   "label": "Walking speed as a pendulum (not formalised)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  }
+ ],
+ "claims": {
+  "bragg1913s-01": {
+   "label": "Reflection from lattice planes satisfies n lambda = 2 d sin theta (Bragg's law)",
+   "runs": []
+  },
+  "bragg1915-01": {
+   "label": "The spacing of the (100) planes of rock salt is 2.81 x 10^-8 cm",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-01/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "physical",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Crystallography Open Database (COD) search API and CIF files"
+     ]
+    }
+   ]
+  },
+  "bragg1915-03": {
+   "label": "In diamond each carbon atom is surrounded tetrahedrally by four others on two interpenetrating face-centred lattices",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-03/result.json",
+     "verdict": "supports",
+     "confidence": 0.95,
+     "data_kind": "physical",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Crystallography Open Database (COD) search API and CIF files"
+     ]
+    }
+   ]
+  },
+  "bragg1915-06": {
+   "label": "Calcite's (100) rhombohedral spacing is 3.07 x 10^-8 cm from the palladium line at 5.35 degrees",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/crystals-and-form/bragg1915-06/result.json",
+     "verdict": "supports",
+     "confidence": 0.85,
+     "data_kind": "physical",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Crystallography Open Database (COD) search API and CIF files"
+     ]
+    }
+   ]
+  },
+  "bravais1850-01": {
+   "label": "A lattice can only have two-, three-, four- or six-fold symmetry axes",
+   "runs": []
+  },
+  "fisher-ftns": {
+   "label": "Fisher's fundamental theorem of natural selection (partial-change form)",
+   "runs": []
+  },
+  "fisher-kpp-speed": {
+   "label": "Fisher-KPP wave of advance of an advantageous gene",
+   "runs": []
+  },
+  "fisher-sex-ratio": {
+   "label": "Fisher's principle of equal investment in the sexes",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/fisher-sex-ratio/result.json",
+     "verdict": "mixed",
+     "confidence": 0.85,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "caveated",
+     "datasets": [
+      "United Nations World Population Prospects 2024, Demographic Indicators, medium variant (CSV)"
+     ]
+    }
+   ]
+  },
+  "hamilton-lmc": {
+   "label": "Local mate competition sex ratio",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/hamilton-lmc/result.json",
+     "verdict": "inconclusive",
+     "confidence": 1,
+     "data_kind": "none",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Cook et al. (2015) 'DNA methylation and sex allocation in the parasitoid wasp Nasonia vitripennis', Dryad data (DryadData.xlsx, 33.5 KB)"
+     ]
+    }
+   ]
+  },
+  "hamilton-rule": {
+   "label": "Hamilton's rule",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/hamilton-rule/overnight-hamiltons-moran/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0.99,
+     "data_kind": "computational",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": []
+    }
+   ]
+  },
+  "hygromorph-bilayer-curvature": {
+   "label": "Bilayer curvature from differential swelling (Timoshenko)",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/plant-hygromorph-mechanics/hygromorph-bilayer-curvature/result.json",
+     "verdict": "supports",
+     "confidence": 0.4,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Quan, Pirosa, Yang, Ritchie & Meyers 2021, 'Hydration-induced reversible deformation of the pine cone', Acta Biomaterialia 128:370-383 (article PDF and supplementary material)",
+      "Reyssat & Mahadevan 2009, 'Hygromorphs: from pine cones to biomimetic bilayers', J. R. Soc. Interface 6:951-957",
+      "Dawson, Vincent & Rocca 1997, 'How pine cones open', Nature 390:668"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/plant-hygromorph-mechanics/hygromorph-bilayer-curvature/marom-crosscheck-01/result.json",
+     "verdict": "supports",
+     "confidence": 0.95,
+     "data_kind": "computational",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "lamm-mit/CategoryTheoryDesign gh_scripts (code of Marom, Tibbits, Zardini & Buehler 2026, JMPS 106780)"
+     ]
+    }
+   ]
+  },
+  "kimura-fixation-probability": {
+   "label": "Kimura fixation probability of a mutant allele",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/kimura-fixation-probability/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Buri (1956) 'Gene frequency in small populations of mutant Drosophila': allele-count distribution of bw75 in 107 replicate populations of 16 flies over 19 generations, as transcribed in the CRAN package popgenr 0.2 (object 'fly')"
+     ]
+    }
+   ]
+  },
+  "kimura-heterozygosity": {
+   "label": "Neutral equilibrium heterozygosity (Kimura-Crow)",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/kimura-heterozygosity/result.json",
+     "verdict": "refutes",
+     "confidence": 0.9,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "caveated",
+     "datasets": [
+      "Buffalo (2021) 'Why do species get a thin slice of pi?' combined species table: pairwise nucleotide diversity (collated from Leffler et al. 2012, Romiguier et al. 2014, Corbett-Detig et al. 2015) and census population size estimates (range x density model) for 300 metazoan species"
+     ]
+    }
+   ]
+  },
+  "kimura-substitution-rate": {
+   "label": "Neutral substitution rate equals the mutation rate",
+   "runs": []
+  },
+  "maynardsmith-hawk-dove": {
+   "label": "Hawk-Dove mixed ESS",
+   "runs": []
+  },
+  "maynardsmith-hitchhiking": {
+   "label": "Genetic hitchhiking (selective sweep)",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/maynardsmith-hitchhiking/result.json",
+     "verdict": "supports",
+     "confidence": 0.85,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "caveated",
+     "datasets": [
+      "1000 Genomes Project Phase 3 integrated variant call set, chromosome 22 (release 20130502, 2504 samples, GRCh37)",
+      "HapMap Phase II LD-based recombination map lifted to GRCh37 (NCBI HapMap FTP, 2011-01 release)"
+     ]
+    }
+   ]
+  },
+  "maynardsmith-twofold-cost": {
+   "label": "Twofold cost of sex",
+   "runs": []
+  },
+  "thompson1917-ch02-06": {
+   "label": "Power needed for flight grows as length^3.5 while muscle power grows as length^3",
+   "runs": []
+  },
+  "thompson1917-ch02-07": {
+   "label": "Ostrich and moa have passed the size at which muscular flight is possible",
+   "runs": []
+  },
+  "thompson1917-ch02-10": {
+   "label": "Speed varies as the square root of linear size in swimming, flight and walking",
+   "runs": []
+  },
+  "thompson1917-ch03-07": {
+   "label": "Weight tends to vary as the cube of linear dimensions during growth",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch03-07/result.json",
+     "verdict": "mixed",
+     "confidence": 0.75,
+     "data_kind": "biological",
+     "prereg_status": "unverified",
+     "faithfulness_status": "faithful",
+     "datasets": [
+      "NHANES Demographic Variables and Sample Weights (DEMO), cycles 2007-2008 to 2017-2018",
+      "NHANES Body Measures (BMX), cycles 2007-2008 to 2017-2018"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch03-07--delphi-claims/result.json",
+     "verdict": "supports",
+     "confidence": 0.85,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "caveated",
+     "datasets": [
+      "US National Health and Nutrition Examination Survey (NHANES) 2013-2014, 2015-2016 and 2017-2018: Body Measures (BMX) and Demographics (DEMO) files"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch03-07/overnight-metabolic-network/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0.99,
+     "data_kind": "computational",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": []
+    }
+   ]
+  },
+  "thompson1917-ch07-04": {
+   "label": "Tissue cell walls meet three at a time at 120°, regardless of cell size",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-04/eye-bank-hexagonality/result.json",
+     "verdict": "mixed",
+     "confidence": 0.55,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Measurements of ex vivo human corneal endothelium using Voronoi segmentation (Brookes, University of Auckland / New Zealand National Eye Bank, 2017)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-04/result.json",
+     "verdict": "mixed",
+     "confidence": 0.6,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Morphology of human corneal endothelium in situ.jpg (Wikimedia Commons)",
+      "Drosophila eye 1000x - SEM MUSE.tif (Wikimedia Commons)",
+      "Physcomitrella patens (a, 144649-481016) 6961.JPG (Wikimedia Commons)",
+      "Epidermis of Festuca arundinacea.jpg (Wikimedia Commons)",
+      "Aloe vera Cells, 150X.jpg (Wikimedia Commons)"
+     ]
+    }
+   ]
+  },
+  "thompson1917-ch07-08": {
+   "label": "Hexagons are regular only where cells are equal in size and forces uniform",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/result.json",
+     "verdict": "mixed",
+     "confidence": 0.6,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Data from: Human retinal pigment epithelium: in vivo cell morphometry, multispectral autofluorescence, and relationship to cone mosaic (Granger, Zhang, Liu, Morgan, Rossi, Williams 2018, Invest Ophthalmol Vis Sci 59:5705-5716)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/pupal-wing-vein-intervein/result.json",
+     "verdict": "refutes",
+     "confidence": 0.6,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "TissueMiner example datasets WT_1, WT_2, WT_3: the three wild-type E-cadherin-GFP Drosophila pupal wing time-lapses of Etournay et al. 2015 (eLife 4:e07090), as TissueMiner SQLite databases with the authors' frame-200 region-of-interest polygons (Etournay et al. 2016, eLife 5:e14334)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/wing-disc-timelapse/result.json",
+     "verdict": "refutes",
+     "confidence": 0.55,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Timelapse imaging, boundary segmentation, and cell tracking data from cultured proliferating Drosophila wing disc epithelia (Dye et al.; data of Dye et al. 2017 Development and Dye et al. 2021 eLife; MPI-CBG Dresden)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-08/cellpose-multi-tissue/result.json",
+     "verdict": "supports",
+     "confidence": 0.5,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Morphology of human corneal endothelium in situ.jpg (Wikimedia Commons)",
+      "Drosophila eye 1000x - SEM MUSE.tif (Wikimedia Commons)",
+      "Physcomitrella patens (a, 144649-481016) 6961.JPG (Wikimedia Commons)",
+      "Epidermis of Festuca arundinacea.jpg (Wikimedia Commons)",
+      "Aloe vera Cells, 150X.jpg (Wikimedia Commons)"
+     ]
+    }
+   ]
+  },
+  "thompson1917-ch07-09": {
+   "label": "Cylinders or spheres pressed into full surface contact form hexagons",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-09/pupal-wing-timelapse/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "TissueMiner example datasets WT_1, WT_2, WT_3: the three wild-type E-cadherin-GFP Drosophila pupal wing time-lapses of Etournay et al. 2015 (eLife 4:e07090), segmented with TissueAnalyzer and tracked, as TissueMiner SQLite databases (Etournay et al. 2016, eLife 5:e14334)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-09/result.json",
+     "verdict": "mixed",
+     "confidence": 0.75,
+     "data_kind": "biological",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Timelapse imaging, boundary segmentation, and cell tracking data from cultured proliferating Drosophila wing disc epithelia (Dye et al.; data of Dye et al. 2017 Development and Dye et al. 2021 eLife; MPI-CBG Dresden)"
+     ]
+    }
+   ]
+  },
+  "thompson1917-ch07-10": {
+   "label": "Close-packed corallites of varying size are on average hexagonal",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-10/result.json",
+     "verdict": "supports",
+     "confidence": 0.8,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Morphology of human corneal endothelium in situ.jpg (Wikimedia Commons)",
+      "Drosophila eye 1000x - SEM MUSE.tif (Wikimedia Commons)",
+      "Physcomitrella patens (a, 144649-481016) 6961.JPG (Wikimedia Commons)",
+      "Epidermis of Festuca arundinacea.jpg (Wikimedia Commons)",
+      "Aloe vera Cells, 150X.jpg (Wikimedia Commons)"
+     ]
+    },
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-10/lewis-law-timelapse/result.json",
+     "verdict": "mixed",
+     "confidence": 0.6,
+     "data_kind": "biological",
+     "prereg_status": "violated",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Timelapse imaging, boundary segmentation, and cell tracking data from cultured proliferating Drosophila wing disc epithelia (Dye et al.; MPI-CBG Dresden)",
+      "TissueMiner example datasets WT_1, WT_2, WT_3: the three wild-type E-cadherin-GFP Drosophila pupal wing time-lapses of Etournay et al. 2015 (eLife 4:e07090), as TissueMiner SQLite databases with the authors' frame-200 region-of-interest polygons (Etournay et al. 2016, eLife 5:e14334)"
+     ]
+    }
+   ]
+  },
+  "thompson1917-ch07-11": {
+   "label": "The bee’s cell is a hexagonal prism capped by rhombic-dodecahedral facets",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch07-11/result.json",
+     "verdict": "inconclusive",
+     "confidence": 0,
+     "data_kind": "none",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": []
+    }
+   ]
+  },
+  "thompson1917-ch09-07": {
+   "label": "Cell-sized skeletal elements are shaped by molecular forces, large ones by mechanics",
+   "runs": []
+  },
+  "thompson1917-ch09-10": {
+   "label": "Triradiate spicules form at three-cell junctions with rays at 120°, four-rayed at ~109°",
+   "runs": []
+  },
+  "thompson1917-ch09-14": {
+   "label": "Hexagonal lattice shells form as silica collects in grooves between surface vesicles",
+   "runs": []
+  },
+  "thompson1917-ch09-15": {
+   "label": "Lattice-shell form is independent of the material, being moulded on vesicles",
+   "runs": []
+  },
+  "thompson1917-ch09-17": {
+   "label": "Regular dodecahedral radiolarian shells cannot arise by crystal-like space partitioning",
+   "runs": []
+  },
+  "thompson1917-ch14-05": {
+   "label": "Parastichy numbers change when the structure varies greatly in size",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/thompson-growth-form/thompson1917-ch14-05/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "biological",
+     "prereg_status": "verified",
+     "faithfulness_status": "unassessed",
+     "datasets": [
+      "Data from: Novel Fibonacci and non-Fibonacci structure in the sunflower: results of a citizen science experiment (Turing's Sunflowers)"
+     ]
+    }
+   ]
+  },
+  "thompson1917-ch14-09": {
+   "label": "Which parastichies are conspicuous depends on leaf proportions, not on divergence",
+   "runs": []
+  },
+  "turing-ddi": {
+   "label": "Turing diffusion-driven instability",
+   "runs": []
+  },
+  "turing-morphogen-hypothesis": {
+   "label": "Reaction-diffusion of morphogens accounts for biological pattern",
+   "runs": []
+  },
+  "turing-wavelength": {
+   "label": "Turing wavelength selection",
+   "runs": [
+    {
+     "path": "test-data/claim-tests/math-bio-claims/turing-wavelength/schnakenberg-1d/result.json",
+     "verdict": "supports",
+     "confidence": 0.9,
+     "data_kind": "computational",
+     "prereg_status": "unverified",
+     "faithfulness_status": "unassessed",
+     "datasets": []
+    }
+   ]
+  }
+ }
+}
