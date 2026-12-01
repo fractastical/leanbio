@@ -1,0 +1,92 @@
+{
+  "law_id": "bilayer-curvature",
+  "version": "1.0.0",
+  "kind": "physical",
+  "class": "theorem",
+  "status": "candidate",
+  "label": "Bilayer curvature: a bonded two-layer strip bends in proportion to the strain mismatch between its layers (Timoshenko)",
+  "level": "tissue",
+  "lean_ref": {
+    "module": "lean/Delphi/Hygromorphs.lean",
+    "theorem": "Delphi.Hygromorphs.bilayerCurvature_ofEquilibrium",
+    "structure": null,
+    "commit": "4dfd63eae63c2f687855b87ff2b086819be76fcd",
+    "statement_sha256": "a2627159597cb74d346744a8b7efbf9ad02a8740e83aa5ab8a51a6072d97b83f",
+    "content_hash": "568cfe16ab5224f5c0d8b7b9379bd5d4496c63b6c6ed4c22f9a0bcfd6e84ece3"
+  },
+  "statement_en": "A slender strip made of two bonded elastic layers that change length by different amounts takes one curvature: Timoshenko's coefficient, fixed by the total thickness, the thickness ratio and the modulus ratio of the layers, times the strain mismatch. For equal thicknesses and moduli the curvature is 3/2 times the mismatch divided by the thickness. The layer that lengthens more ends up on the convex side.",
+  "hypotheses": [
+    {
+      "name": "bilayer-curvature#assumed-1",
+      "statement": "Linear elasticity, small strains and Euler-Bernoulli kinematics: plane sections, a slender strip that bends in one direction only. A wide strip that also curves across its width is outside the law."
+    },
+    {
+      "name": "bilayer-curvature#assumed-2",
+      "statement": "The layers are perfectly bonded and each carries one uniform strain. A graded interface, a moisture or temperature gradient through a layer, and creep are outside the law."
+    },
+    {
+      "name": "bilayer-curvature#assumed-3",
+      "statement": "Static equilibrium with no external force or moment on the strip: the axial forces in the layers cancel and their couple balances the layers' bending moments."
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {},
+    "basis": "a theorem about a model of a two-layer elastic strip; it applies wherever a strip is such a bilayer and accepts the hypotheses in scope.assumed. The source of the strain mismatch (heat, humidity, growth) does not enter.",
+    "kernelChecked": [
+      "Exact: force balance, moment balance about the interface and strain compatibility at the interface, with positive thicknesses and moduli, give kappa = bilayerCurvature (h1 + h2) (h1 / h2) (E1 / E2) (eps1 - eps2) (bilayerCurvature_ofEquilibrium).",
+      "Equal thicknesses and moduli: kappa = (3/2) * mismatch / h (bilayerCurvature_symmetric).",
+      "The curvature is linear in the mismatch, zero without one, and has its sign for positive thickness and ratios (bilayerCurvature_linear, bilayerCurvature_zero, bilayerCurvature_sign).",
+      "Non-vacuity: unit layers of unit modulus with mismatch 4/3 and axial forces -1/6 and 1/6 meet the three conditions with curvature 1 (bilayerCurvature_ofEquilibrium_witness)."
+    ],
+    "assumed": [
+      "Linear elasticity, small strains, Euler-Bernoulli kinematics, a slender strip.",
+      "Perfect bonding and one uniform strain per layer.",
+      "Static equilibrium with no external load."
+    ]
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "Timoshenko, Analysis of Bi-Metal Thermostats, J. Opt. Soc. Am. 11, 233 (1925), doi:10.1364/JOSA.11.000233",
+      "Reyssat and Mahadevan, Hygromorphs: from pine cones to biomimetic bilayers, J. R. Soc. Interface (2009), doi:10.1098/rsif.2009.0184 (claim hygromorph-bilayer-curvature; Lean port of ThompsonLaws.Hygromorphs.bilayerCurvature_ofEquilibrium)"
+    ],
+    "observations": [],
+    "faithfulness": "not assessed"
+  },
+  "sources": [
+    "Timoshenko (1925), doi:10.1364/JOSA.11.000233",
+    "Reyssat and Mahadevan (2009), doi:10.1098/rsif.2009.0184 (claim hygromorph-bilayer-curvature)"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.Hygromorphs.bilayerCurvature_ofEquilibrium_witness",
+    "statement": "theorem bilayerCurvature_ofEquilibrium_witness : ∃ h₁ h₂ E₁ E₂ ε₁ ε₂ P₁ P₂ κ : ℝ, 0 < h₁ ∧ 0 < h₂ ∧ 0 < E₁ ∧ 0 < E₂ ∧ κ ≠ 0 ∧ P₁ + P₂ = 0 ∧ P₁ * (h₁ + h₂) / 2 + κ * (E₁ * h₁ ^ 3 / 12 + E₂ * h₂ ^ 3 / 12) = 0 ∧ ε₁ + P₁ / (E₁ * h₁) - κ * h₁ / 2 = ε₂ + P₂ / (E₂ * h₂) + κ * h₂ / 2",
+    "file": "lean/Delphi/Hygromorphs.lean"
+  },
+  "constraints": [],
+  "claims": [
+    "hygromorph-bilayer-curvature"
+  ],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "materials-scout",
+    "kind": "agent",
+    "from": "port of the Lean-checked claim hygromorph-bilayer-curvature (claim-sources/thompson-growth-form/lean/ThompsonLaws/Hygromorphs.lean) into the registry, approved by the project lead on Nov 13 after decisions/materials-applications found the law missing from lean_laws_list"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-13",
+      "change": "propose.mjs against lawset 1.6.0: candidate"
+    }
+  ],
+  "content_hash": "568cfe16ab5224f5c0d8b7b9379bd5d4496c63b6c6ed4c22f9a0bcfd6e84ece3"
+}

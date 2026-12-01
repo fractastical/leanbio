@@ -1,0 +1,97 @@
+{
+  "law_id": "bilayer-curvature-wide-strip",
+  "version": "1.0.0",
+  "kind": "physical",
+  "class": "theorem",
+  "status": "candidate",
+  "label": "Wide-strip bilayer curvature: plane-strain restraint multiplies Timoshenko curvature and its ceiling by (1 + ν)",
+  "level": "tissue",
+  "lean_ref": {
+    "module": "lean/Delphi/Hygromorphs.lean",
+    "theorem": "Delphi.Hygromorphs.bilayerCurvature_planeStrain_ofEquilibrium",
+    "structure": null,
+    "commit": "19d5d85fa7ba5cddb97aa1590de246b03e2d2e9d",
+    "statement_sha256": "519c0159e2830de1c983ffd577c26cb2c1e6c987a5181e28d7630199445e18d6",
+    "content_hash": "fa6a4680b15473f1a6cd3ce4334f4262cc8bd084502291b223982ca2764e5255"
+  },
+  "statement_en": "A wide two-layer elastic strip held flat across its width (plane strain, ε_z = 0, w ≫ h) whose layers share Poisson's ratio ν (−1 < ν < 1) takes curvature (1 + ν) times Timoshenko's narrow-strip formula. Its modulus-independent ceiling is (3 (1 + ν) / (2 h)) Δε, attained at m² n = 1, which strictly exceeds the narrow-strip ceiling 3 Δε / (2 h) whenever ν > 0 and Δε > 0 (by 1.300× at ν = 0.3).",
+  "hypotheses": [
+    {
+      "name": "bilayer-curvature-wide-strip#assumed-1",
+      "statement": "Linear elasticity, small strains, Euler–Bernoulli kinematics, and plane strain across the width (ε_z = 0, w ≫ h): transverse expansion or contraction is fully restrained. Narrow strips (w ≪ h, plane stress) obey bilayer-curvature instead; intermediate aspect ratios (0.3 ≲ w / h ≲ 10) transition smoothly between the two limits."
+    },
+    {
+      "name": "bilayer-curvature-wide-strip#assumed-2",
+      "statement": "Both bonded layers share the same Poisson's ratio ν with −1 < ν < 1 (for isotropic linear elasticity typically 0 ≤ ν < 1/2), so the effective plane-strain modulus ratio E₁' / E₂' = (E₁ / (1 − ν²)) / (E₂ / (1 − ν²)) equals E₁ / E₂. Layers with unequal Poisson's ratios are outside this closed form."
+    },
+    {
+      "name": "bilayer-curvature-wide-strip#assumed-3",
+      "statement": "Perfect bonding, uniform isotropic eigenstrain per layer, and static equilibrium with no external axial force or bending moment."
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {
+      "width_over_thickness": "wide strip (w ≫ h, plane strain ε_z = 0); CalculiX 2.24 FE width sweep reaches 1.290× narrow ceiling at w/h = 10 and 1.300× at w/h = 100 for ν = 0.3",
+      "poisson_ratio": "-1 < ν < 1 (equal in both layers)"
+    },
+    "basis": "a theorem about a plane-strain Euler–Bernoulli model of a wide bonded two-layer elastic plate with shared Poisson's ratio ν. Discovered empirically by CalculiX 2.24 FE comparison against the narrow-strip ceiling (tracks/compare/bilayer/REPORT.md, 2026-12-01) and proved from plane-strain equilibrium in Delphi.Hygromorphs.",
+    "kernelChecked": [
+      "Exact plane-strain equilibrium: force balance, plane-strain moment balance with Eᵢ' = Eᵢ / (1 − ν²), and interface strain compatibility with effective eigenstrain (1 + ν) εᵢ uniquely give κ = (1 + ν) * bilayerCurvature (h₁ + h₂) (h₁ / h₂) (E₁ / E₂) (ε₁ − ε₂) (bilayerCurvature_planeStrain_ofEquilibrium).",
+      "Wide-strip modulus-independent ceiling: for all h, m, n > 0, −1 < ν, 0 ≤ Δε, planeStrainBilayerCurvature h m n ν Δε ≤ (3 * (1 + ν) / (2 * h)) * Δε, attained at m² n = 1, and impossible to exceed (bilayerCurvature_planeStrain_le, bilayerCurvature_planeStrain_optimal, bilayerCurvature_planeStrain_impossible_above_ceiling).",
+      "Strict exceedance of narrow-strip ceiling: for ν > 0, Δε > 0, and m² n = 1, planeStrainBilayerCurvature strictly exceeds 3 Δε / (2 h) (bilayerCurvature_planeStrain_exceeds_narrow_ceiling).",
+      "Non-vacuity: unit layers of unit modulus with ν = 3/10 (0.3), mismatch 4/3, and axial forces ∓5/21 meet plane-strain equilibrium with curvature 13/10 = 1.300 (bilayerCurvature_planeStrain_ofEquilibrium_witness)."
+    ],
+    "assumed": [
+      "Linear elasticity, small strains, Euler–Bernoulli kinematics, and plane strain across the width (ε_z = 0, w ≫ h).",
+      "Equal Poisson's ratio ν ∈ (−1, 1) in both layers.",
+      "Perfect bonding, uniform isotropic eigenstrain per layer, and static equilibrium with no external load."
+    ]
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "Timoshenko, Analysis of Bi-Metal Thermostats, J. Opt. Soc. Am. 11, 233 (1925), doi:10.1364/JOSA.11.000233",
+      "Reyssat and Mahadevan, Hygromorphs: from pine cones to biomimetic bilayers, J. R. Soc. Interface (2009), doi:10.1098/rsif.2009.0184 (claim hygromorph-bilayer-curvature)",
+      "tracks/compare/bilayer/REPORT.md (2026-12-01): CalculiX 2.24 FE comparison across 25 wide-strip designs at ν = 0.3 confirming κ_wide / κ_narrow = 1.300 = 1 + ν to seven digits and 13/25 designs exceeding the narrow-strip ceiling"
+    ],
+    "observations": [],
+    "faithfulness": "not assessed"
+  },
+  "sources": [
+    "Timoshenko (1925), doi:10.1364/JOSA.11.000233",
+    "Reyssat and Mahadevan (2009), doi:10.1098/rsif.2009.0184 (claim hygromorph-bilayer-curvature)",
+    "tracks/compare/bilayer/REPORT.md (CalculiX 2.24 wide-strip FE comparison, 2026-12-01)"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.Hygromorphs.bilayerCurvature_planeStrain_ofEquilibrium_witness",
+    "statement": "theorem bilayerCurvature_planeStrain_ofEquilibrium_witness : ∃ h₁ h₂ E₁ E₂ ν ε₁ ε₂ P₁ P₂ κ : ℝ, 0 < h₁ ∧ 0 < h₂ ∧ 0 < E₁ ∧ 0 < E₂ ∧ -1 < ν ∧ ν < 1 ∧ κ ≠ 0 ∧ P₁ + P₂ = 0 ∧ P₁ * (h₁ + h₂) / 2 + κ * ((E₁ / (1 - ν ^ 2)) * h₁ ^ 3 / 12 + (E₂ / (1 - ν ^ 2)) * h₂ ^ 3 / 12) = 0 ∧ (1 + ν) * ε₁ + (1 - ν ^ 2) * P₁ / (E₁ * h₁) - κ * h₁ / 2 = (1 + ν) * ε₂ + (1 - ν ^ 2) * P₂ / (E₂ * h₂) + κ * h₂ / 2",
+    "file": "lean/Delphi/Hygromorphs.lean"
+  },
+  "constraints": [],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "formalizer",
+    "kind": "agent",
+    "from": "plane-strain proof closing the wide-strip ceiling conjecture surfaced by CalculiX 2.24 FE comparison in tracks/compare/bilayer/REPORT.md (#333)"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "change": "propose.mjs against lawset 1.8.1: candidate"
+    }
+  ],
+  "content_hash": "fa6a4680b15473f1a6cd3ce4334f4262cc8bd084502291b223982ca2764e5255",
+  "claims": [
+    "hygromorph-bilayer-curvature"
+  ]
+}
