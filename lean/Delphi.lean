@@ -13,5 +13,8 @@ import Delphi.Turing
 import Delphi.Relational
 import Delphi.CellGeometry
 import Delphi.Crystals
+import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
+import Delphi.Hygromorphs
+import Delphi.BioelectricMemory

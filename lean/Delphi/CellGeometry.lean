@@ -10,7 +10,8 @@ and hexagonal packing
 Thompson, *On Growth and Form* (1917), chapters V, VII and VIII, and Plateau's rules for soap films
 (1873). The first four results are ports of the Lean-checked Thompson claims in
 `claim-sources/thompson-growth-form/lean/ThompsonLaws/Cells.lean` and `TwelvePentagons.lean`
-(claims thompson1917-ch07-04, -06, -09, -11 and ch16-14); the junction theorems are stated for any
+(claims thompson1917-ch07-04, -06, -09 and -11; the twelve-pentagons theorem is related to chapter IX's
+claims thompson1917-ch09-07, -14 and -15, which it does not formalize); the junction theorems are stated for any
 real inner-product space, so they also cover films meeting along a line in three dimensions. The
 last three are new: Plateau's second rule (four films meet at the tetrahedral angle), the Euler
 bookkeeping behind "hexagonal on average" (thompson1917-ch07-08 and -10, an `identity`-kind claim), and

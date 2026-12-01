@@ -4,6 +4,28 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Citation note (2026-11-21, no law set change)
+
+`twelve-pentagons` 1.0.0 cited the wrong source: "chapter XVI (claim thompson1917-ch16-14)", which is Thompson's
+claim about fish vertebral processes set at 120°. Its `sources` and `evidence.sources` now cite chapter IX and
+the three claims that the Lean report of the original module
+(`claim-sources/thompson-growth-form/lean/reports/TwelvePentagons.json`) relates the theorem to:
+thompson1917-ch09-07, -14 and -15. The report marks all three `not-formalized`, so they are cited in the prose
+(join route `mentioned` on `docs/laws/`) and no `claims` array was added. The same two strings were corrected in
+`proposals/twelve-pentagons/meta.json`; `result.json` there is the record of the Nov 3 run and still carries the
+old text. The header comment of `lean/Delphi/CellGeometry.lean` was corrected to match (a comment only: no
+statement changed; the module's file hash moved and its pin status is ok). Both fields are outside the content
+hash: version, hash and status are unchanged, and 1.6.0 is unchanged. Not mirrored to fractastical/leanbio.
+
+## Proposal note (2026-11-13, no law set change)
+
+`bilayer-curvature` 1.0.0 (physical, candidate) added to `laws/` by `propose.mjs --write`: Timoshenko's
+bilayer curvature, `Delphi.Hygromorphs.bilayerCurvature_ofEquilibrium`, ported unchanged from
+`claim-sources/thompson-growth-form/lean/ThompsonLaws/Hygromorphs.lean`. All checker steps passed and 8 of 8
+statement mutants were rejected (`proposals/bilayer-curvature/result.json`). It is linked to the claim
+`hygromorph-bilayer-curvature` through `claims`. It is not accepted (`approval: null`), maps to no constraint,
+and is in no law set: 1.6.0 is unchanged. It has not been mirrored to fractastical/leanbio.
+
 ## Checker note (2026-11-02, propose.mjs mutants)
 
 `propose.mjs` now flips bare `=` to `≠` in a proposal's statement as well as the order relations (its header
