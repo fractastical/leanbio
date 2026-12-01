@@ -47,6 +47,75 @@ theorem bilayerCurvature_symmetric (h Δε : ℝ) (hh : h ≠ 0) :
   field_simp
   ring
 
+/-- AM–GM step underlying the Timoshenko ceiling: for `m, n > 0`,
+`2m ≤ m³ n + 1 / (m n)` (the product of the two right-hand terms is `m²`). -/
+theorem amgm_step (m n : ℝ) (hm : 0 < m) (hn : 0 < n) :
+    2 * m ≤ m ^ 3 * n + 1 / (m * n) := by
+  have hmn : 0 < m * n := mul_pos hm hn
+  have ha : 0 < m ^ 3 * n := mul_pos (pow_pos hm 3) hn
+  have hb : 0 < 1 / (m * n) := one_div_pos.mpr hmn
+  have hprod : m ^ 3 * n * (1 / (m * n)) = m ^ 2 := by field_simp
+  by_contra hcon
+  rw [not_le] at hcon
+  have hpos : 0 < m ^ 3 * n + 1 / (m * n) := add_pos ha hb
+  have h1 : 0 < 2 * m - (m ^ 3 * n + 1 / (m * n)) := by linarith
+  have h2 : 0 < 2 * m + (m ^ 3 * n + 1 / (m * n)) := by linarith
+  nlinarith [mul_pos h1 h2, sq_nonneg (m ^ 3 * n - 1 / (m * n)), hprod]
+
+/-- Timoshenko ceiling: for any positive thickness `h`, thickness ratio `m`, and modulus ratio `n`,
+`timoshenkoCoefficient h m n ≤ 3 / (2 * h)` independently of `m` and `n`. -/
+theorem timoshenkoCoefficient_le (h m n : ℝ) (hh : 0 < h) (hm : 0 < m) (hn : 0 < n) :
+    timoshenkoCoefficient h m n ≤ 3 / (2 * h) := by
+  unfold timoshenkoCoefficient
+  have hmn : 0 < m * n := mul_pos hm hn
+  have hden : 0 < 3 * (1 + m) ^ 2 + (1 + m * n) * (m ^ 2 + 1 / (m * n)) := by
+    have : 0 < (1 + m) ^ 2 := by positivity
+    have : 0 < (1 + m * n) * (m ^ 2 + 1 / (m * n)) := by positivity
+    linarith
+  have hexp : (1 + m * n) * (m ^ 2 + 1 / (m * n)) = m ^ 2 + 1 / (m * n) + m ^ 3 * n + 1 := by
+    field_simp
+    ring
+  have hge : 4 * (1 + m) ^ 2 ≤ 3 * (1 + m) ^ 2 + (1 + m * n) * (m ^ 2 + 1 / (m * n)) := by
+    rw [hexp]; nlinarith [amgm_step m n hm hn]
+  rw [div_le_iff₀ hden]
+  calc 1 / h * (6 * (1 + m) ^ 2) = 3 / (2 * h) * (4 * (1 + m) ^ 2) := by ring
+    _ ≤ 3 / (2 * h) * (3 * (1 + m) ^ 2 + (1 + m * n) * (m ^ 2 + 1 / (m * n))) :=
+        mul_le_mul_of_nonneg_left hge (by positivity)
+
+/-- The Timoshenko ceiling `3 / (2 * h)` is attained whenever `m² n = 1` (optimal thickness ratio
+`m = n^(-1/2)`). -/
+theorem timoshenkoCoefficient_eq_of_optimal (h m n : ℝ) (hh : 0 < h) (hm : 0 < m) (hn : 0 < n)
+    (hopt : m ^ 2 * n = 1) :
+    timoshenkoCoefficient h m n = 3 / (2 * h) := by
+  unfold timoshenkoCoefficient
+  have hmn : 0 < m * n := mul_pos hm hn
+  have hn' : n = 1 / m ^ 2 := by field_simp at hopt ⊢; nlinarith [hopt]
+  subst hn'
+  field_simp
+  ring
+
+/-- At the optimal thickness ratio `m² n = 1`, curvature depends only on mismatch and thickness:
+`κ = (3/2) Δε / h`, independent of the modulus ratio `n`. -/
+theorem bilayerCurvature_optimal (h m n Δε : ℝ) (hh : 0 < h) (hm : 0 < m) (hn : 0 < n)
+    (hopt : m ^ 2 * n = 1) :
+    bilayerCurvature h m n Δε = 3 / 2 * Δε / h := by
+  unfold bilayerCurvature
+  rw [timoshenkoCoefficient_eq_of_optimal h m n hh hm hn hopt]
+  field_simp
+
+/-- Design elimination rule: any claimed curvature exceeding `(3/2) Δε / h` cannot be achieved by
+any positive thickness ratio `m` or modulus ratio `n`. -/
+theorem bilayer_rules_out (h m n Δε κ_claimed : ℝ) (hh : 0 < h) (hm : 0 < m) (hn : 0 < n)
+    (hΔ : 0 < Δε) (hclaim : 3 / 2 * Δε / h < κ_claimed) :
+    bilayerCurvature h m n Δε < κ_claimed := by
+  have hle : timoshenkoCoefficient h m n ≤ 3 / (2 * h) := timoshenkoCoefficient_le h m n hh hm hn
+  have : bilayerCurvature h m n Δε ≤ 3 / 2 * Δε / h := by
+    unfold bilayerCurvature
+    calc timoshenkoCoefficient h m n * Δε
+        ≤ 3 / (2 * h) * Δε := by nlinarith [hle, hΔ.le]
+      _ = 3 / 2 * Δε / h := by field_simp
+  linarith
+
 /-- For physical (positive) thickness and ratios the coefficient is positive. -/
 theorem timoshenkoCoefficient_pos (h m n : ℝ) (hh : 0 < h) (hm : 0 < m) (hn : 0 < n) :
     0 < timoshenkoCoefficient h m n := by
