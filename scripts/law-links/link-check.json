@@ -1,0 +1,321 @@
+{
+ "about": "Result of `node scripts/law-links/build.mjs --check-links`: one scripted request (HEAD, then GET if HEAD did not return 2xx) per distinct URL in LAW-LINKS.md, fragments dropped. Do not edit.",
+ "checked_at": "2026-12-01T13:49:40Z",
+ "distinct_urls": 128,
+ "relative_links": 189,
+ "relative_links_missing": [],
+ "results": [
+  {
+   "url": "https://delphibio.org/claim-graph.html",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=bragg1913s-01",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=bragg1915-01",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=bragg1915-03",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=bragg1915-06",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=bravais1850-01",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=fisher-ftns",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=fisher-kpp-speed",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=fisher-sex-ratio",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=hamilton-lmc",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=hamilton-rule",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=hygromorph-bilayer-curvature",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=kimura-fixation-probability",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=kimura-heterozygosity",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=kimura-substitution-rate",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=maynardsmith-hawk-dove",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=maynardsmith-hitchhiking",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=maynardsmith-twofold-cost",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch02-06",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch02-07",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch02-10",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch03-07",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch07-04",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch07-08",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch07-09",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch07-10",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch07-11",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch09-07",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch09-10",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch09-14",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch09-15",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch09-17",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch14-05",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=thompson1917-ch14-09",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=turing-ddi",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=turing-morphogen-hypothesis",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/claim-graph.html?claim=turing-wavelength",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/laws/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://delphibio.org/laws/graph.json",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://doi.org/10.1093/database/baaa062",
+   "status": 403,
+   "method": "GET",
+   "final_url": "https://academic.oup.com/database/article/doi/10.1093/database/baaa062/5881509"
+  },
+  {
+   "url": "https://doi.org/10.1093/nar/gkx1042",
+   "status": 403,
+   "method": "GET",
+   "final_url": "https://academic.oup.com/nar/article/46/D1/D1083/4599180"
+  },
+  {
+   "url": "https://doi.org/10.14284/170",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": "https://www.marinespecies.org/imis.php?dasid=1447&doiid=170"
+  },
+  {
+   "url": "https://doi.org/10.15468/39omei",
+   "status": 403,
+   "method": "GET",
+   "final_url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c"
+  },
+  {
+   "url": "https://genomics.senescence.info/species/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": "https://genomics.senescence.info/species/index.html"
+  },
+  {
+   "url": "https://paleobiodb.org/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://paleobiodb.org/classic/checkTaxonInfo?taxon_name=Teleostei",
+   "status": 403,
+   "method": "GET",
+   "final_url": null
+  },
+  {
+   "url": "https://www.fishbase.se/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",
+   "status": 403,
+   "method": "GET",
+   "final_url": null
+  },
+  {
+   "url": "https://www.gbif.org/occurrence/search?taxon_key=2968",
+   "status": 403,
+   "method": "GET",
+   "final_url": null
+  },
+  {
+   "url": "https://www.marinespecies.org/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": null
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/taxonomy",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": "https://www.ncbi.nlm.nih.gov/datasets/taxonomy/"
+  },
+  {
+   "url": "https://www.wikidata.org/",
+   "status": 200,
+   "method": "HEAD",
+   "final_url": "https://www.wikidata.org/wiki/Wikidata:Main_Page"
+  }
+ ]
+}

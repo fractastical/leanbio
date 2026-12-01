@@ -81,6 +81,26 @@ A proof here shows that a statement follows from a named model; whether organism
 Every theorem compiles with no `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`); `lean/Delphi/Audit.lean` prints the axioms of every headline theorem.
 
+## Claims, data tests and datasets for a law
+
+The registry says what a law states and how it was proved. Which claims a law formalizes, which data
+tests were run on those claims and which datasets those tests used is recorded in the Delphi claim
+graph, outside this repository. [LAW-LINKS.md](LAW-LINKS.md) lists it for every law in the registry:
+
+- the law's node in the public law graph, at `https://delphibio.org/laws/#<law_id>`;
+- the claims linked to the law, each at `https://delphibio.org/claim-graph.html?claim=<claim_id>`;
+- the data-test runs on those claims, with their verdicts and the datasets they used;
+- the dataset records of the taxa in the law's scope.
+
+A law with no claim, no data test or no dataset is listed as such, and so is a law that is not on
+delphibio.org yet. A dataset listed under a law is associated with a claim or a taxon the law is linked
+to; it is not evidence that the law holds.
+
+The file is generated, never edited by hand: `node scripts/law-links/build.mjs` writes it from the law
+files and a committed snapshot of the public law graph (`scripts/law-links/snapshot.json`). Run it again
+after adding a law or changing a law's status or version. `--refresh` fetches a new snapshot, `--check`
+exits 1 if the file is stale, and `--check-links` requests every URL in it.
+
 ## Build
 
 ```sh
