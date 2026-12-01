@@ -12,7 +12,7 @@
 [![](https://img.shields.io/badge/License-Apache_2.0-darkgreen)](LICENSE)
 
 [![](https://img.shields.io/badge/Lean-v4.35.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
-[![](https://img.shields.io/badge/Law_set-1.6.0-blue)](lean/registry/lawsets/current.json)
+[![](https://img.shields.io/badge/Law_set-1.8.1-blue)](lean/registry/lawsets/current.json)
 [![build](https://github.com/fractastical/leanbio/actions/workflows/build.yml/badge.svg)](https://github.com/fractastical/leanbio/actions/workflows/build.yml)
 [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/fractastical/leanbio)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/fractastical/leanbio)
@@ -126,8 +126,9 @@ personal identifier. `node lean/registry/release.mjs <semver> "<note>"` cuts a n
 
 ## Status
 
-Law set 1.6.0: 64 laws (36 accepted, 16 candidate, 7 proposed, 3 contested, 2 retired) across
+The registry holds 77 laws (36 accepted, 29 candidate, 6 proposed, 3 contested, 3 retired) across
 scaling, flight, physiology, population genetics, cell geometry, crystallography and pattern formation.
+The current law set, 1.8.1, pins 59 of them; the other 18 are in no law set yet.
 The current list, with the claims, data tests and images each law is joined to, is at
 [delphibio.org/laws](https://delphibio.org/laws/).
 
