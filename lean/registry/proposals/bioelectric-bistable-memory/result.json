@@ -1,7 +1,7 @@
 {
   "law_id": "bioelectric-bistable-memory",
   "status": "candidate",
-  "lawset": "1.6.0",
+  "lawset": "1.8.1",
   "steps": {
     "forbidden": {
       "ok": true,
@@ -34,7 +34,7 @@
     },
     "joint": {
       "ok": true,
-      "lawset": "1.6.0",
+      "lawset": "1.8.1",
       "peers": [
         "E1",
         "E2",
@@ -62,8 +62,8 @@
         "joint_1"
       ],
       "contradicts": [],
-      "file_sha256": "f3a740470cbc5d976661f38b7211ae129d6f28c1c6b85040fb033689d639eac9",
-      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:47: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:58: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:47: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:675:58: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:130: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:141: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:200: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:211: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:268: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:279: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-87981-mx3gt38h/Joint.lean:677:130: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-8"
+      "file_sha256": "e51600416355440ae0a1a70bf3f73a56b7b2c9f8b0fe78702add8bdd39148e61",
+      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:730:47: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:730:58: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:730:47: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:730:58: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:130: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:141: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:200: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:211: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:268: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:279: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-74997-mx4udz8p/Joint.lean:732:130: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-bioelectric-bistable-memory-7"
     },
     "bridge": {
       "ok": true,
@@ -74,22 +74,22 @@
       "ok": true,
       "results": [
         {
-          "at": 5722,
-          "line": 96,
+          "at": 6435,
+          "line": 101,
           "from": "<",
           "to": "≥",
           "rejected": true
         },
         {
-          "at": 5751,
-          "line": 97,
+          "at": 6464,
+          "line": 102,
           "from": "<",
           "to": "≥",
           "rejected": true
         },
         {
-          "at": 5770,
-          "line": 98,
+          "at": 6483,
+          "line": 103,
           "from": "<",
           "to": "≥",
           "rejected": true
@@ -110,7 +110,7 @@
       "module": "lean/Delphi/BioelectricMemory.lean",
       "theorem": "Delphi.BioelectricMemory.bistable_memory_law",
       "structure": "Delphi.BioelectricMemory.BistableVmem",
-      "commit": "9b93b860db8095706480eca74e304aa961ab0c34",
+      "commit": "3ef64a699a5e36983c5b135ab8713a3133f9b516",
       "statement_sha256": "14c08bb0b5c305202647fe0f17d23e0e8133b262a560d1f7e44a54de02fefc76",
       "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
     },
@@ -204,7 +204,11 @@
       "statement": "theorem bistableVmem_nonvacuous : Nonempty BistableVmem",
       "file": "lean/Delphi/BioelectricMemory.lean"
     },
-    "constraints": [],
+    "constraints": [
+      "BM1",
+      "BM2",
+      "BM3"
+    ],
     "introduced_in": null,
     "supersedes": null,
     "superseded_by": null,
@@ -218,11 +222,11 @@
     "history": [
       {
         "version": "1.0.0",
-        "date": "2026-11-30",
-        "change": "propose.mjs against lawset 1.6.0: candidate"
+        "date": "2026-12-01",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
       }
     ],
     "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"
   },
-  "checked_at": "2026-11-30T16:11:59.345Z"
+  "checked_at": "2026-12-01T15:22:08.245Z"
 }
