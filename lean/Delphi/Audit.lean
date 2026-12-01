@@ -15,6 +15,7 @@ import Delphi.Favored
 import Delphi.Blueprint
 import Delphi.Thompson
 import Delphi.Turing
+import Delphi.Relational
 import Delphi.CellGeometry
 import Delphi.ProteinFolding
 import Delphi.Certificates.AFlyingFish
@@ -91,3 +92,7 @@ import Delphi.BioelectricMemory
 #print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_depol_basin_invariant
 #print axioms Delphi.BioelectricMemory.GapJunctionNetwork.network_hyper_basin_invariant
 #print axioms Delphi.BioelectricMemory.bistableVmem_nonvacuous
+#print axioms Delphi.Relational.replicates_iff_evalInjective
+#print axioms Delphi.Relational.not_replicates_full
+#print axioms Delphi.Relational.replicates_constant
+#print axioms Delphi.Relational.witness
