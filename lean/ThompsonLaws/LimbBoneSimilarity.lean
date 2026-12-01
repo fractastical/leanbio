@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 Joel Dietz. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Joel Dietz
+Authors: Joel Dietz, Shingai Thornton
 -/
 import Mathlib
 
@@ -68,6 +68,87 @@ theorem elastic_similarity_exponents (diameter : ℝ → ℝ) (k : ℝ) (hk : 0 
   · simpa only [show (2 : ℝ) * ((3 : ℝ) / 8) = (3 : ℝ) / 4 by norm_num] using
       area_scales_from_diameter diameter ((3 : ℝ) / 8) k hk hdiameter
   · exact circumference_scales_from_diameter diameter ((3 : ℝ) / 8) k hk hdiameter
+
+/-- McMahon's elastic-similarity hypothesis, the first named hypothesis of the law: diameter is
+proportional to `length^(3/2)`. This is an assumption about how limb bones are built, not a fact
+proved here. -/
+def ElasticProportion (diameter length : ℝ → ℝ) : Prop :=
+  ∃ c > 0, ∀ mass > 0, diameter mass = c * length mass ^ ((3 : ℝ) / 2)
+
+/-- The second named hypothesis of the law: mass is proportional to `diameter^2 * length`, the
+volume of a cylinder at a fixed density. -/
+def CylinderMass (diameter length : ℝ → ℝ) : Prop :=
+  ∃ ρ > 0, ∀ mass > 0, mass = ρ * diameter mass ^ 2 * length mass
+
+/-- **Elastic similarity gives the `3/8` diameter exponent.** If diameter goes as `length^(3/2)`
+(`ElasticProportion`) and mass as `diameter^2 * length` (`CylinderMass`), then diameter goes as
+`mass^(3/8)`. This is the step from Eq. 4 to Eq. 5 of McMahon (1973), Science 179, p. 1203. The
+theorem is conditional on those two hypotheses. The conclusion is
+`ScalesWithMass diameter (3/8)` written out, so the statement can be read without unfolding a
+definition. -/
+theorem diameter_scales_of_elastic_similarity (diameter length : ℝ → ℝ)
+    (hd : ElasticProportion diameter length) (hm : CylinderMass diameter length) :
+    ∃ k > 0, ∀ mass > 0, diameter mass = k * mass ^ ((3 : ℝ) / 8) := by
+  obtain ⟨c, hc, hd⟩ := hd
+  obtain ⟨ρ, hρ, hm⟩ := hm
+  refine ⟨c * (ρ * c ^ 2) ^ (-((3 : ℝ) / 8)), by positivity, ?_⟩
+  intro mass hmass
+  have hl : 0 < length mass := by
+    by_contra hneg
+    have h := hm mass hmass
+    have hle : ρ * diameter mass ^ 2 * length mass ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos (by positivity) (not_lt.mp hneg)
+    linarith
+  have hm4 : mass = (ρ * c ^ 2) * length mass ^ (4 : ℝ) := by
+    have h := hm mass hmass
+    rw [hd mass hmass] at h
+    have e1 : (length mass ^ ((3 : ℝ) / 2)) ^ 2 = length mass ^ (3 : ℝ) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul hl.le]; norm_num
+    have e2 : length mass ^ (3 : ℝ) * length mass = length mass ^ (4 : ℝ) := by
+      rw [show (4 : ℝ) = 3 + 1 by norm_num, Real.rpow_add hl, Real.rpow_one]
+    calc mass = ρ * (c * length mass ^ ((3 : ℝ) / 2)) ^ 2 * length mass := h
+      _ = ρ * c ^ 2 * ((length mass ^ ((3 : ℝ) / 2)) ^ 2 * length mass) := by ring
+      _ = ρ * c ^ 2 * length mass ^ (4 : ℝ) := by rw [e1, e2]
+  have hk : 0 < ρ * c ^ 2 := by positivity
+  have hpow : mass ^ ((3 : ℝ) / 8) =
+      (ρ * c ^ 2) ^ ((3 : ℝ) / 8) * length mass ^ ((3 : ℝ) / 2) := by
+    calc mass ^ ((3 : ℝ) / 8) = ((ρ * c ^ 2) * length mass ^ (4 : ℝ)) ^ ((3 : ℝ) / 8) :=
+          congrArg (· ^ ((3 : ℝ) / 8)) hm4
+      _ = (ρ * c ^ 2) ^ ((3 : ℝ) / 8) * length mass ^ ((3 : ℝ) / 2) := by
+          rw [Real.mul_rpow hk.le (Real.rpow_nonneg hl.le _), ← Real.rpow_mul hl.le]
+          norm_num
+  rw [hd mass hmass, hpow, Real.rpow_neg hk.le]
+  field_simp
+
+/-- The chain closed: the two elastic-similarity hypotheses give the area and circumference
+exponents `3/4` and `3/8` of `elastic_similarity_exponents`, with no exponent assumed. -/
+lemma elastic_similarity_exponents_of_hypotheses (diameter length : ℝ → ℝ)
+    (hd : ElasticProportion diameter length) (hm : CylinderMass diameter length) :
+    ScalesWithMass (areaFromDiameter diameter) ((3 : ℝ) / 4) ∧
+      ScalesWithMass (circumferenceFromDiameter diameter) ((3 : ℝ) / 8) := by
+  obtain ⟨k, hk, h⟩ := diameter_scales_of_elastic_similarity diameter length hd hm
+  exact elastic_similarity_exponents diameter k hk h
+
+/-- A concrete diameter and length satisfying both hypotheses of
+`diameter_scales_of_elastic_similarity`. -/
+structure ElasticSimilarityInstance where
+  diameter : ℝ → ℝ
+  length : ℝ → ℝ
+  proportion : ElasticProportion diameter length
+  cylinder : CylinderMass diameter length
+
+/-- Non-vacuity witness: `diameter = mass^(3/8)` and `length = mass^(1/4)` satisfy
+`ElasticProportion` and `CylinderMass`, both with constant 1. -/
+theorem elasticSimilarity_witness : Nonempty ElasticSimilarityInstance :=
+  ⟨{ diameter := fun m => m ^ ((3 : ℝ) / 8)
+     length := fun m => m ^ ((1 : ℝ) / 4)
+     proportion := ⟨1, one_pos, fun m hm => by
+       show m ^ ((3 : ℝ) / 8) = 1 * (m ^ ((1 : ℝ) / 4)) ^ ((3 : ℝ) / 2)
+       rw [← Real.rpow_mul hm.le]; norm_num⟩
+     cylinder := ⟨1, one_pos, fun m hm => by
+       show m = 1 * (m ^ ((3 : ℝ) / 8)) ^ 2 * m ^ ((1 : ℝ) / 4)
+       rw [← Real.rpow_natCast, ← Real.rpow_mul hm.le, one_mul, ← Real.rpow_add hm]
+       norm_num⟩ }⟩
 
 /-- Under stress similarity, constant stress and force proportional to mass require area
 proportional to mass. A circular section therefore has diameter and circumference

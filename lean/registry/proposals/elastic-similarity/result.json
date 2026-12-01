@@ -1,0 +1,147 @@
+{
+  "law_id": "elastic-similarity",
+  "status": "candidate",
+  "lawset": "1.6.0",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'ThompsonLaws.LimbBoneSimilarity.diameter_scales_of_elastic_similarity' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ThompsonLaws.LimbBoneSimilarity.elasticSimilarity_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "ThompsonLaws.LimbBoneSimilarity.diameter_scales_of_elastic_similarity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "ThompsonLaws.LimbBoneSimilarity.elasticSimilarity_witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "ThompsonLaws.LimbBoneSimilarity.elasticSimilarity_witness",
+      "statement": "theorem elasticSimilarity_witness : Nonempty ElasticSimilarityInstance",
+      "via": "bundle ElasticSimilarityInstance has a field of type ElasticProportion, a hypothesis of ThompsonLaws.LimbBoneSimilarity.diameter_scales_of_elastic_similarity"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.6.0",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 4684,
+          "line": 91,
+          "from": ">",
+          "to": "≤",
+          "rejected": true
+        },
+        {
+          "at": 4696,
+          "line": 91,
+          "from": ">",
+          "to": "≤",
+          "rejected": true
+        },
+        {
+          "at": 4715,
+          "line": 91,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "elastic-similarity",
+    "version": "2.0.0",
+    "kind": "physical",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "Elastic similarity: diameter proportional to length^(3/2) and mass to diameter^2 * length give diameter proportional to mass^(3/8)",
+    "level": "phenotype",
+    "lean_ref": {
+      "module": "lean/registry/proposals/elastic-similarity/law.lean",
+      "theorem": "ThompsonLaws.LimbBoneSimilarity.diameter_scales_of_elastic_similarity",
+      "structure": null,
+      "commit": "cc9fcdbcd53722f94d67b649d3763f0236c1729e",
+      "statement_sha256": "579a8ed3db8b33c052f4469f64c61997bb599e281a1f9e7d87031c46521265db",
+      "content_hash": "4b07ae872c81963190d20436416e4f29ab5b2b2b82a13999eb839a1b670fe99e"
+    },
+    "statement_en": "If the diameter of a limb bone is proportional to its length to the power 3/2 (elastic similarity) and body mass is proportional to diameter squared times length (a cylinder at fixed density), then diameter is proportional to mass to the power 3/8. This is McMahon's step from his Eq. 4 to his Eq. 5. The existing theorem elastic_similarity_exponents then gives cross-sectional area proportional to mass^(3/4) and circumference proportional to mass^(3/8).",
+    "hypotheses": [
+      {
+        "name": "ThompsonLaws.LimbBoneSimilarity.ElasticProportion",
+        "statement": "Diameter is proportional to length^(3/2): there is a positive constant c with diameter = c * length^(3/2) at every positive mass.",
+        "source": "McMahon (1973) Size and shape in biology, Science 179(4079):1201-1204, p. 1203, doi:10.1126/science.179.4079.1201: 'every l should be proportional to the 2/3 power of the equivalent d', which is the same statement as diameter proportional to length^(3/2)."
+      },
+      {
+        "name": "ThompsonLaws.LimbBoneSimilarity.CylinderMass",
+        "statement": "Mass is proportional to diameter^2 * length: there is a positive constant rho with mass = rho * diameter^2 * length at every positive mass.",
+        "source": "McMahon (1973) Size and shape in biology, Science 179(4079):1201-1204, p. 1203, doi:10.1126/science.179.4079.1201, Eq. 4: 'W ∝ ld²', where W is the total body weight and the weight of any limb is a specified fraction of it."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {},
+      "basis": "a theorem about a model: a limb bone as a cylinder of fixed density whose diameter and length are functions of body mass. It is conditional on the two named hypotheses and says nothing about whether any animal's bones satisfy them. Geometric and stress similarity are different hypotheses, stated separately in the same module."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1126/science.179.4079.1201"
+      ],
+      "observations": [],
+      "note": "A proof that the two hypotheses give the 3/8 exponent, which McMahon (1973) states as Eq. 5, p. 1203 (d ∝ W^(3/8)). No data test exists or is claimed here; McMahon compares the exponents with measurements. Replaces the unformalised placeholder elastic-similarity 1.0.0 (fractastical/delphi#24)."
+    },
+    "sources": [
+      "doi:10.1126/science.179.4079.1201"
+    ],
+    "non_vacuity_witness": {
+      "lean": "ThompsonLaws.LimbBoneSimilarity.elasticSimilarity_witness",
+      "statement": "theorem elasticSimilarity_witness : Nonempty ElasticSimilarityInstance",
+      "file": "lean/registry/proposals/elastic-similarity/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": "elastic-similarity@1.0.0",
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "outside-contributor, with agent:claude-code (claude-fable-5-2)",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "2.0.0",
+        "date": "2026-12-01",
+        "change": "propose.mjs against lawset 1.6.0: candidate"
+      }
+    ],
+    "content_hash": "4b07ae872c81963190d20436416e4f29ab5b2b2b82a13999eb839a1b670fe99e"
+  },
+  "checked_at": "2026-12-01T00:06:44.882Z"
+}
