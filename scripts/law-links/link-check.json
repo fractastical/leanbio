@@ -1,8 +1,8 @@
 {
  "about": "Result of `node scripts/law-links/build.mjs --check-links`: one scripted request (HEAD, then GET if HEAD did not return 2xx) per distinct URL in LAW-LINKS.md, fragments dropped. Do not edit.",
- "checked_at": "2026-12-01T13:49:40Z",
- "distinct_urls": 128,
- "relative_links": 189,
+ "checked_at": "2026-12-01T20:02:26Z",
+ "distinct_urls": 129,
+ "relative_links": 192,
  "relative_links_missing": [],
  "results": [
   {

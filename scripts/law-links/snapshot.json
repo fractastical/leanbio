@@ -2,19 +2,19 @@
  "about": "Snapshot of the fields scripts/law-links/build.mjs uses from two public Delphi files. Written by `node scripts/law-links/build.mjs --refresh`; do not edit. `laws` is from the law graph; `claims` (label, data-test runs, dataset names) is from the data embedded in the claim graph page, for the claims the law graph joins to a law or a law file here declares.",
  "law_graph": {
   "url": "https://delphibio.org/laws/graph.json",
-  "retrieved_at": "2026-12-01T13:38:47Z",
-  "last_modified": "Tue, 01 Dec 2026 13:12:41 GMT",
-  "bytes": 539939,
-  "sha256": "cd86947518cac4d1691d8fb038b2ffb768948001e8108b764a4328b52be12156",
+  "retrieved_at": "2026-12-01T20:02:23Z",
+  "last_modified": "Tue, 01 Dec 2026 14:52:59 GMT",
+  "bytes": 544018,
+  "sha256": "7a16b997e4375f7ae00fc4bd384ee7f7361076b987dbfccf4a24e5bffe80856f",
   "lawset": "1.8.1",
-  "source_fingerprint": "sha256:e96298fe8a08939d3c72dbf6e338ef206305011624a5088ab9a74a4bef21750b",
-  "laws": 76
+  "source_fingerprint": "sha256:52b715ed7c74e777e20c5492c0825f556ed2645b6ffbef7aff4d0ca51460919a",
+  "laws": 77
  },
  "claim_page": {
   "url": "https://delphibio.org/claim-graph.html",
-  "retrieved_at": "2026-12-01T13:38:47Z",
+  "retrieved_at": "2026-12-01T20:02:23Z",
   "available": true,
-  "last_modified": "Tue, 01 Dec 2026 13:12:41 GMT",
+  "last_modified": "Tue, 01 Dec 2026 14:53:00 GMT",
   "bytes": 19434600,
   "sha256": "b6290570de9d97e1fcb65fbb85572f7fd853e7bdc43dc39647e8a44a1d407409",
   "built": "2026-12-01 13:02",
@@ -1670,6 +1670,20 @@
      "data_kind": "biological"
     }
    ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "rosen-replication-condition",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Rosen's replication condition: replication in an (M,R)-system exists iff evaluation is one-to-one on the repairs",
+   "claims": [],
+   "tests": [],
    "taxa": [
     {
      "name": "any",
