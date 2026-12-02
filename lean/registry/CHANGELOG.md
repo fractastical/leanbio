@@ -4,6 +4,23 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Proposal note (2026-12-02, no law set change)
+
+Added `passive-rc-network` `1.0.0` (biological, `candidate`, `approval: null`) via `propose.mjs --write`
+for passive RC gap-junction networks (`lean/Delphi/PassiveRCNetwork.lean`, constraints `RC1`, `RC2`, `RC3`):
+
+- Proves the discrete maximum principle (`network_upper_bound`, `network_lower_bound`, eliminating lemma
+  `envelope_exit_rules_out` / `RC1`), symmetric-coupling spatial-mean exponential decay at `tau = C_m / g_leak`
+  independently of contact topology (`meanVoltage_decay`, eliminating lemma `mean_decay_mismatch_rules_out` / `RC2`),
+  and uncoupled rest invariance (`uncoupled_rest_invariant`, eliminating lemma `uncoupled_spread_rules_out` / `RC3`),
+  with non-vacuity witness `passiveRCCell_nonvacuous` at PhysiCell spheroid parameters (`C_m = 1e-11 F`,
+  `g_leak = 2e-11 S`, `E_leak = -70 mV`, `tau = 0.5 s`).
+- All `propose.mjs` gates passed (standard axioms only, bridge equivalence, joint consistency with law set `1.8.1`,
+  and 2 of 2 statement mutants rejected).
+- Wired into `lean/constraints.json`, `lean/eliminate/browser-check-passive-rc.fragment.mjs`,
+  `lean/eliminate/browser-check.mjs`, `/api/lean/`, `docs/laws/`, and the PhysiCell spheroid replay checker
+  `scripts/spheroid/check-replay.mjs`. Mirror to `fractastical/leanbio` pending approval. Law set `1.8.1` is unchanged.
+
 ## Constraint note (2026-12-01, no law set change)
 
 `bioelectric-bistable-memory` 1.0.0 (biological, candidate) gains three eliminating lemmas and its first
