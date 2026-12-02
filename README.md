@@ -15,7 +15,7 @@
 [![](https://img.shields.io/badge/Law_set-1.6.0-blue)](lean/registry/lawsets/current.json)
 [![build](https://github.com/fractastical/leanbio/actions/workflows/build.yml/badge.svg)](https://github.com/fractastical/leanbio/actions/workflows/build.yml)
 [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/fractastical/leanbio)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/fractastical/leanbio)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/fractastical/leanbio)
 
 </div>
 
