@@ -12,6 +12,7 @@ import Delphi.Thompson
 import Delphi.Turing
 import Delphi.Relational
 import Delphi.CellGeometry
+import Delphi.Hygromorphs
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
 import Delphi.BioelectricMemory
@@ -96,3 +97,6 @@ import Delphi.BioelectricMemory
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_optimal
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_impossible_above_ceiling
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_exceeds_narrow_ceiling
+#print axioms Delphi.BioelectricMemory.BistableVmem.subthreshold_flip_rules_out
+#print axioms Delphi.BioelectricMemory.BistableVmem.subthreshold_reset_rules_out
+#print axioms Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out

@@ -62,6 +62,16 @@ All biophysical premises are carried as explicit fields of the structures `Bista
    (or all below `V_thresh`) stay trapped in their respective memory basin for all `t ≥ t₀`.
 5. **Non-vacuity** (`physiological`, `bistableVmem_nonvacuous`): witnessed by realistic somatic
    potentials `V_hyper = -65 mV`, `V_thresh = -42 mV`, `V_depol = -20 mV`, `g = 1`.
+6. **Eliminating lemmas** (`subthreshold_flip_rules_out`, `subthreshold_reset_rules_out`,
+   `cut_basin_exit_rules_out`): the same barriers restated as what a committed intervention
+   cannot do. Each concludes `False` from the hypotheses plus a candidate's commitment, so a
+   design that commits those numbers is eliminated under the model: a depolarizing shift smaller
+   than `V_thresh - V_hyper` followed by a claimed flip; a hyperpolarizing shift smaller than
+   `V_depol - V_thresh` followed by a claimed reset; and a cell leaving its basin after a cut or
+   a gap-junction blockade of a tissue whose cells all started on one side of `V_thresh`. They
+   are the constraints BM1, BM2 and BM3 of `lean/constraints.json`, which `lean_check` evaluates
+   for a committed design. A tissue with cells on both sides of `V_thresh` (a mixed state)
+   satisfies none of their premises: nothing is ruled out for it.
 
 ## What is not proved here
 
@@ -381,6 +391,33 @@ theorem no_autonomous_crossing_below {V : ℝ → ℝ}
   rw [hVs_eq] at hlt
   exact not_lt_of_gt (habove τ hτ) hlt
 
+/-! ### Eliminating lemmas: what a committed single-cell intervention cannot do -/
+
+/-- **A sub-threshold depolarization cannot flip a cell (constraint BM1).** A candidate commits
+that a cell was left at `V_hyper + ΔV` at time `t₀` by a shift smaller than the gap to threshold
+(`ΔV < V_thresh - V_hyper`; `ΔV` may be negative), that it then followed the autonomous
+dynamics, and that at some later time `t₁` it sat at or above `V_thresh`. Under `BistableVmem`
+those commitments are contradictory. -/
+theorem subthreshold_flip_rules_out {V : ℝ → ℝ}
+    (hode : ∀ t, HasDerivAt V (S.drift (V t)) t)
+    {t₀ t₁ ΔV : ℝ} (ht : t₀ ≤ t₁) (hstart : V t₀ = S.V_hyper + ΔV)
+    (hsub : ΔV < S.V_thresh - S.V_hyper) (hflip : S.V_thresh ≤ V t₁) : False := by
+  have hbelow : V t₁ < S.V_thresh :=
+    S.no_autonomous_crossing_above hode ht (by rw [hstart]; linarith)
+  linarith
+
+/-- **A sub-threshold hyperpolarization cannot reset a cell (constraint BM2).** The mirror of
+`subthreshold_flip_rules_out` for the stored state: a cell left at `V_depol - ΔV` by a shift
+smaller than the gap to threshold (`ΔV < V_depol - V_thresh`) cannot later sit at or below
+`V_thresh` under the autonomous dynamics. -/
+theorem subthreshold_reset_rules_out {V : ℝ → ℝ}
+    (hode : ∀ t, HasDerivAt V (S.drift (V t)) t)
+    {t₀ t₁ ΔV : ℝ} (ht : t₀ ≤ t₁) (hstart : V t₀ = S.V_depol - ΔV)
+    (hsub : ΔV < S.V_depol - S.V_thresh) (hreset : V t₁ ≤ S.V_thresh) : False := by
+  have habove : S.V_thresh < V t₁ :=
+    S.no_autonomous_crossing_below hode ht (by rw [hstart]; linarith)
+  linarith
+
 end BistableVmem
 
 /-! ### Gap-junction-coupled cell networks, tissue cutting, and multicellular memory retention -/
@@ -595,6 +632,29 @@ theorem network_hyper_basin_invariant {V : ℝ → Fin n → ℝ}
     BistableVmem.exists_lt_gt_of_hasDerivAt_neg (hode s i₀) hderiv_neg ht₀_lt_s
   rw [hVs_eq] at hgt
   exact not_lt_of_gt (hbelow τ hτ i₀) hgt
+
+/-- **Cutting or blocking gap junctions cannot move a cell out of a tissue-wide basin
+(constraint BM3).** Take any excised fragment `frag` of the tissue with any subset `keep` of its
+gap junctions left open (a cut, a partial or a total blockade), and let it follow the coupled
+dynamics. A candidate commits either that every cell of the fragment started strictly above
+`V_thresh` and some cell `a` is later at or below it, or that every cell started strictly below
+`V_thresh` and some cell `a` is later at or above it. Under `GapJunctionNetwork` both
+commitments are contradictory. The premise is about every cell of the fragment: a fragment with
+cells on both sides of `V_thresh` is not covered. -/
+theorem cut_basin_exit_rules_out {m : ℕ} (frag : Fin m → Fin n) (keep : Fin m → Fin m → Bool)
+    {V : ℝ → Fin m → ℝ}
+    (hode : ∀ t a, HasDerivAt (fun τ => V τ a)
+      (((N.fragment frag).cutEdges keep).networkDrift (V t) a) t)
+    {t₀ t₁ : ℝ} (ht : t₀ ≤ t₁) (a : Fin m)
+    (hexit : ((∀ b, N.cell.V_thresh < V t₀ b) ∧ V t₁ a ≤ N.cell.V_thresh) ∨
+      ((∀ b, V t₀ b < N.cell.V_thresh) ∧ N.cell.V_thresh ≤ V t₁ a)) : False := by
+  rcases hexit with ⟨hinit, hle⟩ | ⟨hinit, hge⟩
+  · have hstay : N.cell.V_thresh < V t₁ a :=
+      ((N.fragment frag).cutEdges keep).network_depol_basin_invariant hode ht hinit a
+    exact absurd hstay (not_lt.mpr hle)
+  · have hstay : V t₁ a < N.cell.V_thresh :=
+      ((N.fragment frag).cutEdges keep).network_hyper_basin_invariant hode ht hinit a
+    exact absurd hstay (not_lt.mpr hge)
 
 end GapJunctionNetwork
 
