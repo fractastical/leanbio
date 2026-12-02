@@ -1,8 +1,8 @@
 {
  "about": "Result of `node scripts/law-links/build.mjs --check-links`: one scripted request (HEAD, then GET if HEAD did not return 2xx) per distinct URL in LAW-LINKS.md, fragments dropped. Do not edit.",
- "checked_at": "2026-12-01T20:02:26Z",
- "distinct_urls": 129,
- "relative_links": 192,
+ "checked_at": "2026-12-01T22:32:51Z",
+ "distinct_urls": 130,
+ "relative_links": 194,
  "relative_links_missing": [],
  "results": [
   {
@@ -283,9 +283,9 @@
   },
   {
    "url": "https://www.fishbase.se/",
-   "status": 200,
-   "method": "HEAD",
-   "final_url": null
+   "status": null,
+   "method": "GET",
+   "error": "UND_ERR_CONNECT_TIMEOUT"
   },
   {
    "url": "https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c",

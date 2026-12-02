@@ -2,22 +2,22 @@
  "about": "Snapshot of the fields scripts/law-links/build.mjs uses from two public Delphi files. Written by `node scripts/law-links/build.mjs --refresh`; do not edit. `laws` is from the law graph; `claims` (label, data-test runs, dataset names) is from the data embedded in the claim graph page, for the claims the law graph joins to a law or a law file here declares.",
  "law_graph": {
   "url": "https://delphibio.org/laws/graph.json",
-  "retrieved_at": "2026-12-01T20:02:23Z",
-  "last_modified": "Tue, 01 Dec 2026 14:52:59 GMT",
-  "bytes": 544018,
-  "sha256": "7a16b997e4375f7ae00fc4bd384ee7f7361076b987dbfccf4a24e5bffe80856f",
+  "retrieved_at": "2026-12-01T22:32:28Z",
+  "last_modified": "Tue, 01 Dec 2026 22:31:40 GMT",
+  "bytes": 554265,
+  "sha256": "d32508a8f052a9a894261df0773a5b1443ba56fc6c00726673663a1dde466d3d",
   "lawset": "1.8.1",
-  "source_fingerprint": "sha256:52b715ed7c74e777e20c5492c0825f556ed2645b6ffbef7aff4d0ca51460919a",
-  "laws": 77
+  "source_fingerprint": "sha256:54d3166bb70fb288274bbec430b5639ad524258616db1909b7fe30b1653480ab",
+  "laws": 78
  },
  "claim_page": {
   "url": "https://delphibio.org/claim-graph.html",
-  "retrieved_at": "2026-12-01T20:02:23Z",
+  "retrieved_at": "2026-12-01T22:32:28Z",
   "available": true,
-  "last_modified": "Tue, 01 Dec 2026 14:53:00 GMT",
-  "bytes": 19434600,
-  "sha256": "b6290570de9d97e1fcb65fbb85572f7fd853e7bdc43dc39647e8a44a1d407409",
-  "built": "2026-12-01 13:02",
+  "last_modified": "Tue, 01 Dec 2026 22:31:40 GMT",
+  "bytes": 19434616,
+  "sha256": "257350716ef938d10d6cb4251947fde6a274767089747b74e1355d2c9d496e09",
+  "built": "2026-12-01 19:51",
   "claims_on_page": 4691
  },
  "laws": [
@@ -394,9 +394,39 @@
   },
   {
    "law_id": "bilayer-curvature",
+   "version": "1.1.0",
+   "status": "candidate",
+   "label": "Bilayer curvature (narrow strip): a bonded two-layer strip in uniaxial plane stress bends in proportion to strain mismatch, bounded by 3 Δε / (2 h)",
+   "claims": [
+    {
+     "id": "hygromorph-bilayer-curvature",
+     "label": "Bilayer curvature from differential swelling (Timoshenko)",
+     "via": "declared",
+     "status": "proved",
+     "proof": "lean"
+    }
+   ],
+   "tests": [
+    {
+     "claim_id": "hygromorph-bilayer-curvature",
+     "path": "test-data/claim-tests/plant-hygromorph-mechanics/hygromorph-bilayer-curvature/result.json",
+     "verdict": "supports",
+     "confidence": 0.4,
+     "data_kind": "biological"
+    }
+   ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "bilayer-curvature-wide-strip",
    "version": "1.0.0",
    "status": "candidate",
-   "label": "Bilayer curvature: a bonded two-layer strip bends in proportion to the strain mismatch between its layers (Timoshenko)",
+   "label": "Wide-strip bilayer curvature: plane-strain restraint multiplies Timoshenko curvature and its ceiling by (1 + ν)",
    "claims": [
     {
      "id": "hygromorph-bilayer-curvature",
