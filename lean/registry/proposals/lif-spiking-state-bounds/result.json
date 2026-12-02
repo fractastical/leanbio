@@ -1,0 +1,268 @@
+{
+  "law_id": "lif-spiking-state-bounds",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeakyIntegrateFire.lif_spiking_state_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous",
+      "statement": "theorem lifNeuron_nonvacuous : Nonempty LIFNeuron",
+      "via": "names the declaration"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "quantities": [
+        "areaExponent",
+        "eta",
+        "finRatio",
+        "lif_C_m",
+        "lif_E_L",
+        "lif_V_reset",
+        "lif_V_th",
+        "lif_g_L",
+        "lif_tau_ref",
+        "massExponent",
+        "o2Delivery",
+        "oxycaloric",
+        "uptakeInAir",
+        "wingLoadingExponent"
+      ],
+      "outcome": "jointly consistent (witness constructed)",
+      "witness": [
+        "joint_0",
+        "joint_1"
+      ],
+      "contradicts": [],
+      "file_sha256": "3b298e4ec1a0350d90b02a4aea14028eda517af67c585adea896b73f5be5ac97",
+      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:735:55: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:735:66: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:735:55: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:735:66: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:165: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:176: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:238: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:249: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:308: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:319: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:378: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-lif-spiking-state-bounds-8689-mx5xvtdr/Joint.lean:737:389: warning: this tactic is ne"
+    },
+    "bridge": {
+      "ok": true,
+      "forward": true,
+      "backward": true
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 6814,
+          "line": 110,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 6841,
+          "line": 111,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 6859,
+          "line": 112,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 6876,
+          "line": 113,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 6894,
+          "line": 114,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "lif-spiking-state-bounds",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "LIF spiking neuron: subthreshold trapping, refractory rate ceiling, and spike-train capacity",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/Delphi/LeakyIntegrateFire.lean",
+      "theorem": "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds",
+      "structure": "Delphi.LeakyIntegrateFire.LIFNeuron",
+      "commit": "4f2730495980a1ee045a151236beedf8f51c24f0",
+      "statement_sha256": "b4d084a1bf8036689a44560e96f53741d9fe1143873b4e693467742a158a2608",
+      "content_hash": "1a310726442b00514ccf77a3ce239c70958037aa0ff637087f1df8f1c70e1a3a"
+    },
+    "statement_en": "For a leaky integrate-and-fire (LIF) spiking neuron with leak reversal potential E_L < V_th, reset potential V_reset < V_th, leak conductance g_L > 0, membrane capacitance C_m > 0, and absolute refractory period tau_ref > 0 (named hypothesis LIFNeuron, with tau_m = C_m / g_L and rheobase I_rh = g_L * (V_th - E_L)): (1) the resting and reset potentials are admissible subthreshold states (V < V_th) and tau_ref is an admissible refractory clock; (2) any differentiable subthreshold trajectory obeying C_m * V'(t) = -g_L * (V - E_L) + I(t) with time-varying input I(t) <= I_rh starting strictly below V_th satisfies V(t1) - V_th <= (V(t0) - V_th) * exp(-(t1 - t0)/tau_m) < 0 and cannot cross threshold (NE1); (3) for every constant suprathreshold current I > I_rh, the exact interspike interval T_ISI(I) = tau_ref + tau_m * ln((V_inf(I) - V_reset)/(V_inf(I) - V_th)) strictly exceeds tau_ref so the firing rate f(I) is strictly increasing and bounded below r_max = 1 / tau_ref, and any refractory-admissible spike train of k spikes whose refractory intervals fit in duration T > 0 satisfies k / T <= 1 / tau_ref (NE2); (4) for any binary binned spike train of bin width Delta_t > 0 and firing probability p = r * Delta_t in (0, 1), the marginal binary entropy rate satisfies h2(r * Delta_t) / Delta_t <= 1 / Delta_t and obeys the Rieke-Strong bits-per-spike bound r * log2(e / (r * Delta_t)), tightened by refractoriness to h2(Delta_t / tau_ref) / Delta_t whenever Delta_t <= tau_ref / 2 and r <= 1 / tau_ref (NE3).",
+    "hypotheses": [
+      {
+        "name": "Delphi.LeakyIntegrateFire.LIFNeuron",
+        "statement": "Subthreshold membrane dynamics obey C_m * dV/dt = -g_L * (V - E_L) + I(t) with E_L < V_th, V_reset < V_th (mV), g_L > 0 (nS), C_m > 0 (pF), and absolute refractory clamp tau_ref > 0 (ms).",
+        "unit": "mV; nS; pF; ms",
+        "source": "Brunel & van Rossum (2007) Biol. Cybern. 97:337-339, doi:10.1007/s00422-007-0190-0; Abbott (1999) Brain Res. Bull. 50:303-304, doi:10.1016/S0361-9230(99)00161-6; Brunel (2000) J. Comput. Neurosci. 8:183-208, doi:10.1023/A:1008925309027; Potjans & Diesmann (2014) Cereb. Cortex 24:785-806, doi:10.1093/cercor/bhs358 (all verified via Crossref 2026-12-02)."
+      },
+      {
+        "name": "Delphi.LeakyIntegrateFire.LIFNeuron.RefractorySpikeTrain",
+        "statement": "Finite spike train of k spikes on [t0, t0 + T] whose consecutive spikes are separated by at least tau_ref and whose refractory intervals [s_i, s_i + tau_ref] lie inside [t0, t0 + T]; binned binary spike trains at resolution Delta_t > 0 satisfy R_info <= h2(r * Delta_t) / Delta_t.",
+        "unit": "ms; spikes/ms; bits/ms",
+        "source": "Strong, Koberle, de Ruyter van Steveninck & Bialek (1998) Phys. Rev. Lett. 80:197-200, doi:10.1103/PhysRevLett.80.197; Shannon (1948) Bell Syst. Tech. J. 27:379-423, doi:10.1002/j.1538-7305.1948.tb01338.x (both verified via Crossref 2026-12-02)."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "lif_E_L": {
+          "min": -90,
+          "max": -50,
+          "unit": "mV"
+        },
+        "lif_V_th": {
+          "min": -60,
+          "max": -30,
+          "unit": "mV"
+        },
+        "lif_tau_ref": {
+          "min": 0.5,
+          "max": 10,
+          "unit": "ms"
+        }
+      },
+      "basis": "Deterministic RC subthreshold membrane ODE with hard voltage threshold, instantaneous reset, constant absolute refractory period, and discrete-time binary spike-train binning. Excludes fluctuation-driven stochastic threshold crossings, adaptive thresholds, Hodgkin-Huxley active sodium/potassium gating kinetics, dendritic compartments, and multi-bin temporal entropy correlations beyond the refractory rate ceiling."
+    },
+    "shared_scope": {
+      "atoms": [
+        "q.lif_E_L < q.lif_V_th",
+        "q.lif_V_reset < q.lif_V_th",
+        "0 < q.lif_g_L",
+        "0 < q.lif_C_m",
+        "0 < q.lif_tau_ref"
+      ],
+      "quantities": {
+        "lif_E_L": {
+          "unit": "mV",
+          "description": "leak reversal (resting) membrane potential of a leaky integrate-and-fire neuron"
+        },
+        "lif_V_reset": {
+          "unit": "mV",
+          "description": "post-spike reset membrane potential of a leaky integrate-and-fire neuron"
+        },
+        "lif_V_th": {
+          "unit": "mV",
+          "description": "hard spiking threshold membrane potential of a leaky integrate-and-fire neuron"
+        },
+        "lif_g_L": {
+          "unit": "nS",
+          "description": "leak membrane conductance of a leaky integrate-and-fire neuron"
+        },
+        "lif_C_m": {
+          "unit": "pF",
+          "description": "membrane capacitance of a leaky integrate-and-fire neuron"
+        },
+        "lif_tau_ref": {
+          "unit": "ms",
+          "description": "absolute refractory period of a leaky integrate-and-fire neuron"
+        }
+      },
+      "bridge": "lif-spiking-state-bounds: bridge_fwd/bridge_bwd (generated by propose.mjs)",
+      "witness_values": {
+        "lif_E_L": "-70",
+        "lif_V_reset": "-65",
+        "lif_V_th": "-50",
+        "lif_g_L": "10",
+        "lif_C_m": "200",
+        "lif_tau_ref": "2"
+      }
+    },
+    "evidence": {
+      "sources": [
+        "doi:10.1007/s00422-007-0190-0",
+        "doi:10.1016/S0361-9230(99)00161-6",
+        "doi:10.1023/A:1008925309027",
+        "doi:10.1093/cercor/bhs358",
+        "doi:10.1103/PhysRevLett.80.197",
+        "doi:10.1002/j.1538-7305.1948.tb01338.x",
+        "doi:10.5281/zenodo.20690622"
+      ],
+      "observations": [
+        "Physiological witness matches standard cortical pyramidal LIF parameterization (E_L = -70 mV, V_reset = -65 mV, V_th = -50 mV, g_L = 10 nS, C_m = 200 pF, tau_m = 20 ms, I_rh = 200 pA, tau_ref = 2 ms, r_max = 500 Hz; cf. Potjans & Diesmann 2014).",
+        "Extends the NeuroEval computational-neuroscience evaluation rubric (doi:10.5281/zenodo.20690622, Neural-Coding / Information-Theoretic Rigor dimension) with three machine-checked domain-state eliminating lemmas (NE1: subthreshold_spike_rules_out, NE2: refractory_rate_rules_out, NE3: spike_capacity_rules_out)."
+      ],
+      "note": "A machine-checked proof that subthreshold trapping, the refractory firing-rate ceiling, and the Rieke-Strong / refractory spike-train entropy ceilings follow from LIFNeuron. It does NOT prove that biological neurons obey point-neuron LIF dynamics or carry maximum-entropy binary spike codes."
+    },
+    "sources": [
+      "doi:10.1007/s00422-007-0190-0",
+      "doi:10.1093/cercor/bhs358",
+      "doi:10.1103/PhysRevLett.80.197",
+      "doi:10.1002/j.1538-7305.1948.tb01338.x"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous",
+      "statement": "theorem lifNeuron_nonvacuous : Nonempty LIFNeuron",
+      "file": "lean/Delphi/LeakyIntegrateFire.lean"
+    },
+    "constraints": [
+      "NE1",
+      "NE2",
+      "NE3"
+    ],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cursor-session",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-02",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "1a310726442b00514ccf77a3ce239c70958037aa0ff637087f1df8f1c70e1a3a"
+  },
+  "checked_at": "2026-12-02T09:48:37.785Z"
+}

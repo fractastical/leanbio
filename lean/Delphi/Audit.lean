@@ -12,9 +12,11 @@ import Delphi.Thompson
 import Delphi.Turing
 import Delphi.Relational
 import Delphi.CellGeometry
+import Delphi.Hygromorphs
 import Delphi.Certificates.AFlyingFish
 import Delphi.Constraints
 import Delphi.BioelectricMemory
+import Delphi.LeakyIntegrateFire
 
 #print axioms Delphi.NeutralChain.fixedBy_tendsto
 #print axioms Delphi.NeutralChain.fixedBy_sub_le
@@ -96,3 +98,17 @@ import Delphi.BioelectricMemory
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_optimal
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_impossible_above_ceiling
 #print axioms Delphi.Hygromorphs.bilayerCurvature_planeStrain_exceeds_narrow_ceiling
+#print axioms Delphi.LeakyIntegrateFire.lif_spiking_state_bounds
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.subthreshold_exp_bound
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.subthreshold_trapping
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.subthreshold_spike_rules_out
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.firingRate_lt_rmax
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.firingRate_strictMono
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.refractory_spike_count_le
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.refractory_rate_rules_out
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.binaryEntropy_le_one
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.binaryEntropy_le_rieke_bound
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.binaryEntropy_mono_on_half
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.refractory_entropy_rate_le
+#print axioms Delphi.LeakyIntegrateFire.LIFNeuron.spike_capacity_rules_out
+#print axioms Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous

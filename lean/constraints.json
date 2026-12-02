@@ -3563,6 +3563,191 @@
     "reached": 0
    },
    "whyNoCandidate": "no enumerated candidate commits a daily energy budget"
+  },
+  {
+   "id": "NE1",
+   "claim_id": "lif-spiking-state-bounds",
+   "status": "verified",
+   "lemma": "Delphi.LeakyIntegrateFire.LIFNeuron.subthreshold_spike_rules_out",
+   "law": "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds",
+   "module": "lean/Delphi/LeakyIntegrateFire.lean",
+   "property": "whether a deterministic LIF neuron can reach threshold under sub-rheobase input",
+   "relation": "if V(t0) < V_th and I(t) ≤ g_L (V_th − E_L) on [t0, t1], then V(t1) < V_th",
+   "symbols": {
+    "E_L": "lif_E_L_mV",
+    "V_th": "lif_V_th_mV",
+    "g_L": "lif_g_L_nS",
+    "C_m": "lif_C_m_pF",
+    "I": "input_current_pA",
+    "V0": "initial_vmem_mV",
+    "V1": "later_vmem_mV"
+   },
+   "requires": [
+    "lif_E_L_mV",
+    "lif_V_th_mV",
+    "lif_g_L_nS",
+    "lif_C_m_pF",
+    "input_current_pA",
+    "initial_vmem_mV",
+    "later_vmem_mV"
+   ],
+   "appliesWhen": [
+    "deterministic_lif_subthreshold"
+   ],
+   "rule": "eliminated when V(t0) < V_th, input I(t) ≤ g_L (V_th − E_L) throughout [t0, t1], and the design claims V(t1) ≥ V_th at t1 ≥ t0",
+   "canEliminate": "a deterministic LIF model claimed to fire from a subthreshold state under input at or below rheobase",
+   "kernelCheckable": true,
+   "label": "LIF subthreshold trapping: no deterministic threshold crossing under sub-rheobase input",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Via the integrating factor u(t) = exp((t − t0) / tau_m) * (V(t) − V_th), any differentiable solution to C_m V'(t) = −g_L(V − E_L) + I(t) with I(t) ≤ I_rh on [t0, t1] satisfies V(t1) − V_th ≤ (V(t0) − V_th) * exp(−(t1 − t0) / tau_m) < 0."
+    ],
+    "assumed": [
+     "Deterministic linear RC subthreshold membrane ODE with fixed leak conductance g_L > 0, capacitance C_m > 0, and fixed hard threshold V_th > E_L.",
+     "No stochastic synaptic or channel noise (fluctuation-driven subthreshold spiking violates the deterministic input bound)."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "deterministic LIF neuron obeying C_m dV/dt = -g_L (V - E_L) + I(t) with E_L < V_th, g_L > 0, C_m > 0, and I(t) <= g_L (V_th - E_L) on [t0, t1]"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits LIF membrane parameters and sub-rheobase input"
+  },
+  {
+   "id": "NE2",
+   "claim_id": "lif-spiking-state-bounds",
+   "status": "verified",
+   "lemma": "Delphi.LeakyIntegrateFire.LIFNeuron.refractory_rate_rules_out",
+   "law": "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds",
+   "module": "lean/Delphi/LeakyIntegrateFire.lean",
+   "property": "whether a spiking neuron's firing rate can exceed the inverse absolute refractory period",
+   "relation": "r ≤ 1 / tau_ref (and strictly r < 1 / tau_ref on the constant-current LIF f-I curve)",
+   "symbols": {
+    "tau_ref": "lif_tau_ref_ms",
+    "r": "firing_rate_kHz"
+   },
+   "requires": [
+    "lif_tau_ref_ms",
+    "firing_rate_kHz"
+   ],
+   "appliesWhen": [
+    "absolute_refractory_lif"
+   ],
+   "rule": "eliminated when the claimed firing rate r > 1 / tau_ref while asserted to come from an admissible refractory spike train on [t0, t0 + T] or the LIF constant-current f-I curve",
+   "canEliminate": "a spiking neuron simulation or firing-rate claim exceeding 1 / tau_ref under an absolute refractory clamp",
+   "kernelCheckable": true,
+   "label": "LIF refractory firing-rate ceiling: steady-state and finite-window firing rate bounded by 1 / tau_ref",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "For every constant current I > I_rh, T_ISI(I) = tau_ref + tau_m * ln((V_inf(I) − V_reset)/(V_inf(I) − V_th)) > tau_ref so firingRate(I) < 1 / tau_ref; for every RefractorySpikeTrain of k spikes whose refractory intervals fit in duration T > 0, k / T ≤ 1 / tau_ref."
+    ],
+    "assumed": [
+     "Absolute refractory period tau_ref > 0 during which no second spike can be initiated.",
+     "In the finite-window bound, each spike's refractory interval [s_i, s_i + tau_ref] fits inside the observation window [t0, t0 + T]."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "LIF neuron with strictly positive absolute refractory period tau_ref > 0 (ms); firing rate r in spikes/ms (kHz)"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits LIF refractory period and firing rate"
+  },
+  {
+   "id": "NE3",
+   "claim_id": "lif-spiking-state-bounds",
+   "status": "verified",
+   "lemma": "Delphi.LeakyIntegrateFire.LIFNeuron.spike_capacity_rules_out",
+   "law": "Delphi.LeakyIntegrateFire.lif_spiking_state_bounds",
+   "module": "lean/Delphi/LeakyIntegrateFire.lean",
+   "property": "whether a binned binary spike train can transmit information faster than the Shannon / Rieke-Strong / refractory entropy ceiling",
+   "relation": "R_info ≤ h2(r * Delta_t) / Delta_t ≤ min(1 / Delta_t, r * log2(e / (r * Delta_t))) and ≤ h2(Delta_t / tau_ref) / Delta_t when Delta_t ≤ tau_ref / 2 and r ≤ 1 / tau_ref",
+   "symbols": {
+    "r": "firing_rate_kHz",
+    "Delta_t": "spike_bin_width_ms",
+    "tau_ref": "lif_tau_ref_ms",
+    "R_info": "information_rate_bits_per_ms"
+   },
+   "requires": [
+    "firing_rate_kHz",
+    "spike_bin_width_ms",
+    "lif_tau_ref_ms",
+    "information_rate_bits_per_ms"
+   ],
+   "appliesWhen": [
+    "binary_binned_spike_train"
+   ],
+   "rule": "eliminated when R_info ≤ h2(r * Delta_t) / Delta_t and the claimed R_info exceeds r * log2(e / (r * Delta_t)), exceeds 1 / Delta_t, or (for Delta_t ≤ tau_ref / 2 and r ≤ 1 / tau_ref) exceeds h2(Delta_t / tau_ref) / Delta_t",
+   "canEliminate": "a neural-coding claim asserting higher bits/s or bits/spike than permitted by binary spike-train entropy at the declared firing rate, bin precision, and refractory period",
+   "kernelCheckable": true,
+   "label": "Spike-train information-rate ceiling: Rieke-Strong bits-per-spike and refractory entropy bounds",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Binary entropy obeys 0 ≤ h2(p) ≤ 1 bit/bin and h2(p) ≤ p * log2(e / p) for all p ∈ (0, 1) via Gibbs' inequality; h2 is monotone nondecreasing on [0, 1/2], so for Delta_t ≤ tau_ref / 2 and r ≤ 1 / tau_ref, h2(r * Delta_t) / Delta_t ≤ h2(Delta_t / tau_ref) / Delta_t ≤ 1 / Delta_t."
+    ],
+    "assumed": [
+     "Spike train is discretized into binary bins of width Delta_t > 0 with marginal spike probability p = r * Delta_t ∈ (0, 1) and information rate bounded by the single-bin marginal entropy rate R_info ≤ h2(r * Delta_t) / Delta_t.",
+     "Multi-bin temporal correlations can only reduce true entropy rate below this independence upper bound."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "binary binned spike train at bin width Delta_t > 0 (ms) and firing rate r > 0 (spikes/ms) with 0 < r * Delta_t < 1 and R_info <= h2(r * Delta_t) / Delta_t"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits spike-train bin width, firing rate, and information rate"
   }
  ]
 }
