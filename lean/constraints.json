@@ -390,6 +390,62 @@
   "mass_change_sign": {
    "unit": "sign of the claimed daily mass change: positive, zero or negative",
    "kind": "sign"
+  },
+  "C_m_F": {
+   "unit": "single-cell membrane capacitance C_m, F (> 0)",
+   "kind": "point"
+  },
+  "g_leak_S": {
+   "unit": "single-cell passive linear leak conductance g_leak, S (> 0)",
+   "kind": "point"
+  },
+  "E_leak_mV": {
+   "unit": "passive leak reversal / resting potential E_leak, mV",
+   "kind": "point"
+  },
+  "rc_vmem_min_init_mV": {
+   "unit": "minimum cell membrane potential across the tissue at t0, mV",
+   "kind": "point"
+  },
+  "rc_vmem_max_init_mV": {
+   "unit": "maximum cell membrane potential across the tissue at t0, mV",
+   "kind": "point"
+  },
+  "rc_vmem_min_later_mV": {
+   "unit": "minimum cell membrane potential observed across the tissue at t1 >= t0, mV",
+   "kind": "point"
+  },
+  "rc_vmem_max_later_mV": {
+   "unit": "maximum cell membrane potential observed across the tissue at t1 >= t0, mV",
+   "kind": "point"
+  },
+  "rc_mean_init_mV": {
+   "unit": "spatial mean cell membrane potential across the n-cell tissue at t0, mV",
+   "kind": "point"
+  },
+  "rc_mean_later_mV": {
+   "unit": "spatial mean cell membrane potential across the n-cell tissue at t1 >= t0, mV",
+   "kind": "point"
+  },
+  "rc_dt_s": {
+   "unit": "elapsed time t1 - t0 between initial and later tissue snapshots, s (>= 0)",
+   "kind": "point"
+  },
+  "rc_coupled": {
+   "unit": "boolean flag: false when all gap-junction conductances G_ij = 0 (uncoupled control), true otherwise",
+   "kind": "flag"
+  },
+  "rc_rest_cell_init_mV": {
+   "unit": "initial potential of a resting cell at t0 (must equal E_leak_mV), mV",
+   "kind": "point"
+  },
+  "rc_rest_cell_later_mV": {
+   "unit": "observed potential of that uncoupled resting cell at t1 >= t0, mV",
+   "kind": "point"
+  },
+  "rc_tolerance_mV": {
+   "unit": "optional non-negative numerical tolerance for rounded/discretized replay checks, mV (>= 0)",
+   "kind": "point"
   }
  },
  "assumptions": {
@@ -431,7 +487,10 @@
   "osmolyte_depth_cap": "lean/Delphi/Perturb.lean OsmolyteDepthCap: teleost internal osmolality rises linearly with depth (TMAO) and cannot exceed seawater's; the isosmotic depth is at most 8200 m (Yancey et al. 2014, a prediction by extrapolation). Teleosts only",
   "isa_troposphere": "lean/Delphi/Perturb.lean ISATroposphere: ρ(h) = ρ0 (1 - β h/T0)^n with ρ0 = 1.225 kg/m^3, T0 = 288.15 K, β = 0.0065 K/m (Narayanan and Osechas 2022), n = g0/(R_d β) - 1 = 4.2559; constant lapse rate, below the tropopause",
   "steady_glide_constant_wind": "one steady glide with horizontal airspeed u and sink s (u/s = L/D <= (L/D)max), constant along-track wind w (positive tailwind) with w >= -u, no vertical air motion",
-  "daily_energy_conservation": "eps dm = a I - (R + Act + s a I) over a day with every cost listed (routine, activity, SDA as a fraction s of digestible energy, Bihun et al. 2024: 0.06 in walleye); excretory losses inside a"
+  "daily_energy_conservation": "eps dm = a I - (R + Act + s a I) over a day with every cost listed (routine, activity, SDA as a fraction s of digestible energy, Bihun et al. 2024: 0.06 in walleye); excretory losses inside a",
+  "passive_rc_network": "identical linear passive RC cells (C_m > 0, g_leak > 0, E_leak; named hypothesis PassiveRCCell) coupled by nonnegative gap-junction conductances G_ij >= 0 (PassiveRCNetwork), with no active voltage-gated channels or external current injection after t0",
+  "passive_rc_network_symmetric": "PassiveRCNetwork with n > 0 cells and symmetric passive gap-junction conductances G_ij = G_ji >= 0, so pairwise gap-junction currents cancel in the spatial mean",
+  "passive_rc_network_uncoupled": "PassiveRCNetwork with G_ij = 0 for all i, j (uncoupled control), so each cell evolves independently as C_m dV_i/dt = -g_leak (V_i - E_leak)"
  },
  "constraints": [
   {
@@ -3563,6 +3622,195 @@
     "reached": 0
    },
    "whyNoCandidate": "no enumerated candidate commits a daily energy budget"
+  },
+  {
+   "id": "RC1",
+   "claim_id": "passive-rc-network",
+   "status": "verified",
+   "lemma": "Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out",
+   "law": "Delphi.PassiveRC.passive_rc_network_law",
+   "module": "lean/Delphi/PassiveRCNetwork.lean",
+   "property": "whether any cell in a passive RC gap-junction network can exit the closed voltage envelope spanned by initial voltages and E_leak",
+   "relation": "min(min_j V_j(t0), E_leak) <= V_i(t1) <= max(max_j V_j(t0), E_leak) for all i and t1 >= t0 (any G_ij >= 0)",
+   "symbols": {
+    "E_leak": "E_leak_mV",
+    "min V(t0)": "rc_vmem_min_init_mV",
+    "max V(t0)": "rc_vmem_max_init_mV",
+    "min V(t1)": "rc_vmem_min_later_mV",
+    "max V(t1)": "rc_vmem_max_later_mV"
+   },
+   "requires": [
+    "E_leak_mV",
+    "rc_vmem_min_init_mV",
+    "rc_vmem_max_init_mV",
+    "rc_vmem_min_later_mV",
+    "rc_vmem_max_later_mV"
+   ],
+   "appliesWhen": [
+    "passive_rc_network"
+   ],
+   "rule": "eliminated when min V(t1) < min(min V(t0), E_leak) - tol or max V(t1) > max(max V(t0), E_leak) + tol",
+   "canEliminate": "a trajectory or claim where a passive RC network exhibits voltage overshoot above max(V(t0), E_leak) or undershoot below min(V(t0), E_leak) without active channels or external forcing",
+   "kernelCheckable": true,
+   "label": "Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "By discrete maximum principle on [t0, t1], no differentiable solution of C_m V_i' = -g_leak (V_i - E_leak) + sum_j G_ij (V_j - V_i) with C_m > 0, g_leak > 0, G_ij >= 0 can exit [min(min_j V_j(t0), E_leak), max(max_j V_j(t0), E_leak)]."
+    ],
+    "assumed": [
+     "Every cell obeys the same uniform linear passive RC leak (PassiveRCCell) with no active voltage-gated depolarization/polarization currents and no external current injection during [t0, t1].",
+     "Gap-junction conductances G_ij >= 0 are passive and nonnegative; exact ODE trajectories have zero rounding error (floating-point replay checks use an explicit rc_tolerance_mV)."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "uniform linear passive RC cells coupled by nonnegative gap junctions G_ij >= 0 (PassiveRCNetwork), unforced after t0; potentials in mV"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits a passive RC network voltage trajectory"
+  },
+  {
+   "id": "RC2",
+   "claim_id": "passive-rc-network",
+   "status": "verified",
+   "lemma": "Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out",
+   "law": "Delphi.PassiveRC.PassiveRCNetwork.meanVoltage_decay",
+   "module": "lean/Delphi/PassiveRCNetwork.lean",
+   "property": "whether the spatial mean voltage of a symmetrically coupled passive RC tissue decays at the exact single-cell time constant tau = C_m / g_leak independently of contact topology",
+   "relation": "mean(V(t1)) - E_leak = (mean(V(t0)) - E_leak) * exp(-(g_leak / C_m) * (t1 - t0)) for all symmetric G_ij = G_ji >= 0",
+   "symbols": {
+    "C_m": "C_m_F",
+    "g_leak": "g_leak_S",
+    "E_leak": "E_leak_mV",
+    "mean V(t0)": "rc_mean_init_mV",
+    "dt": "rc_dt_s",
+    "mean V(t1)": "rc_mean_later_mV"
+   },
+   "requires": [
+    "C_m_F",
+    "g_leak_S",
+    "E_leak_mV",
+    "rc_mean_init_mV",
+    "rc_dt_s",
+    "rc_mean_later_mV"
+   ],
+   "appliesWhen": [
+    "passive_rc_network_symmetric"
+   ],
+   "rule": "eliminated when |mean(V(t1)) - (E_leak + (mean(V(t0)) - E_leak) * exp(-(g_leak / C_m) * dt))| > tol",
+   "canEliminate": "a trajectory or claim where symmetric passive gap-junction rewiring alters the global spatial mean decay rate away from tau = C_m / g_leak (or signals asymmetric coupling, active channels, non-uniform leak, or numerical drift)",
+   "kernelCheckable": true,
+   "label": "Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "For any symmetric G_ij = G_ji >= 0 and n > 0, sum_i sum_j G_ij (V_j - V_i) = 0, so the spatial mean satisfies d(mean V)/dt = -(g_leak / C_m) * (mean V - E_leak) and equals E_leak + (mean(V(t0)) - E_leak) * exp(-(g_leak / C_m) * (t1 - t0))."
+    ],
+    "assumed": [
+     "Symmetric gap-junction coupling G_ij = G_ji >= 0 and identical C_m, g_leak, E_leak across all n > 0 cells, with fixed cell count on [t0, t1].",
+     "Constrains the global spatial mean across all n cells, NOT the local or core-subset peak depolarization (which depends strongly on contact topology)."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "n > 0 identical PassiveRCCell membranes with symmetric passive gap junctions G_ij = G_ji >= 0, unforced after t0; C_m in F, g_leak in S, potentials in mV, dt in s"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits a passive RC spatial-mean decay trace"
+  },
+  {
+   "id": "RC3",
+   "claim_id": "passive-rc-network",
+   "status": "verified",
+   "lemma": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out",
+   "law": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_rest_invariant",
+   "module": "lean/Delphi/PassiveRCNetwork.lean",
+   "property": "whether a resting cell in an uncoupled passive RC tissue (G_ij = 0) can depart from E_leak",
+   "relation": "(∀ j, G_ij = 0) ∧ V_i(t0) = E_leak  ⇒  V_i(t1) = E_leak for all t1 >= t0",
+   "symbols": {
+    "E_leak": "E_leak_mV",
+    "coupled": "rc_coupled",
+    "V_i(t0)": "rc_rest_cell_init_mV",
+    "V_i(t1)": "rc_rest_cell_later_mV"
+   },
+   "requires": [
+    "E_leak_mV",
+    "rc_coupled",
+    "rc_rest_cell_init_mV",
+    "rc_rest_cell_later_mV"
+   ],
+   "appliesWhen": [
+    "passive_rc_network_uncoupled"
+   ],
+   "rule": "eliminated when rc_coupled is false, |V_i(t0) - E_leak| <= tol, and |V_i(t1) - E_leak| > tol",
+   "canEliminate": "an uncoupled (G_ij = 0) control trajectory where a cell initialized at rest E_leak depolarizes or hyperpolarizes without gap-junction coupling or external forcing",
+   "kernelCheckable": true,
+   "label": "Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "When G_ij = 0 for all j, cell i satisfies V_i(t1) - E_leak = (V_i(t0) - E_leak) * exp(-(g_leak / C_m) * (t1 - t0)); if V_i(t0) = E_leak, then V_i(t1) = E_leak for all t1 >= t0."
+    ],
+    "assumed": [
+     "Zero gap-junction conductance (G_ij = 0 for all neighbors j) on [t0, t1], uniform passive RC leak with reversal E_leak, and no external forcing or noise.",
+     "Does not apply when rc_coupled is true (coupled networks can spread depolarization to cells that began at E_leak)."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "uncoupled (G_ij = 0) PassiveRCNetwork control with cell i initialized at E_leak, unforced after t0; potentials in mV"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits an uncoupled passive RC control cell"
   }
  ]
 }
