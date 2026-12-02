@@ -28,15 +28,15 @@ How to read this file:
 | on the public law graph | 78 |
 | on the public law graph with a different version or status than here | 0 |
 | not yet on delphibio.org | 0 |
-| with at least one linked claim | 30 |
+| with at least one linked claim | 31 |
 | with at least one data-test run on a linked claim | 18 |
 | with at least one dataset named by such a run | 14 |
 | with at least one dataset record for a scope taxon | 14 |
 | with at least one dataset of either kind | 28 |
-| with no claim, no data test and no dataset | 34 |
+| with no claim, no data test and no dataset | 33 |
 | on the public law graph but with no law file here | 0 |
 
-Across all laws: 36 distinct claims, 27 distinct data-test runs, 26 distinct test dataset names, 9 distinct taxon dataset records. By registry status: 36 accepted, 30 candidate, 3 contested, 6 proposed, 3 retired.
+Across all laws: 40 distinct claims, 27 distinct data-test runs, 26 distinct test dataset names, 9 distinct taxon dataset records. By registry status: 36 accepted, 30 candidate, 3 contested, 6 proposed, 3 retired.
 
 ## Index
 
@@ -56,7 +56,7 @@ Across all laws: 36 distinct claims, 27 distinct data-test runs, 26 distinct tes
 | [`bee-cell-rhombic-closure`](#bee-cell-rhombic-closure) | candidate | theorem | [open](https://delphibio.org/laws/#bee-cell-rhombic-closure) | 1 | 1: 1 inconclusive | none | none |
 | [`bilayer-curvature`](#bilayer-curvature) | candidate | theorem | [open](https://delphibio.org/laws/#bilayer-curvature) | 1 | 2: 2 supports | 4 | none |
 | [`bilayer-curvature-wide-strip`](#bilayer-curvature-wide-strip) | candidate | theorem | [open](https://delphibio.org/laws/#bilayer-curvature-wide-strip) | 1 | 2: 2 supports | 4 | none |
-| [`bioelectric-bistable-memory`](#bioelectric-bistable-memory) | candidate | theorem-from-hypothesis | [open](https://delphibio.org/laws/#bioelectric-bistable-memory) | none | none | none | none |
+| [`bioelectric-bistable-memory`](#bioelectric-bistable-memory) | candidate | theorem-from-hypothesis | [open](https://delphibio.org/laws/#bioelectric-bistable-memory) | 4 | none | none | none |
 | [`blueprint-well-formedness`](#blueprint-well-formedness) | accepted | theorem | [open](https://delphibio.org/laws/#blueprint-well-formedness) | none | none | none | none |
 | [`bragg-cubic-ratio`](#bragg-cubic-ratio) | candidate | theorem | [open](https://delphibio.org/laws/#bragg-cubic-ratio) | 3 | 2: 2 supports | 1 | none |
 | [`crystallographic-restriction`](#crystallographic-restriction) | candidate | theorem | [open](https://delphibio.org/laws/#crystallographic-restriction) | 2 | none | none | none |
@@ -346,8 +346,12 @@ Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction n
 - Registry: status `candidate`, class `theorem-from-hypothesis`, kind `biological`, version 1.0.0; [law file](lean/registry/laws/bioelectric-bistable-memory.json)
 - Lean: [`lean/Delphi/BioelectricMemory.lean`](lean/Delphi/BioelectricMemory.lean), `Delphi.BioelectricMemory.bistable_memory_law`, structure `Delphi.BioelectricMemory.BistableVmem`
 - Law graph: <https://delphibio.org/laws/#bioelectric-bistable-memory>
-- Claims: none linked
-- Data tests: none, because no claim is linked
+- Claims (4):
+  - `levin-2016-allen-whitepaper-08` (not in the claim graph page data in the snapshot, so not linked). Linked via `declared` in the law file here; the law graph in the snapshot does not join it.
+  - `levin-2016-allen-whitepaper-12` (not in the claim graph page data in the snapshot, so not linked). Linked via `declared` in the law file here; the law graph in the snapshot does not join it.
+  - `levin-2022-tame-15` (not in the claim graph page data in the snapshot, so not linked). Linked via `declared` in the law file here; the law graph in the snapshot does not join it.
+  - `levin-2022-tame-21` (not in the claim graph page data in the snapshot, so not linked). Linked via `declared` in the law file here; the law graph in the snapshot does not join it.
+- Data tests: none; no linked claim has a data-test run
 - Scope taxa and their dataset records (1 taxon):
   - `any`: applies to any taxon; no taxon dataset records
 
