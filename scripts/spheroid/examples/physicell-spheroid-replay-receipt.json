@@ -1,0 +1,2324 @@
+{
+  "schema": "delphi.spheroid-lean-receipt/0.1.0",
+  "generated_at": "2026-12-02T11:11:29.584Z",
+  "replay": {
+    "kind": "bistable-extended-replay",
+    "file": "physicell-spheroid-replay.json",
+    "sha256": "27f3d258cd95792b03b87f87583e261822217775dfcc4511dd838ee790cead4f",
+    "source": {
+      "commit": "dbd3499250141b27600e91e501c54c46f68f2763",
+      "sample": "cancer_immune, PhysiCell 1.14.2",
+      "time": 0,
+      "timeUnits": "min",
+      "spaceUnits": "microns",
+      "xmlSha256": "9fea95bcd6d7cb30e8a6c974938e0f1df96307ba2e1b9b4debbead794df278b6",
+      "matSha256": "6cb037f0da4f134fb7ac968c9069b332a52a496fa1d16ede8077a85afc2752e8"
+    },
+    "model": {
+      "commit": "7c061c5041c4a75b074f59d94235ff8cb7f24f50",
+      "restMv": -70,
+      "startMv": -38,
+      "capacitanceF": 1e-11,
+      "leakS": 2e-11,
+      "coupledS": 7.5e-10,
+      "tau_s": 0.5,
+      "stepSeconds": 0.0005,
+      "voltagePrecisionMv": null
+    },
+    "tolerance_mV": 0.002
+  },
+  "lean": {
+    "lawset": "1.8.1",
+    "checker_source": "scripts/spheroid/bioelectric-check.mjs",
+    "bm_checker_source": "scripts/spheroid/bioelectric-check.mjs",
+    "laws": [
+      "passive-rc-network",
+      "bioelectric-bistable-memory"
+    ],
+    "proof_urls": {
+      "passive_rc_network": "https://github.com/fractastical/leanbio/blob/d077319453202d7003138ca075aa805a2ed199d8/lean/Delphi/PassiveRCNetwork.lean",
+      "bioelectric_bistable_memory": "https://github.com/fractastical/leanbio/blob/37b99b5bb385779d5e7ed71bc14bfad1b351adac/lean/Delphi/BioelectricMemory.lean"
+    },
+    "bm3_available": true,
+    "kernel_note": "evaluates the same formulas; not a kernel check: kernel certificates exist only for the recorded examples"
+  },
+  "summary": {
+    "traces_checked": 4,
+    "rc1_all_hold": true,
+    "rc2_all_hold": true,
+    "rc3_uncoupled_holds": true,
+    "max_rc1_envelope_exit_mV": 0,
+    "max_rc2_mean_decay_residual_mV": 0.00042597878316996685,
+    "max_rc3_uncoupled_departure_mV": 0,
+    "bm3_by_threshold": [
+      {
+        "V_thresh_mV": -42,
+        "verdicts": [
+          {
+            "trace": "full_3d",
+            "available": true,
+            "computed_verdict": "cannot-evaluate",
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved"
+          },
+          {
+            "trace": "within_layers",
+            "available": true,
+            "computed_verdict": "cannot-evaluate",
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved"
+          },
+          {
+            "trace": "edge_matched",
+            "available": true,
+            "computed_verdict": "cannot-evaluate",
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved"
+          },
+          {
+            "trace": "uncoupled",
+            "available": true,
+            "computed_verdict": "cannot-evaluate",
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved"
+          }
+        ]
+      },
+      {
+        "V_thresh_mV": -35,
+        "verdicts": [
+          {
+            "trace": "full_3d",
+            "available": true,
+            "computed_verdict": "holds",
+            "note": "the claimed potential stays in the basin the whole fragment started in"
+          },
+          {
+            "trace": "within_layers",
+            "available": true,
+            "computed_verdict": "holds",
+            "note": "the claimed potential stays in the basin the whole fragment started in"
+          },
+          {
+            "trace": "edge_matched",
+            "available": true,
+            "computed_verdict": "holds",
+            "note": "the claimed potential stays in the basin the whole fragment started in"
+          },
+          {
+            "trace": "uncoupled",
+            "available": true,
+            "computed_verdict": "holds",
+            "note": "the claimed potential stays in the basin the whole fragment started in"
+          }
+        ]
+      }
+    ],
+    "bistable_runs_checked": 11,
+    "bistable_same_side_bm3_all_hold": true,
+    "bistable_mixed_runs_outside_one_basin": true
+  },
+  "traces": [
+    {
+      "id": "full_3d",
+      "viewer_case": "full",
+      "label": "Full 3D contact graph",
+      "coupled": true,
+      "n_cells": 859,
+      "n_edges": 3680,
+      "n_frames": 101,
+      "time_window_s": [
+        0,
+        0.8
+      ],
+      "initial_summary_mV": {
+        "min": -70,
+        "max": -38,
+        "mean": -68.43539,
+        "rest_cell_count": 817
+      },
+      "later_envelope_mV": {
+        "min": -70,
+        "max": -38
+      },
+      "constraints": {
+        "RC1": {
+          "id": "RC1",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "E_leak_mV": -70,
+            "envelope_lo_mV": -70,
+            "envelope_hi_mV": -38,
+            "rc_vmem_min_later_mV": -70,
+            "rc_vmem_max_later_mV": -38,
+            "max_envelope_exit_mV": 0,
+            "tolerance_mV": 0.002
+          },
+          "note": "all cells remain inside the passive RC voltage envelope [min(V(t0), E_leak), max(V(t0), E_leak)]",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 0,
+          "worst_time_s": 0
+        },
+        "RC2": {
+          "id": "RC2",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "C_m_F": 1e-11,
+            "g_leak_S": 2e-11,
+            "tau_s": 0.5,
+            "E_leak_mV": -70,
+            "rc_dt_s": 0.68,
+            "rc_mean_init_mV": -68.43538998835855,
+            "predicted_mean_later_mV": -69.5984259787828,
+            "rc_mean_later_mV": -69.59799999999963,
+            "abs_residual_mV": 0.00042597878316996685,
+            "tolerance_mV": 0.002
+          },
+          "note": "spatial mean voltage matches the topology-invariant passive RC exponential decay within tolerance",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 85,
+          "worst_time_s": 0.68
+        },
+        "RC3": {
+          "id": "RC3",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "cannot-evaluate",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "rc_coupled": true,
+            "E_leak_mV": -70,
+            "rc_rest_cell_init_mV": -70,
+            "rc_rest_cell_later_mV": -59.871
+          },
+          "note": "COUPLED NETWORK: rc_coupled is true, so uncoupled_spread_rules_out (G_ij = 0) does not apply; depolarization may spread from neighbors",
+          "missing_inputs": [
+            "rc_coupled === false"
+          ],
+          "rest_cells_tracked": 817,
+          "worst_cell_index": 272,
+          "worst_frame": 1,
+          "worst_time_s": 0.008
+        },
+        "BM3": [
+          {
+            "V_thresh_mV": -42,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "cannot-evaluate",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -42,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38
+            },
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+            "missing_inputs": [
+              "a fragment with every cell on one side of V_thresh"
+            ]
+          },
+          {
+            "V_thresh_mV": -35,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "holds",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -35,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38,
+              "basin": "hyperpolarized",
+              "vmem_after_cut_mV": -45.726
+            },
+            "note": "the claimed potential stays in the basin the whole fragment started in",
+            "missing_inputs": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "within_layers",
+      "viewer_case": "layer",
+      "label": "Within-layer edges only",
+      "coupled": true,
+      "n_cells": 859,
+      "n_edges": 2218,
+      "n_frames": 101,
+      "time_window_s": [
+        0,
+        0.8
+      ],
+      "initial_summary_mV": {
+        "min": -70,
+        "max": -38,
+        "mean": -68.43539,
+        "rest_cell_count": 817
+      },
+      "later_envelope_mV": {
+        "min": -70,
+        "max": -38
+      },
+      "constraints": {
+        "RC1": {
+          "id": "RC1",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "E_leak_mV": -70,
+            "envelope_lo_mV": -70,
+            "envelope_hi_mV": -38,
+            "rc_vmem_min_later_mV": -70,
+            "rc_vmem_max_later_mV": -38,
+            "max_envelope_exit_mV": 0,
+            "tolerance_mV": 0.002
+          },
+          "note": "all cells remain inside the passive RC voltage envelope [min(V(t0), E_leak), max(V(t0), E_leak)]",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 0,
+          "worst_time_s": 0
+        },
+        "RC2": {
+          "id": "RC2",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "C_m_F": 1e-11,
+            "g_leak_S": 2e-11,
+            "tau_s": 0.5,
+            "E_leak_mV": -70,
+            "rc_dt_s": 0.8,
+            "rc_mean_init_mV": -68.43538998835855,
+            "predicted_mean_later_mV": -69.68411068663002,
+            "rc_mean_later_mV": -69.68424447031468,
+            "abs_residual_mV": 0.00013378368466021584,
+            "tolerance_mV": 0.002
+          },
+          "note": "spatial mean voltage matches the topology-invariant passive RC exponential decay within tolerance",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 100,
+          "worst_time_s": 0.8
+        },
+        "RC3": {
+          "id": "RC3",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "cannot-evaluate",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "rc_coupled": true,
+            "E_leak_mV": -70,
+            "rc_rest_cell_init_mV": -70,
+            "rc_rest_cell_later_mV": -58.966
+          },
+          "note": "COUPLED NETWORK: rc_coupled is true, so uncoupled_spread_rules_out (G_ij = 0) does not apply; depolarization may spread from neighbors",
+          "missing_inputs": [
+            "rc_coupled === false"
+          ],
+          "rest_cells_tracked": 817,
+          "worst_cell_index": 272,
+          "worst_frame": 1,
+          "worst_time_s": 0.008
+        },
+        "BM3": [
+          {
+            "V_thresh_mV": -42,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "cannot-evaluate",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -42,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38
+            },
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+            "missing_inputs": [
+              "a fragment with every cell on one side of V_thresh"
+            ]
+          },
+          {
+            "V_thresh_mV": -35,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "holds",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -35,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38,
+              "basin": "hyperpolarized",
+              "vmem_after_cut_mV": -45.162
+            },
+            "note": "the claimed potential stays in the basin the whole fragment started in",
+            "missing_inputs": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge_matched",
+      "viewer_case": "matched",
+      "label": "Edge-matched cross-depth control",
+      "coupled": true,
+      "n_cells": 859,
+      "n_edges": 2218,
+      "n_frames": 101,
+      "time_window_s": [
+        0,
+        0.8
+      ],
+      "initial_summary_mV": {
+        "min": -70,
+        "max": -38,
+        "mean": -68.43539,
+        "rest_cell_count": 817
+      },
+      "later_envelope_mV": {
+        "min": -70,
+        "max": -38
+      },
+      "constraints": {
+        "RC1": {
+          "id": "RC1",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "E_leak_mV": -70,
+            "envelope_lo_mV": -70,
+            "envelope_hi_mV": -38,
+            "rc_vmem_min_later_mV": -70,
+            "rc_vmem_max_later_mV": -38,
+            "max_envelope_exit_mV": 0,
+            "tolerance_mV": 0.002
+          },
+          "note": "all cells remain inside the passive RC voltage envelope [min(V(t0), E_leak), max(V(t0), E_leak)]",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 0,
+          "worst_time_s": 0
+        },
+        "RC2": {
+          "id": "RC2",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "C_m_F": 1e-11,
+            "g_leak_S": 2e-11,
+            "tau_s": 0.5,
+            "E_leak_mV": -70,
+            "rc_dt_s": 0.728,
+            "rc_mean_init_mV": -68.43538998835855,
+            "predicted_mean_later_mV": -69.63518445193615,
+            "rc_mean_later_mV": -69.63522002328278,
+            "abs_residual_mV": 0.00003557134662912631,
+            "tolerance_mV": 0.002
+          },
+          "note": "spatial mean voltage matches the topology-invariant passive RC exponential decay within tolerance",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 91,
+          "worst_time_s": 0.728
+        },
+        "RC3": {
+          "id": "RC3",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "cannot-evaluate",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "rc_coupled": true,
+            "E_leak_mV": -70,
+            "rc_rest_cell_init_mV": -70,
+            "rc_rest_cell_later_mV": -57.016
+          },
+          "note": "COUPLED NETWORK: rc_coupled is true, so uncoupled_spread_rules_out (G_ij = 0) does not apply; depolarization may spread from neighbors",
+          "missing_inputs": [
+            "rc_coupled === false"
+          ],
+          "rest_cells_tracked": 817,
+          "worst_cell_index": 474,
+          "worst_frame": 1,
+          "worst_time_s": 0.008
+        },
+        "BM3": [
+          {
+            "V_thresh_mV": -42,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "cannot-evaluate",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -42,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38
+            },
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+            "missing_inputs": [
+              "a fragment with every cell on one side of V_thresh"
+            ]
+          },
+          {
+            "V_thresh_mV": -35,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "holds",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -35,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38,
+              "basin": "hyperpolarized",
+              "vmem_after_cut_mV": -40.663
+            },
+            "note": "the claimed potential stays in the basin the whole fragment started in",
+            "missing_inputs": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncoupled",
+      "viewer_case": "off",
+      "label": "Uncoupled control (G_ij = 0)",
+      "coupled": false,
+      "n_cells": 859,
+      "n_edges": 0,
+      "n_frames": 101,
+      "time_window_s": [
+        0,
+        0.8
+      ],
+      "initial_summary_mV": {
+        "min": -70,
+        "max": -38,
+        "mean": -68.43539,
+        "rest_cell_count": 817
+      },
+      "later_envelope_mV": {
+        "min": -70,
+        "max": -38
+      },
+      "constraints": {
+        "RC1": {
+          "id": "RC1",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "E_leak_mV": -70,
+            "envelope_lo_mV": -70,
+            "envelope_hi_mV": -38,
+            "rc_vmem_min_later_mV": -70,
+            "rc_vmem_max_later_mV": -38,
+            "max_envelope_exit_mV": 0,
+            "tolerance_mV": 0.002
+          },
+          "note": "all cells remain inside the passive RC voltage envelope [min(V(t0), E_leak), max(V(t0), E_leak)]",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 0,
+          "worst_time_s": 0
+        },
+        "RC2": {
+          "id": "RC2",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "C_m_F": 1e-11,
+            "g_leak_S": 2e-11,
+            "tau_s": 0.5,
+            "E_leak_mV": -70,
+            "rc_dt_s": 0.272,
+            "rc_mean_init_mV": -68.43538998835855,
+            "predicted_mean_later_mV": -69.0918660605947,
+            "rc_mean_later_mV": -69.09184167636785,
+            "abs_residual_mV": 0.000024384226847473656,
+            "tolerance_mV": 0.002
+          },
+          "note": "spatial mean voltage matches the topology-invariant passive RC exponential decay within tolerance",
+          "missing_inputs": [],
+          "frames_checked": 101,
+          "frames_violated": 0,
+          "worst_frame": 34,
+          "worst_time_s": 0.272
+        },
+        "RC3": {
+          "id": "RC3",
+          "law_id": "passive-rc-network",
+          "law_status": "not-in-lawset",
+          "theorem": "Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out",
+          "module": "lean/Delphi/PassiveRCNetwork.lean",
+          "band": "hypothesis",
+          "verdict": "not-in-lawset",
+          "computed_verdict": "holds",
+          "scope_in_range": true,
+          "scope_reason": null,
+          "numbers": {
+            "E_leak_mV": -70,
+            "rc_coupled": false,
+            "rc_rest_cell_init_mV": -70,
+            "rc_rest_cell_later_mV": -70,
+            "abs_departure_mV": 0,
+            "tolerance_mV": 0.002
+          },
+          "note": "uncoupled cell initialized at E_leak remains at E_leak within tolerance",
+          "missing_inputs": [],
+          "rest_cells_tracked": 817,
+          "worst_cell_index": 0,
+          "worst_frame": 0,
+          "worst_time_s": 0
+        },
+        "BM3": [
+          {
+            "V_thresh_mV": -42,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "cannot-evaluate",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -42,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38
+            },
+            "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+            "missing_inputs": [
+              "a fragment with every cell on one side of V_thresh"
+            ]
+          },
+          {
+            "V_thresh_mV": -35,
+            "available": true,
+            "extremum_frame": 1,
+            "extremum_time_s": 0.008,
+            "id": "BM3",
+            "law_id": "bioelectric-bistable-memory",
+            "law_status": "not-in-lawset",
+            "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+            "module": "lean/Delphi/BioelectricMemory.lean",
+            "band": "hypothesis",
+            "verdict": "not-in-lawset",
+            "computed_verdict": "holds",
+            "scope_in_range": true,
+            "scope_reason": null,
+            "numbers": {
+              "V_thresh": -35,
+              "tissue_vmem_min_mV": -70,
+              "tissue_vmem_max_mV": -38,
+              "basin": "hyperpolarized",
+              "vmem_after_cut_mV": -38.508
+            },
+            "note": "the claimed potential stays in the basin the whole fragment started in",
+            "missing_inputs": []
+          }
+        ]
+      }
+    }
+  ],
+  "bistable": {
+    "schema": "physicell-bistable-extension.v1",
+    "proof_url": "https://github.com/fractastical/leanbio/blob/37b99b5bb385779d5e7ed71bc14bfad1b351adac/lean/Delphi/BioelectricMemory.lean",
+    "equilibria_mV": {
+      "V_hyper": -65,
+      "V_thresh": -42,
+      "V_depol": -20
+    },
+    "runs_checked": 11,
+    "same_side_bm3_all_hold": true,
+    "mixed_runs_outside_one_basin": true,
+    "runs": [
+      {
+        "run_index": 0,
+        "kind": "same-side",
+        "seed_mV": -45,
+        "seeded_count": 42,
+        "coupling_factor": 1,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -45,
+            "later_min_mV": -65,
+            "later_max_mV": -49.626999999999995,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "holds",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -45,
+                "basin": "hyperpolarized",
+                "vmem_after_cut_mV": -49.626999999999995
+              },
+              "note": "the claimed potential stays in the basin the whole fragment started in",
+              "missing_inputs": []
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -45,
+            "later_min_mV": -65,
+            "later_max_mV": -49.268,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "holds",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -45,
+                "basin": "hyperpolarized",
+                "vmem_after_cut_mV": -49.268
+              },
+              "note": "the claimed potential stays in the basin the whole fragment started in",
+              "missing_inputs": []
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -45,
+            "later_min_mV": -65,
+            "later_max_mV": -46.399,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "holds",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -45,
+                "basin": "hyperpolarized",
+                "vmem_after_cut_mV": -46.399
+              },
+              "note": "the claimed potential stays in the basin the whole fragment started in",
+              "missing_inputs": []
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -45,
+            "later_min_mV": -65,
+            "later_max_mV": -45.022999999999996,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "holds",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -45,
+                "basin": "hyperpolarized",
+                "vmem_after_cut_mV": -45.022999999999996
+              },
+              "note": "the claimed potential stays in the basin the whole fragment started in",
+              "missing_inputs": []
+            }
+          }
+        }
+      },
+      {
+        "run_index": 1,
+        "kind": "mixed",
+        "seed_mV": -38,
+        "seeded_count": 42,
+        "coupling_factor": 1,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -38,
+            "later_min_mV": -65,
+            "later_max_mV": -44.194,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -38
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -38,
+            "later_min_mV": -65,
+            "later_max_mV": -43.709,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -38
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -38,
+            "later_min_mV": -65,
+            "later_max_mV": -39.829,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -38
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -38,
+            "later_min_mV": -65,
+            "later_max_mV": -33.805,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 42,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 100,
+              "extremum_time_s": 0.8,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -38
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 2,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 42,
+        "coupling_factor": 0.25,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -21.4,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -21.384,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.121000000000002,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 42,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 3,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 42,
+        "coupling_factor": 1,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -30.277,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -29.470999999999997,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -23.058,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 42,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 4,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 42,
+        "coupling_factor": 4,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -64.985,
+            "later_max_mV": -51.206,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -46.768,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -38.212,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 42,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 5,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 126,
+        "coupling_factor": 0.25,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.095999999999997,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.130000000000003,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.003,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 126,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 6,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 126,
+        "coupling_factor": 1,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -22.055999999999997,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -22.851,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.265,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 126,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 7,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 126,
+        "coupling_factor": 4,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -64.897,
+            "later_max_mV": -37.18,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -35.772,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -26.573999999999998,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 126,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 8,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 258,
+        "coupling_factor": 0.25,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.000999999999998,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.000999999999998,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 6,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 258,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 9,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 258,
+        "coupling_factor": 1,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -64.999,
+            "later_max_mV": -20.168,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.156999999999996,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20.006,
+            "new_crossings": 6,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 258,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "run_index": 10,
+        "kind": "sweep",
+        "seed_mV": -20,
+        "seeded_count": 258,
+        "coupling_factor": 4,
+        "cases": {
+          "full": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -64.496,
+            "later_max_mV": -26.896,
+            "new_crossings": 5,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "layer": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -25.433999999999997,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "matched": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -21.353,
+            "new_crossings": 6,
+            "new_above_at_end": 0,
+            "all_above_at_end": 0,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          },
+          "off": {
+            "initial_min_mV": -65,
+            "initial_max_mV": -20,
+            "later_min_mV": -65,
+            "later_max_mV": -20,
+            "new_crossings": 0,
+            "new_above_at_end": 0,
+            "all_above_at_end": 258,
+            "BM3": {
+              "available": true,
+              "extremum_frame": 1,
+              "extremum_time_s": 0.008,
+              "id": "BM3",
+              "law_id": "bioelectric-bistable-memory",
+              "law_status": "not-in-lawset",
+              "theorem": "Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out",
+              "module": "lean/Delphi/BioelectricMemory.lean",
+              "band": "hypothesis",
+              "verdict": "not-in-lawset",
+              "computed_verdict": "cannot-evaluate",
+              "scope_in_range": true,
+              "scope_reason": null,
+              "numbers": {
+                "V_thresh": -42,
+                "tissue_vmem_min_mV": -65,
+                "tissue_vmem_max_mV": -20
+              },
+              "note": "MIXED STATE: the fragment has cells on both sides of the threshold (or on it). The lemma covers only a fragment wholly in one basin, so nothing is ruled out here; the mixed-state case is not proved",
+              "missing_inputs": [
+                "a fragment with every cell on one side of V_thresh"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}
