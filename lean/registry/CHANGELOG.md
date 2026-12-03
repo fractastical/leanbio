@@ -6,6 +6,31 @@ or contested law keeps its file, so a verdict computed against an older law set 
 
 ## Proposal note (2026-12-02, no law set change)
 
+Extends the NeuroEval computational-neuroscience evaluation rubric (`doi:10.5281/zenodo.20690622`,
+Neural-Coding / Information-Theoretic Rigor dimension) with a machine-checked LIF spiking-neuron
+state-space module:
+
+- `lif-spiking-state-bounds` `1.0.0` (biological, `candidate`, `approval: null`) added via
+  `propose.mjs --write` (`lean/Delphi/LeakyIntegrateFire.lean`): defines the hybrid phase space
+  (`NeuronPhase`, `AdmissibleState`, `RefractorySpikeTrain`) under `LIFNeuron` (`E_L < V_th`,
+  `V_reset < V_th`, `g_L > 0`, `C_m > 0`, `tau_ref > 0`), proves exact subthreshold exponential
+  trapping under time-varying input `I(t) <= I_rh` (`subthreshold_exp_bound`, `subthreshold_trapping`),
+  exact suprathreshold `f-I` monotonicity and refractory firing-rate ceiling (`firingRate_lt_rmax`,
+  `firingRate_strictMono`, `refractory_spike_count_le`), and binary spike-train entropy ceilings
+  including the Rieke–Strong per-spike bound and refractory monotonicity tightening
+  (`binaryEntropy_le_one`, `binaryEntropy_le_rieke_bound`, `binaryEntropy_mono_on_half`,
+  `refractory_entropy_rate_le`).
+- Three eliminating lemmas mapped as constraints `NE1` (`subthreshold_spike_rules_out`), `NE2`
+  (`refractory_rate_rules_out`), and `NE3` (`spike_capacity_rules_out`) in `lean/constraints.json`.
+- Non-vacuity witness (`lifNeuron_nonvacuous`) at cortical pyramidal parameters (`E_L = -70 mV`,
+  `V_reset = -65 mV`, `V_th = -50 mV`, `g_L = 10 nS`, `C_m = 200 pF`, `tau_ref = 2 ms`). All
+  checker steps passed, only `[propext, Classical.choice, Quot.sound]`, and 5 of 5 structure
+  inequality mutants rejected (`proposals/lif-spiking-state-bounds/result.json`). Linked to claims
+  `hodgkin1952-01`, `hodgkin1952-04`, `levin-2022-tame-25`, `levin-2023-glue-06`. Mirrored
+  symmetrically to `fractastical/leanbio`. Law set `1.8.1` is unchanged.
+
+## Proposal note (2026-12-02, no law set change)
+
 Added `passive-rc-network` `1.0.0` (biological, `candidate`, `approval: null`) via `propose.mjs --write`
 for passive RC gap-junction networks (`lean/Delphi/PassiveRCNetwork.lean`, constraints `RC1`, `RC2`, `RC3`):
 

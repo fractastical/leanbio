@@ -19,3 +19,4 @@ import Delphi.Constraints
 import Delphi.Hygromorphs
 import Delphi.BioelectricMemory
 import Delphi.PassiveRCNetwork
+import Delphi.LeakyIntegrateFire
