@@ -105,7 +105,11 @@
     "doi:10.1021/jp512900x",
     "doi:10.1016/j.ydbio.2009.12.012"
   ],
-  "constraints": [],
+  "constraints": [
+    "BM1",
+    "BM2",
+    "BM3"
+  ],
   "origin": {
     "by_role": "agent:cursor-session",
     "kind": "agent"

@@ -104,7 +104,17 @@
     "statement": "theorem bistableVmem_nonvacuous : Nonempty BistableVmem",
     "file": "lean/Delphi/BioelectricMemory.lean"
   },
-  "constraints": [],
+  "constraints": [
+    "BM1",
+    "BM2",
+    "BM3"
+  ],
+  "claims": [
+    "levin-2016-allen-whitepaper-08",
+    "levin-2016-allen-whitepaper-12",
+    "levin-2022-tame-15",
+    "levin-2022-tame-21"
+  ],
   "introduced_in": null,
   "supersedes": null,
   "superseded_by": null,
@@ -120,6 +130,11 @@
       "version": "1.0.0",
       "date": "2026-11-30",
       "change": "propose.mjs against lawset 1.6.0: candidate"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "change": "propose.mjs re-run in fractastical/delphi_private against lawset 1.8.1: candidate, same content hash. Constraints BM1, BM2, BM3 (the eliminating lemmas subthreshold_flip_rules_out, subthreshold_reset_rules_out, cut_basin_exit_rules_out) mapped to this law; claims linked. Neither field is hashed: version, hash and status are unchanged."
     }
   ],
   "content_hash": "b761ab463efb6d75deecddcc633330658a8eb8a1254b27f1e4dd90d92326f12c"

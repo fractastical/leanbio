@@ -4,6 +4,83 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Proposal note (2026-12-02, no law set change)
+
+Extends the NeuroEval computational-neuroscience evaluation rubric (`doi:10.5281/zenodo.20690622`,
+Neural-Coding / Information-Theoretic Rigor dimension) with a machine-checked LIF spiking-neuron
+state-space module:
+
+- `lif-spiking-state-bounds` `1.0.0` (biological, `candidate`, `approval: null`) added via
+  `propose.mjs --write` (`lean/Delphi/LeakyIntegrateFire.lean`): defines the hybrid phase space
+  (`NeuronPhase`, `AdmissibleState`, `RefractorySpikeTrain`) under `LIFNeuron` (`E_L < V_th`,
+  `V_reset < V_th`, `g_L > 0`, `C_m > 0`, `tau_ref > 0`), proves exact subthreshold exponential
+  trapping under time-varying input `I(t) <= I_rh` (`subthreshold_exp_bound`, `subthreshold_trapping`),
+  exact suprathreshold `f-I` monotonicity and refractory firing-rate ceiling (`firingRate_lt_rmax`,
+  `firingRate_strictMono`, `refractory_spike_count_le`), and binary spike-train entropy ceilings
+  including the Rieke–Strong per-spike bound and refractory monotonicity tightening
+  (`binaryEntropy_le_one`, `binaryEntropy_le_rieke_bound`, `binaryEntropy_mono_on_half`,
+  `refractory_entropy_rate_le`).
+- Three eliminating lemmas mapped as constraints `NE1` (`subthreshold_spike_rules_out`), `NE2`
+  (`refractory_rate_rules_out`), and `NE3` (`spike_capacity_rules_out`) in `lean/constraints.json`.
+- Non-vacuity witness (`lifNeuron_nonvacuous`) at cortical pyramidal parameters (`E_L = -70 mV`,
+  `V_reset = -65 mV`, `V_th = -50 mV`, `g_L = 10 nS`, `C_m = 200 pF`, `tau_ref = 2 ms`). All
+  checker steps passed, only `[propext, Classical.choice, Quot.sound]`, and 5 of 5 structure
+  inequality mutants rejected (`proposals/lif-spiking-state-bounds/result.json`). Linked to claims
+  `hodgkin1952-01`, `hodgkin1952-04`, `levin-2022-tame-25`, `levin-2023-glue-06`. Mirrored
+  symmetrically to `fractastical/leanbio`. Law set `1.8.1` is unchanged.
+
+## Proposal note (2026-12-02, no law set change)
+
+Added `passive-rc-network` `1.0.0` (biological, `candidate`, `approval: null`) via `propose.mjs --write`
+for passive RC gap-junction networks (`lean/Delphi/PassiveRCNetwork.lean`, constraints `RC1`, `RC2`, `RC3`):
+
+- Proves the discrete maximum principle (`network_upper_bound`, `network_lower_bound`, eliminating lemma
+  `envelope_exit_rules_out` / `RC1`), symmetric-coupling spatial-mean exponential decay at `tau = C_m / g_leak`
+  independently of contact topology (`meanVoltage_decay`, eliminating lemma `mean_decay_mismatch_rules_out` / `RC2`),
+  and uncoupled rest invariance (`uncoupled_rest_invariant`, eliminating lemma `uncoupled_spread_rules_out` / `RC3`),
+  with non-vacuity witness `passiveRCCell_nonvacuous` at PhysiCell spheroid parameters (`C_m = 1e-11 F`,
+  `g_leak = 2e-11 S`, `E_leak = -70 mV`, `tau = 0.5 s`).
+- All `propose.mjs` gates passed (standard axioms only, bridge equivalence, joint consistency with law set `1.8.1`,
+  and 2 of 2 statement mutants rejected).
+- Wired into `lean/constraints.json`, `lean/eliminate/browser-check-passive-rc.fragment.mjs`,
+  `lean/eliminate/browser-check.mjs`, `/api/lean/`, `docs/laws/`, and the PhysiCell spheroid replay checker
+  `scripts/spheroid/check-replay.mjs`. Mirror to `fractastical/leanbio` pending approval. Law set `1.8.1` is unchanged.
+
+## Constraint note (2026-12-01, no law set change)
+
+`bioelectric-bistable-memory` 1.0.0 (biological, candidate) gains three eliminating lemmas and its first
+constraints. The law itself is unchanged: it entered fractastical/leanbio directly (leanbio PR #7, 2026-11-30) and
+was mirrored here unchanged on 2026-12-01; `propose.mjs --write` was re-run here against law set 1.8.1 and gives
+`candidate` with the same content hash (`b761ab46...`), all checker steps passing and 3 of 3 statement mutants
+rejected (`proposals/bioelectric-bistable-memory/result.json`, which replaces the record of the leanbio run
+against 1.6.0).
+
+New in this change, and mirrored to leanbio the same day: three eliminating lemmas in
+`lean/Delphi/BioelectricMemory.lean`, mapped as constraints of this law in `lean/constraints.json`:
+
+- BM1 `subthreshold_flip_rules_out`: a depolarizing shift smaller than `V_thresh - V_hyper` cannot be followed by
+  a potential at or above the threshold.
+- BM2 `subthreshold_reset_rules_out`: the mirror from the depolarized state.
+- BM3 `cut_basin_exit_rules_out`: in a fragment whose cells are all on one side of the threshold, no cut,
+  excision or gap-junction blockade moves a cell across it.
+
+Each uses only `propext`, `Classical.choice`, `Quot.sound`, and four deliberately broken variants failed to
+compile (strict to non-strict in BM1 and BM2, the all-cells premise weakened to one cell in BM3, the flip claim
+weakened in BM1). The rows are evaluated by `lean/eliminate/browser-check-bioelectric.fragment.mjs`
+(hand-written, because a declarative `browser_check` block carries one relation and its id may not be a
+`constraints.json` id, which an eliminating lemma must have). Every potential is a design input in mV; nothing
+is defaulted. A fragment with cells on both sides of the threshold is `cannot-evaluate`: the mixed-state case is
+not proved.
+
+Not done: the law is not accepted (`approval: null`), no faithfulness assessment has run (the builder wrote the
+lemmas, so it cannot assess them), and the law is in no law set. Until a release pins it, `lean_check` lists
+BM1 to BM3 under `excluded` ("not in lawset 1.8.1") and judges no design with them; the evaluator's own verdict
+is in `computed_verdict` of `check()`. A release was not cut here because it would also pin every other candidate
+that is in no law set (eighteen today) and move `development-growth-asymptote` and `elastic-similarity` to new
+versions (`release.mjs 1.9.0 --dry-run`), which is a decision for the project lead. The law is linked through
+`claims` to levin-2016-allen-whitepaper-08 and -12 and levin-2022-tame-15 and -21, the four named in the
+proposal; the link says the law formalizes a model of what those sentences assert, not that they are tested.
+
 ## Proposal & scope refinement note (2026-12-01, no law set change)
 
 Triggered by the CalculiX 2.24 finite-element comparison in `tracks/compare/bilayer/REPORT.md` (#333):
