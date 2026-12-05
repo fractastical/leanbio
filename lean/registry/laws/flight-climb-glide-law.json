@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "biomechanics",
   "status": "accepted",
   "label": "Climb from excess power and the range of a steady glide",
   "level": "phenotype",

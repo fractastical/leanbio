@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "population-genetics",
   "status": "candidate",
   "label": "Hawk-Dove: the escalation probability p*C = V is invaded from neither side and costs the population",
   "level": null,

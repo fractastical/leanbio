@@ -37,9 +37,9 @@
 <tr>
 <td width="33%" valign="top">
 
-### [**Delphi**](lean/Delphi)
+### [**LeanBio**](lean/LeanBio)
 
-The Lean modules. Each file's header says which assumptions are inside the kernel and which are left outside; read it before citing a theorem.
+The Lean modules, organized by **biological domain** (Allometry, Bioelectricity, Biomechanics, Ecology, Morphogenesis, Physiology, PopulationGenetics, StructuralBiology, RelationalBiology, Meta) — never by historical source.
 
 </td>
 <td width="33%" valign="top">
@@ -72,9 +72,11 @@ A proof here shows that a statement follows from a named model; whether organism
 
 | path | what |
 |---|---|
-| `lean/Delphi/` | the Lean modules. Each file's header says which assumptions are inside the kernel and which are left outside; read it before citing a theorem |
+| `lean/LeanBio/` | canonical entrypoints and domain modules organized by **biological type** (`Allometry`, `Bioelectricity`, `Biomechanics`, `Ecology`, `Morphogenesis`, `Physiology`, `PopulationGenetics`, `StructuralBiology`, `RelationalBiology`, `Meta`), after Physlib |
+| `lean/Delphi/` | registry-pinned Lean modules (`lean_ref.module` is hashed in law sets), re-exported by biological domain under `lean/LeanBio/` |
 | `lean/Delphi/Certificates/` | elimination certificates: theorems of the form `*_rules_out` that show a design violates a law under stated parameters |
-| `lean/registry/` | the law registry: one JSON file per law, pinned to a module path and a statement hash, with a lifecycle (`proposed → candidate → accepted → contested → retired`) and versioned law sets. Nothing is ever deleted; laws are retired, never removed. See [lean/registry/README.md](lean/registry/README.md) |
+| `lean/DarwinLaws/`, `lean/ThompsonLaws/` | deprecated source-named compatibility shims re-exporting modules moved into `lean/LeanBio/<Domain>/` |
+| `lean/registry/` | the law registry: one JSON file per law, pinned to a module path and a statement hash, tagged by `domain`, with a lifecycle (`proposed → candidate → accepted → contested → retired`) and versioned law sets. Nothing is ever deleted; laws are retired, never removed. See [lean/registry/README.md](lean/registry/README.md) |
 | `lean/laws.json`, `lean/constraints.json`, `lean/empirical.json` | the pre-registry law list, the engineering constraints each law backs, and the empirical observations the registry was bootstrapped from |
 | `lean/morphology-grounding.json` | the anatomy terms (Uberon) the theorems are grounded on |
 

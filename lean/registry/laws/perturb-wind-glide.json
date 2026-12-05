@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem-from-hypothesis",
+  "domain": "biomechanics",
   "status": "accepted",
   "label": "Glide ground range in wind is at most h (L/D)max (1 + w/u)",
   "level": null,

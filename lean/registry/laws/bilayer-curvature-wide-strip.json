@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "biomechanics",
   "status": "candidate",
   "label": "Wide-strip bilayer curvature: plane-strain restraint multiplies Timoshenko curvature and its ceiling by (1 + ν)",
   "level": "tissue",

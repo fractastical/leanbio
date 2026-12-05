@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "population-genetics",
   "status": "candidate",
   "label": "Hamilton's rule: the sign of the change in a social trait is the sign of rb - c",
   "level": null,

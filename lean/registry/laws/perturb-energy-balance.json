@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Intake below (R + Act) / (a (1 - s)) means mass loss",
   "level": null,

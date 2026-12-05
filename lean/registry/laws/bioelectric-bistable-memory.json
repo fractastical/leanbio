@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "bioelectricity",
   "status": "candidate",
   "label": "Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction network",
   "level": null,

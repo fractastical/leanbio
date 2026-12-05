@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "A trivalent closed lattice of pentagons and hexagons has exactly twelve pentagons",
   "level": "organism",

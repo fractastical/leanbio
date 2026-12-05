@@ -1,6 +1,6 @@
 name = "leanbio"
 version = "0.1.0"
-defaultTargets = ["Delphi", "ThompsonLaws", "DarwinLaws"]
+defaultTargets = ["LeanBio", "Delphi", "ThompsonLaws", "DarwinLaws"]
 
 # Same toolchain and Mathlib pin as Physlib (leanprover-community/physlib), so results can move
 # between the two libraries without a port.
@@ -15,14 +15,21 @@ name = "ptyche"
 git = "https://github.com/bjoernkjoshanssen/ptyche.git"
 rev = "1e6446535467d7a896f59b7486f73f1005589804"
 
-# The library keeps its historical module namespace `Delphi` (lean/Delphi/*.lean): the law registry pins
-# every theorem by its module path and statement hash, so renaming modules would re-pin every law set.
+# Canonical library organized by biological domain/type (after Physlib):
+# LeanBio.{Allometry,Bioelectricity,Biomechanics,Ecology,Morphogenesis,Physiology,
+#          PopulationGenetics,StructuralBiology,RelationalBiology,Meta}.
+[[lean_lib]]
+name = "LeanBio"
+srcDir = "lean"
+
+# Historical module namespace `Delphi` (lean/Delphi/*.lean): kept in place because the law registry pins
+# every theorem by its module path and statement hash; re-exported by domain under `LeanBio.*`.
 [[lean_lib]]
 name = "Delphi"
 srcDir = "lean"
 
-# Theorems attached to single source works in Delphi (claim-sources/<work>/lean), moved here 2026-11-12.
-# Namespaces kept so the per-claim Lean reports in Delphi still resolve.
+# Deprecated source-named compatibility shims (re-exporting modules moved into `LeanBio.<Domain>.*`)
+# so older per-claim Lean reports in Delphi still resolve without breaking.
 [[lean_lib]]
 name = "ThompsonLaws"
 srcDir = "lean"

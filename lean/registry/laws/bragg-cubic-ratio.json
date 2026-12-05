@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "structural-biology",
   "status": "candidate",
   "label": "Bragg's law on a cubic lattice: the (100), (110), (111) glancing angles have sines in the ratio 1 : √2 : √3",
   "level": "molecular",

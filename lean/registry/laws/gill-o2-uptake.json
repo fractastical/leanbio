@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "gap",
+  "domain": "physiology",
   "status": "proposed",
   "label": "Gill O2 uptake sets arterial O2 (not formalised)",
   "level": "physiology",

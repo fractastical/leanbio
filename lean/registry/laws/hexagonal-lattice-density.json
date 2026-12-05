@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "Equal discs on the hexagonal lattice fill π/(2√3) of the plane, more than the square lattice's π/4",
   "level": "tissue",

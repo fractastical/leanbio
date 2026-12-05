@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "convention",
+  "domain": "meta",
   "status": "retired",
   "level": "body",
   "lean_ref": {

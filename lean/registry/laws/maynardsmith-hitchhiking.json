@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "population-genetics",
   "status": "candidate",
   "label": "Genetic hitchhiking: a sweep's reduction of linked variation grows as c/s falls",
   "level": null,

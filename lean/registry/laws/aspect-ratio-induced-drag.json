@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "gap",
+  "domain": "biomechanics",
   "status": "proposed",
   "label": "Induced drag falls with wing aspect ratio (not formalised)",
   "level": "phenotype",

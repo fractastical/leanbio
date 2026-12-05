@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "An edit to a gene must be shown changing every node the map links that gene to",
   "level": "genotype-to-phenotype",
