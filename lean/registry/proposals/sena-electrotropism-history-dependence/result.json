@@ -1,0 +1,162 @@
+{
+  "law_id": "sena-electrotropism-history-dependence",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Sena.ElectrotropismHistory.electrotropism_history_rules_out' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Sena.ElectrotropismHistory.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Sena.ElectrotropismHistory.electrotropism_history_rules_out": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Sena.ElectrotropismHistory.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Sena.ElectrotropismHistory.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type HabituationObs, a hypothesis of Delphi.LeanBio.Sena.ElectrotropismHistory.electrotropism_history_rules_out"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 2790,
+          "line": 49,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 2802,
+          "line": 49,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 2835,
+          "line": 50,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 2860,
+          "line": 50,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "sena-electrotropism-history-dependence",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "Root electrotropism depends on field history: no current-field-only or step-size-only response model fits",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/sena-electrotropism-history-dependence/law.lean",
+      "theorem": "Delphi.LeanBio.Sena.ElectrotropismHistory.electrotropism_history_rules_out",
+      "structure": null,
+      "commit": "c465e6c585290d0918ac385545bbf13d3ba6670f",
+      "statement_sha256": "2005f4bd02d63b1333bafa46f1ed43e18a9df88c8fa736dd75dbac13fca44588",
+      "content_hash": "4d893ff6c85a345cd5d0bbe440a5864ff488d750f6e128382f6c0f48a8c8da73"
+    },
+    "statement_en": "Given the 2024 Arabidopsis root electrotropism observations (a named hypothesis): the overshoot at 2.0 V/cm differs between roots habituated at 1.0 V/cm and naive roots, habituated roots answer a step from 1.0 to 2.0 V/cm with a positive overshoot, and roots habituated at 2.0 V/cm give no response to a step down to 1.0 V/cm. Then no response function of the current field alone reproduces the observations, and no response function of the size |ΔE| of the field step does either. A response keyed to the signed step ΔE remains consistent with all three (proved separately as signed_step_consistent).",
+    "hypotheses": [
+      {
+        "name": "Delphi.LeanBio.Sena.ElectrotropismHistory.HabituationObs",
+        "statement": "Arabidopsis thaliana primary roots in a V-box: (i) the overshoot angle at 2.0 V/cm after habituation at 1.0 V/cm differs from the overshoot at 2.0 V/cm in roots with no prior field (Fig. 3B vs 3C, t-test P < 0.05); (ii) habituated roots answer the step 1.0 -> 2.0 V/cm with a second overshoot toward the cathode (Fig. 3B); (iii) after 17 h at 2.0 V/cm, a step down to 1.0 V/cm gives no second response (Supplementary Fig. S2). Only signs and the inequality are asserted, no angle values.",
+        "value": "fields 1.0 and 2.0 V/cm",
+        "unit": "V/cm; response in degrees toward the cathode",
+        "source": "Salvalaio M, Sena G (2024) Long-term root electrotropism reveals habituation and hysteresis. Plant Physiology. doi:10.1093/plphys/kiad686 (PMC10980514, CC BY); claim-sources/sena-plant-morphogenesis/inputs/2024-electrotropism-habituation.txt paragraphs 42, 46, 47; claims sena-2024-electrotropism-habituation-08, -09, -10"
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "Arabidopsis thaliana"
+      ],
+      "life_stages": [
+        "seedling"
+      ],
+      "ranges": {
+        "field_strength": {
+          "min": 1,
+          "max": 2,
+          "unit": "V/cm"
+        }
+      },
+      "basis": "One lab, one species, primary roots of seedlings in the authors' V-box, fields 1.0-2.0 V/cm. 'Different' is a P < 0.05 t-test and 'no response' is the authors' reading of Supplementary Fig. S2; both are taken as given, not re-tested. The theorem says which classes of response model are ruled out, not which mechanism holds the memory, and nothing outside this range or species."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1093/plphys/kiad686",
+        "claim-sources/sena-plant-morphogenesis/inputs/2024-electrotropism-habituation.txt"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Drafted from the Sena lab claim extraction (claim-sources/sena-plant-morphogenesis). Not yet grounded through OpenResearch (role A2)."
+      }
+    },
+    "sources": [
+      "doi:10.1093/plphys/kiad686"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Sena.ElectrotropismHistory.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/sena-electrotropism-history-dependence/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:sena-extraction",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "4d893ff6c85a345cd5d0bbe440a5864ff488d750f6e128382f6c0f48a8c8da73"
+  },
+  "checked_at": "2026-12-05T10:15:06.031Z"
+}
