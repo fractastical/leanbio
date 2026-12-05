@@ -1,0 +1,53 @@
+{
+  "law_id": "sena-electrotropism-history-dependence",
+  "kind": "biological",
+  "class": "theorem-from-hypothesis",
+  "label": "Root electrotropism depends on field history: no current-field-only or step-size-only response model fits",
+  "statement_en": "Given the 2024 Arabidopsis root electrotropism observations (a named hypothesis): the overshoot at 2.0 V/cm differs between roots habituated at 1.0 V/cm and naive roots, habituated roots answer a step from 1.0 to 2.0 V/cm with a positive overshoot, and roots habituated at 2.0 V/cm give no response to a step down to 1.0 V/cm. Then no response function of the current field alone reproduces the observations, and no response function of the size |ΔE| of the field step does either. A response keyed to the signed step ΔE remains consistent with all three (proved separately as signed_step_consistent).",
+  "lean": {
+    "theorem": "Delphi.LeanBio.Sena.ElectrotropismHistory.electrotropism_history_rules_out",
+    "witness": "Delphi.LeanBio.Sena.ElectrotropismHistory.witness"
+  },
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Sena.ElectrotropismHistory.HabituationObs",
+      "statement": "Arabidopsis thaliana primary roots in a V-box: (i) the overshoot angle at 2.0 V/cm after habituation at 1.0 V/cm differs from the overshoot at 2.0 V/cm in roots with no prior field (Fig. 3B vs 3C, t-test P < 0.05); (ii) habituated roots answer the step 1.0 -> 2.0 V/cm with a second overshoot toward the cathode (Fig. 3B); (iii) after 17 h at 2.0 V/cm, a step down to 1.0 V/cm gives no second response (Supplementary Fig. S2). Only signs and the inequality are asserted, no angle values.",
+      "value": "fields 1.0 and 2.0 V/cm",
+      "unit": "V/cm; response in degrees toward the cathode",
+      "source": "Salvalaio M, Sena G (2024) Long-term root electrotropism reveals habituation and hysteresis. Plant Physiology. doi:10.1093/plphys/kiad686 (PMC10980514, CC BY); claim-sources/sena-plant-morphogenesis/inputs/2024-electrotropism-habituation.txt paragraphs 42, 46, 47; claims sena-2024-electrotropism-habituation-08, -09, -10"
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "Arabidopsis thaliana"
+    ],
+    "life_stages": [
+      "seedling"
+    ],
+    "ranges": {
+      "field_strength": {
+        "min": 1,
+        "max": 2,
+        "unit": "V/cm"
+      }
+    },
+    "basis": "One lab, one species, primary roots of seedlings in the authors' V-box, fields 1.0-2.0 V/cm. 'Different' is a P < 0.05 t-test and 'no response' is the authors' reading of Supplementary Fig. S2; both are taken as given, not re-tested. The theorem says which classes of response model are ruled out, not which mechanism holds the memory, and nothing outside this range or species."
+  },
+  "evidence": {
+    "sources": [
+      "doi:10.1093/plphys/kiad686",
+      "claim-sources/sena-plant-morphogenesis/inputs/2024-electrotropism-habituation.txt"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted from the Sena lab claim extraction (claim-sources/sena-plant-morphogenesis). Not yet grounded through OpenResearch (role A2)."
+    }
+  },
+  "sources": [
+    "doi:10.1093/plphys/kiad686"
+  ],
+  "origin": {
+    "by_role": "agent:sena-extraction",
+    "kind": "agent"
+  }
+}
