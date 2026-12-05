@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "A claimed amino-acid change is impossible below the code distance",
   "level": "genotype",

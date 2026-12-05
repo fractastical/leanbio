@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "population-genetics",
   "status": "retired",
   "label": "A part cannot appear before its precursor",
   "level": "empirical observation",

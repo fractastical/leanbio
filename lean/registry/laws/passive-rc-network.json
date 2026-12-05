@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "bioelectricity",
   "status": "candidate",
   "label": "Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance",
   "level": null,

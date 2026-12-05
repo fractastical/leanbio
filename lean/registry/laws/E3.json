@@ -3,6 +3,7 @@
   "version": "2.1.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Efficiency and O2 delivery lie in the ranges the cited sources support (widened after measured zebrafish)",
   "level": "empirical observation",

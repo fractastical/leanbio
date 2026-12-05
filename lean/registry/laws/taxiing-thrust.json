@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "gap",
+  "domain": "biomechanics",
   "status": "proposed",
   "label": "Taxiing thrust on the water surface (not formalised)",
   "level": "phenotype",

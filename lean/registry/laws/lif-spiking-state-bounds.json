@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "bioelectricity",
   "status": "candidate",
   "label": "LIF spiking neuron: subthreshold trapping, refractory rate ceiling, and spike-train capacity",
   "level": null,

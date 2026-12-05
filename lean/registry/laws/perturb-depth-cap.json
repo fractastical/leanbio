@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "physiology",
   "status": "contested",
   "label": "No teleost below about 8200 m (osmolyte cap; contested)",
   "level": null,

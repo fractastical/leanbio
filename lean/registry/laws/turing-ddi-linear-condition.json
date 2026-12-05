@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "Turing's condition for diffusion-driven instability (two species, linear)",
   "level": null,

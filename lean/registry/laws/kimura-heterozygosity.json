@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "population-genetics",
   "status": "candidate",
   "label": "Neutral equilibrium heterozygosity rises strictly with Ne times mu",
   "level": null,

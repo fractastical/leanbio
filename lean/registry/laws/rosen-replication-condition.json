@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "relational-biology",
   "status": "candidate",
   "label": "Rosen's replication condition: replication in an (M,R)-system exists iff evaluation is one-to-one on the repairs",
   "level": null,

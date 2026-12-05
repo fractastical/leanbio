@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "accepted",
   "label": "Isometry fails within a species",
   "level": "empirical observation",

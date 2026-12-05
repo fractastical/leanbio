@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "Kimura fixation probability of a mutant allele",
   "level": "genotype",

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "accepted",
   "label": "The observed pectoral/SL range",
   "level": "empirical observation",

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "meta",
   "status": "accepted",
   "label": "An emitted anatomical blueprint graph is well-formed under its own rules",
   "level": "phenotype (structure)",

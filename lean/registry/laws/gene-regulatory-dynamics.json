@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "gap",
+  "domain": "population-genetics",
   "status": "proposed",
   "label": "Gene regulatory dynamics (not formalised)",
   "level": "genotype-to-phenotype",

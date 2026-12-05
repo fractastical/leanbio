@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "The time N independent substitutions need lies between N/(M mu) and N/mu",
   "level": "genotype",

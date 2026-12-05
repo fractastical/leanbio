@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "candidate",
   "label": "Measured flying-fish wing loading 37-46 N/m^2 (machine-proposed)",
   "level": null,

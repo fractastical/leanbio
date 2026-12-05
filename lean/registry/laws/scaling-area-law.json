@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "allometry",
   "status": "accepted",
   "label": "Area law and wing loading under isometry (R2, R3)",
   "level": "phenotype",

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "contested",
   "label": "C. heterurus mass exponent 0.48-1.48 (machine-proposed, contested)",
   "level": null,

@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "candidate",
   "label": "Flying fish pectoral/SL >= 0.406 > other beloniforms (machine-proposed)",
   "level": null,

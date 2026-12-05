@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "allometry",
   "status": "accepted",
   "label": "Ostrich and moa have passed the size at which muscular flight is possible",
   "level": "phenotype",
