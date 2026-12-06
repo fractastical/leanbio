@@ -4,6 +4,29 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Proposal note (2026-12-05, no law set change)
+
+Two candidate laws from the Sena lab plant-root electrophysiology papers (`claim-sources/sena-plant-morphogenesis/`,
+both CC BY and vendored), added via `propose.mjs --write` (`biological`, `theorem-from-hypothesis`, `candidate`,
+`approval: null`). Both are eliminations: the named hypothesis is the observation, and the theorem says which classes of
+response model it rules out.
+
+- `sena-electrotropism-history-dependence` `1.0.0` (Salvalaio & Sena 2024, `doi:10.1093/plphys/kiad686`):
+  from the overshoot at 2.0 V/cm differing between roots habituated at 1.0 V/cm and naive roots, a response to the
+  step 1.0 -> 2.0 V/cm and none to 2.0 -> 1.0 V/cm, no response function of the current field alone and none of the
+  step size |ΔE| fits (`electrotropism_history_rules_out`); a response keyed to the signed step remains consistent
+  (`signed_step_consistent`). Only signs and the inequality are asserted, no angles.
+- `sena-regeneration-field-interior-optimum` `1.0.0` (Kral, Hanna Ougolnikova & Sena 2016, `doi:10.1002/reg2.59`):
+  in one matched condition (median-meristem cut, 30-min exposure at 80 min, aligned), 2.5 V/cm raises regeneration
+  above mock (RR 1.19 [1.08, 1.30]) and 5.0 V/cm lowers it; with continuity assumed, regeneration is neither monotone
+  nor antitone on [0, 5] V/cm and its maximum lies strictly inside (`regeneration_field_interior_optimum`). The two
+  fields were separate series, each against its own mock.
+
+All checker steps passed for both, only `[propext, Classical.choice, Quot.sound]`; witnesses are illustrative values,
+not fits; 4 of 4 and 2 of 2 statement mutants rejected (`proposals/<law_id>/result.json`). Not yet grounded through
+OpenResearch (role A2), and the Sena claims are not yet in `docs/claims.json`, so no `claims` links. Law set `1.8.1`
+is unchanged.
+
 ## Proposal note (2026-12-02, no law set change)
 
 Extends the NeuroEval computational-neuroscience evaluation rubric (`doi:10.5281/zenodo.20690622`,

@@ -1,0 +1,81 @@
+{
+  "law_id": "sena-regeneration-field-interior-optimum",
+  "version": "1.0.0",
+  "kind": "biological",
+  "class": "theorem-from-hypothesis",
+  "status": "candidate",
+  "label": "Field-enhanced root regeneration is not monotone in field strength, so its optimum lies strictly inside (0, 5) V/cm",
+  "level": null,
+  "lean_ref": {
+    "module": "lean/registry/proposals/sena-regeneration-field-interior-optimum/law.lean",
+    "theorem": "Delphi.LeanBio.Sena.RegenerationFieldOptimum.regeneration_field_interior_optimum",
+    "structure": null,
+    "commit": "c465e6c585290d0918ac385545bbf13d3ba6670f",
+    "statement_sha256": "4b2a61a63b4e7c0d0f6862b5eb6573922b977f346dd61ee5272bba443a1d0f15",
+    "content_hash": "a1b875da30dc827ad98c78178aadf6544f2ffc21130061f37d08bc3c55f727b2"
+  },
+  "statement_en": "For Arabidopsis root stumps cut in the median meristem and exposed for 30 min, 80 min after excision, with the tip toward the negative electrode, let f(E) be the regeneration frequency after a field of E V/cm. If f is continuous on [0, 5] (a modelling assumption) and f(0) < f(2.5) and f(5) < f(0) (the 2016 observations; a named hypothesis), then f is neither monotone nor antitone on [0, 5], and f attains its maximum over [0, 5] at some field strictly between 0 and 5 V/cm, above the no-field frequency.",
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Sena.RegenerationFieldOptimum.FieldDoseObs",
+      "statement": "In one matched condition (median meristem cut, d = 160 μm ± 10 μm; 30-min exposure starting RT = 80 min after excision; aligned, tip to the negative electrode): a 2.5 V/cm field raises regeneration frequency above mock (RR = 1.19, CI [1.08, 1.30], Fig. 2B), and a 5.0 V/cm field makes it drop 'drastically' below mock (Fig. S3; no RR in the text). The two fields were separate series, each against its own mock, and are compared through the mock. Continuity of f on [0, 5] is a modelling assumption, not a measurement.",
+      "value": "RR(2.5 V/cm) = 1.19 [1.08, 1.30]; RR(5.0 V/cm) < 1 (not given numerically in the text)",
+      "unit": "V/cm; regeneration frequency (fraction of stumps)",
+      "source": "Kral N, Hanna Ougolnikova A, Sena G (2016) Externally imposed electric field enhances plant root tip regeneration. Regeneration. doi:10.1002/reg2.59 (PMC5011479, CC BY); claim-sources/sena-plant-morphogenesis/inputs/2016-regeneration-field.txt paragraphs 32 and 41; claims sena-2016-regeneration-field-02, -04"
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "Arabidopsis thaliana"
+    ],
+    "life_stages": [
+      "seedling"
+    ],
+    "ranges": {
+      "field_strength": {
+        "min": 0,
+        "max": 5,
+        "unit": "V/cm"
+      }
+    },
+    "basis": "One lab, one species, one cut position (median meristem), one resting time (80 min), aligned orientation, 30-min exposures. Distal cuts showed no response to 2.5 V/cm and proximal cuts responded only at 30 min, so nothing is claimed for other positions or times. The theorem places the optimum strictly inside (0, 5) V/cm; it does not locate it or show the curve has a single peak."
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "doi:10.1002/reg2.59",
+      "claim-sources/sena-plant-morphogenesis/inputs/2016-regeneration-field.txt"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted from the Sena lab claim extraction (claim-sources/sena-plant-morphogenesis). Not yet grounded through OpenResearch (role A2)."
+    }
+  },
+  "sources": [
+    "doi:10.1002/reg2.59"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.LeanBio.Sena.RegenerationFieldOptimum.witness",
+    "statement": "theorem witness : Nonempty Instance",
+    "file": "lean/registry/proposals/sena-regeneration-field-interior-optimum/law.lean"
+  },
+  "constraints": [],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "agent:sena-extraction",
+    "kind": "agent"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "change": "propose.mjs against lawset 1.8.1: candidate"
+    }
+  ],
+  "content_hash": "a1b875da30dc827ad98c78178aadf6544f2ffc21130061f37d08bc3c55f727b2"
+}
