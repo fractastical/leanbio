@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "bioelectricity",
   "status": "candidate",
   "label": "Root electrotropism depends on field history: no current-field-only or step-size-only response model fits",
   "level": null,
