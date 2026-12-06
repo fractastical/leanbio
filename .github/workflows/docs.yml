@@ -24,19 +24,76 @@ jobs:
         with:
           auto-config: false
           use-mathlib-cache: true
-          build: false
+          build: true
+          build-args: "LeanBio Delphi"
           test: false
       - name: Copy lean-toolchain into docbuild
         run: cp lean-toolchain docbuild/lean-toolchain
-      - name: Build LeanBio API documentation with doc-gen4
+      - name: Build doc-gen4 executable
         working-directory: docbuild
         run: |
-          lake update doc-gen4
-          lake build LeanBio:docs Delphi:docs
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update doc-gen4
+          lake build doc-gen4
+      - name: Generate LeanBio and Delphi API documentation
+        working-directory: docbuild
+        env:
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          lake env bash -euo pipefail <<'EOF'
+          DOCGEN="../.lake/packages/doc-gen4/.lake/build/bin/doc-gen4"
+          BUILD_DIR=".lake/build"
+          BASE_URL="${REPO_URL}/blob/${SOURCE_COMMIT}/lean"
+
+          rm -rf "${BUILD_DIR}/doc" "${BUILD_DIR}/doc-data" "${BUILD_DIR}/api-docs.db" "${BUILD_DIR}/api-docs.db-wal" "${BUILD_DIR}/api-docs.db-shm" "${BUILD_DIR}/doc-manifest.json"
+          mkdir -p "${BUILD_DIR}/doc-data"
+
+          # Index only LeanBio and Delphi modules directly via doc-gen4's CLI rather than
+          # running `lake build LeanBio:docs Delphi:docs`. The Lake `:docs` facet schedules
+          # ~18,500 transitive Mathlib docInfo jobs, which triggers doc-gen4#434 (blocking
+          # `uriJob.await` thread explosion -> ENOMEM on ubuntu-26.04) and otherwise spends
+          # ~2 hours generating HTML for all of Mathlib.
+          "$DOCGEN" bibPrepass --build "$BUILD_DIR" --none
+
+          MODULES=$(
+            find ../.lake/build/lib/lean/LeanBio ../.lake/build/lib/lean/LeanBio.olean \
+                 ../.lake/build/lib/lean/Delphi  ../.lake/build/lib/lean/Delphi.olean \
+                 -name '*.olean' | sort \
+              | sed 's|^\.\./\.lake/build/lib/lean/||; s|\.olean$||; s|/|.|g'
+          )
+          COUNT=$(printf '%s\n' "$MODULES" | wc -l | tr -d ' ')
+          echo "Generating docInfo for ${COUNT} LeanBio/Delphi modules..."
+
+          # Index the first module serially so the SQLite schema is initialized before parallel
+          # workers write to api-docs.db (avoids doc-gen4#445 concurrent creation race).
+          FIRST=$(printf '%s\n' "$MODULES" | head -n 1)
+          REST=$(printf '%s\n' "$MODULES" | tail -n +2)
+          FIRST_REL=$(printf '%s' "$FIRST" | tr '.' '/')
+          "$DOCGEN" single --build "$BUILD_DIR" "$FIRST" "api-docs.db" "${BASE_URL}/${FIRST_REL}.lean"
+
+          export DOCGEN BUILD_DIR BASE_URL
+          printf '%s\n' "$REST" | xargs -P 2 -I {} bash -euo pipefail -c '
+            mod="$1"
+            rel=$(printf "%s" "$mod" | tr "." "/")
+            "$DOCGEN" single --build "$BUILD_DIR" "$mod" "api-docs.db" "${BASE_URL}/${rel}.lean"
+          ' _ {}
+
+          echo "Rendering static HTML site from api-docs.db..."
+          "$DOCGEN" fromDb --build "$BUILD_DIR" --manifest "${BUILD_DIR}/doc-manifest.json" "${BUILD_DIR}/api-docs.db"
+          EOF
       - name: Prepare static site bundle
         run: |
+          set -euo pipefail
+          rm -rf _site
           mkdir -p _site
           cp -r docbuild/.lake/build/doc/* _site/
+          touch _site/.nojekyll
+          test -s _site/index.html
+          test -s _site/LeanBio.html
+          test -s _site/Delphi.html
+          test -s _site/declarations/declaration-data.bmp
+          echo "Site bundle size: $(du -sh _site | cut -f1), HTML pages: $(find _site -name '*.html' | wc -l)"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
