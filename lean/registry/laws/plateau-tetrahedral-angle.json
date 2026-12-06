@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "Plateau's second rule: four equal-tension walls meet at arccos(-1/3), about 109.5 degrees",
   "level": "cell",

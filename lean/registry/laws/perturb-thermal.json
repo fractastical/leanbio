@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem-from-hypothesis",
+  "domain": "physiology",
   "status": "accepted",
   "label": "No sustained power outside the thermal window; Q10 bound inside",
   "level": null,

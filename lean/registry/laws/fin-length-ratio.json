@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "gap",
+  "domain": "allometry",
   "status": "proposed",
   "label": "Fin length over body length (not formalised)",
   "level": "phenotype",

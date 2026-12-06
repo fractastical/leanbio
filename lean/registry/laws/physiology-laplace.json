@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Laplace wall stress: pressure in a thin-walled vessel is limited by wall strength, thickness and radius",
   "level": "physiology",

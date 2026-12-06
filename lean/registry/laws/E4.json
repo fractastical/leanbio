@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Gills do not ventilate in air",
   "level": "empirical observation",

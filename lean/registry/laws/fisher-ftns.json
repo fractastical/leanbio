@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "Fisher's fundamental theorem of natural selection (partial-change form)",
   "level": "population",

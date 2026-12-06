@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "Fixation is at least i/M when selection does not oppose the mutant",
   "level": "genotype",

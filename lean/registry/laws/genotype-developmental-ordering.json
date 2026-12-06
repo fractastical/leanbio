@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "No structure develops from a precursor that appears later than it does",
   "level": "developmental",

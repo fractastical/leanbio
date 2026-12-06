@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "Plateau's first rule: three equal-tension walls meet at 120 degrees",
   "level": "cell",

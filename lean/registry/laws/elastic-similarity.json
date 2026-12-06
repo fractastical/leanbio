@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "kind": "physical",
   "class": "theorem-from-hypothesis",
+  "domain": "allometry",
   "status": "candidate",
   "label": "Elastic similarity: diameter proportional to length^(3/2) and mass to diameter^2 * length give diameter proportional to mass^(3/8)",
   "level": "phenotype",

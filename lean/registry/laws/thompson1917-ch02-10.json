@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "allometry",
   "status": "accepted",
   "label": "Speed varies as the square root of linear size in swimming, flight and walking",
   "level": "phenotype",

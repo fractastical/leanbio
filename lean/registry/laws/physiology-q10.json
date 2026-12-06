@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "theorem",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Q10 temperature scaling: the ratio between two temperatures is Q10 raised to their difference over ten",
   "level": "physiology",

@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "kind": "physical",
   "class": "theorem-from-hypothesis",
+  "domain": "biomechanics",
   "status": "candidate",
   "label": "Boyle's law: a closed swim bladder shrinks with depth (pressure p0 + rho g d)",
   "level": null,

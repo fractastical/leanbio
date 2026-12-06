@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "morphogenesis",
   "status": "candidate",
   "label": "A straight-walled cell whose every corner is 120 degrees has six sides",
   "level": "cell",

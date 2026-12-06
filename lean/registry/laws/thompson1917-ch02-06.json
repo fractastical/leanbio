@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "allometry",
   "status": "accepted",
   "label": "Power needed for flight grows as length^3.5 while muscle power grows as length^3",
   "level": "phenotype",

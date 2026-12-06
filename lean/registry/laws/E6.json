@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "convention",
+  "domain": "meta",
   "status": "accepted",
   "label": "\"required for\" is never propagated down part_of",
   "level": "empirical observation",

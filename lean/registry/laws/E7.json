@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "population-genetics",
   "status": "accepted",
   "label": "A lever lethal before the scoring stage cannot produce the phenotype",
   "level": "empirical observation",

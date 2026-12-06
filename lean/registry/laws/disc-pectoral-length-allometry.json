@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "biological",
   "class": "empirical-observation",
+  "domain": "allometry",
   "status": "candidate",
   "label": "Flying-fish pectoral length scales as SL^1.02-1.10 (machine-proposed)",
   "level": null,

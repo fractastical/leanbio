@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "structural-biology",
   "status": "candidate",
   "label": "The crystallographic restriction: a lattice has only 1-, 2-, 3-, 4- or 6-fold rotation axes",
   "level": "molecular",

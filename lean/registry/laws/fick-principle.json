@@ -3,6 +3,7 @@
   "version": "1.3.0",
   "kind": "biological",
   "class": "named-hypothesis",
+  "domain": "physiology",
   "status": "accepted",
   "label": "Fick principle: aerobic supply is at most eta E Q (Ca - Cv)",
   "level": "physiology",

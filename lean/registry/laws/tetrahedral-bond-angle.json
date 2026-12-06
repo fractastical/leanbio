@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "kind": "physical",
   "class": "theorem",
+  "domain": "structural-biology",
   "status": "candidate",
   "label": "The tetrahedral angle: any two bonds of the diamond lattice meet with cosine exactly -1/3",
   "level": "molecular",
