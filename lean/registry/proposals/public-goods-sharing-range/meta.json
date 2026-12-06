@@ -1,0 +1,51 @@
+{
+  "law_id": "public-goods-sharing-range",
+  "class": "theorem-from-hypothesis",
+  "label": "When one producer is enough to make a shared good, a larger sharing group holds a smaller share of producers at equilibrium",
+  "statement_en": "Take the public goods game in which a group gets the full benefit (one unit) as soon as at least one of its members produces the good, and each producer pays cost c with 0 < c < 1. Let x be a producer fraction in [0, 1] at which producers and non-producers have equal fitness when each cell shares with m other cells, and y one when each cell shares with n other cells, with m < n (the named hypothesis). Then y < x: the larger the group that shares a producer's output, the smaller the share of producers at equilibrium. This is the limit (inflection point near zero, large steepness) of the sigmoid benefit in Archetti, Ferraro and Christofori (2015), who report the same ordering for diffusion range from simulations on Voronoi networks. Reading stronger cell-cell coupling as a larger sharing group is an assumption, and could only apply to goods that pass through junctions; IGF-II does not.",
+  "lean": {
+    "theorem": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share",
+    "witness": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.witness"
+  },
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.SharedGoodEquilibria",
+      "statement": "0 < c < 1; m < n; x and y lie in [0, 1]; producers and non-producers have equal fitness at x in the one-producer-suffices game with m other group members, and at y with n other group members. Existence of such equilibria is assumed, not proved in general (the witness exhibits c = 1/4, m = 1, n = 2, x = 3/4, y = 1/2). The identification of gap-junction or tumour-microtube coupling with the size of the sharing group is an assumption with no measurement behind it in claim-sources/cancer-cell-cooperation.",
+      "value": "no numerical value: neither c nor a sharing-group size is measured in any source",
+      "unit": "fitness in units of the full benefit; group size in cells; producer fraction dimensionless",
+      "source": "Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game') for the model and the simulated effect of diffusion range; the one-producer-suffices benefit and the coupling reading are choices made in this project"
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {
+      "producer_fraction": {
+        "min": 0,
+        "max": 1,
+        "unit": "fraction of cells"
+      }
+    },
+    "basis": "The theorem holds for the one-producer-suffices benefit only; for a general sigmoid benefit the source shows the ordering by simulation, not proof. No organism or tissue has been shown to satisfy the hypothesis with coupling as the group-size variable. The binomial sampling of group members in a well-mixed population is a modelling statement written out here; the paper states the benefit function, the cost and the group, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory."
+  },
+  "evidence": {
+    "sources": [
+      "doi:10.1073/pnas.1414653112",
+      "claim-sources/cancer-cell-cooperation/inputs/sources/game.json"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted from the cancer and cell-cooperation extraction (claim-sources/cancer-cell-cooperation, slice 'game'). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+    }
+  },
+  "sources": [
+    "doi:10.1073/pnas.1414653112"
+  ],
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation",
+    "kind": "agent"
+  },
+  "kind": "biological"
+}

@@ -1,0 +1,174 @@
+{
+  "law_id": "linear-process-cancels-selection",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.LinearProcess.linear_process_cancels_selection' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Cancer.LinearProcess.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.LinearProcess.linear_process_cancels_selection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.LinearProcess.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.LinearProcess.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type DivisionLaw, a hypothesis of Delphi.LeanBio.Cancer.LinearProcess.linear_process_cancels_selection"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 15878,
+          "line": 304,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 16104,
+          "line": 308,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 16156,
+          "line": 309,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 16219,
+          "line": 310,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 16227,
+          "line": 310,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 16237,
+          "line": 310,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 16289,
+          "line": 311,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 15902,
+          "line": 304,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "linear-process-cancels-selection",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem",
+    "status": "candidate",
+    "label": "In a line of N cells fed from one stem position (the linear process), a mutant fixes with probability one if it is in the stem position and is lost with probability one otherwise, whatever its fitness; a randomly placed mutant fixes with probability at most 1/N, strictly below the well-mixed value for any fitness advantage",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/linear-process-cancels-selection/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.LinearProcess.linear_process_cancels_selection",
+      "structure": null,
+      "commit": "2de2881833c6c83ea779de17c3e81234cd5d6c17",
+      "statement_sha256": "3cb662918e83b49f0a66daf06458ec82af4cffbbf7d15e48e6a2921e54b2a326",
+      "content_hash": "5969491b70f0a56402e655ef0f165c7509033069bc59655fd6e0d37391d1f79c"
+    },
+    "statement_en": "Take N = n + 1 cells in a row. In one step the cell in some position k divides: positions up to k keep their content, every later position receives the former content of the position before it, and the content of the last position is lost. Which position divides next is drawn from any rule that gives the first (stem) position a positive probability in every configuration; the rule of Nowak, Michor and Iwasa (2003), probability proportional to reproductive rate with any positive rates for the two cell types, is one such rule. Call h a fixation probability if h = 1 when all cells are mutants, h = 0 when none is, and at every configuration h equals its expected value after one step. Then: (1) for every sequence of divisions, once the stem cell has divided n times every cell of the compartment has the stem cell's type; (2) h = 1 at every configuration whose stem position holds a mutant; (3) h = 0 at every configuration whose stem position holds a wild-type cell, so a mutant in any non-stem position is lost; (4) if one mutant is placed at position j with weight pi(j), the weighted fixation probability is pi(stem); (5) so it is at most 1/N whenever pi(stem) is at most 1/N (it is exactly 1/N for a uniformly random cell), whatever the fitness; (6) for every r > 1 and N >= 2 that is strictly below (1 - 1/r)/(1 - 1/r^N). That (1 - 1/r)/(1 - 1/r^N) is the well-mixed (Moran) fixation probability is law moran-fixation-probability, not re-proved here. 'With probability one' means that the unique solution of this finite recurrence is 1 (or 0); no probability space is constructed, and part (1) is a statement about every division sequence. Premature cell death, mutation during the process and several stem cells are not in the statement. It is a property of the update rule, true whatever cells do; it does not say that any tissue is a linear process, nor why tissues are organized as they are.",
+    "hypotheses": [],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {},
+      "basis": "A statement about the model, with no empirical premise: it holds for every N and every division rule with a positive stem probability. The model is the linear process of Nowak, Michor and Iwasa (2003), read from the free PubMed Central page (PMC299861) and restated; the paper has no reuse licence. The representation of a compartment as a function from positions to {wild type, mutant} and the statement of fixation probability as a finite recurrence are modelling statements of the Lean file. Not covered: the paper's extension with premature cell death (its Eq. 1 and 2), the two-hit rates (its Eq. 3 and 4), mutation during the process, a pool of several stem cells that replace one another (as reported for intestinal crypts), cells that change position."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1073/pnas.2535419100",
+        "claim-sources/cancer-cell-cooperation/inputs/sources/policing.json"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Drafted for the model nowak-linear-process of the cancer and cell-cooperation project (claim-sources/cancer-cell-cooperation/models/nowak-linear-process, slice 'policing', claims cancer-policing-2003-linear-process-01 and -02; cancer-policing-2007-differentiation-patterns-04 reports the same loss of non-stem mutants in a different model). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+      }
+    },
+    "sources": [
+      "doi:10.1073/pnas.2535419100"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.LinearProcess.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/linear-process-cancels-selection/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "5969491b70f0a56402e655ef0f165c7509033069bc59655fd6e0d37391d1f79c"
+  },
+  "checked_at": "2026-12-05T16:54:08.789Z"
+}

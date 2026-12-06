@@ -1,0 +1,40 @@
+{
+  "law_id": "dispersal-commons-two-patch-threshold",
+  "class": "theorem",
+  "label": "In a two-patch commons, a cell that keeps moving outlasts one that stays exactly when the depletion it causes at home exceeds its home surplus",
+  "statement_en": "Two-patch reduction of the dispersal model of Aktipis, Maley and Pepper (2012). Each of two patches is renewed by r > 0 units of resource per time step; one cell draws c > 0 per step from the patch it is on and is fed at a step when its own draw leaves that patch at or above the death threshold theta; there is no diffusion, no birth and no upper limit on a patch. A stayer never moves; a commuter changes patch after every step. Suppose c <= 2r, the home patch starts at x with theta <= x - c, and the other patch starts at y with theta <= y + r - c. Then (1) the commuter is fed at every step, and (2) a stayer that is alone on its patch is fed at every step up to H exactly when H (c - r) <= x - theta - c: the depletion it causes at home in H steps does not exceed its home surplus. Proved beside it in the same file: over a horizon of H steps the commuter is fed throughout and the lone stayer is not exactly when x - theta - c < H (c - r) (moving_favoured_iff); if c > r a stayer is unfed at every step t with t (c - r) > x - theta - c whatever other cells on its patch draw (stayer_doomed); the set of home surpluses at which moving is favoured grows with c, strictly once c exceeds r and H >= 1 (favoured_widens); if c > 2r the commuter too is eventually unfed (commuter_doomed). This is a property of the reduction, true whatever cells do. It does not give the movement probability that evolves in the agent-based model, it does not hold for a single relocation to a poorer patch, and it does not say that tumour cells with higher metabolism move more.",
+  "lean": {
+    "theorem": "Delphi.LeanBio.Cancer.DispersalCommonsTwoPatch.two_patch_threshold",
+    "witness": "Delphi.LeanBio.Cancer.DispersalCommonsTwoPatch.witness"
+  },
+  "hypotheses": [],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {},
+    "basis": "A statement about the reduction, with no empirical premise, so it holds for any r > 0, c > 0 and theta. The per-patch rules (renewal by a fixed amount per step, a draw of the metabolic rate per cell per step, death on a patch below the threshold, the order draw, death check, renewal) are those the paper states in its Methods, Table 1 and Appendix for its agent-based model of 'normal' and 'neoplastic' cells; the paper models no organism and measures nothing. The reduction to two patches, one focal cell, no diffusion, no births and the two fixed strategies (never move, move every step) is made here and is not in the paper: in the paper a cell moves with a heritable probability per step in a random direction on a 51 x 51 grid. 'Fed' is necessary, not sufficient, for surviving a step of the paper's model. Not covered: births, mutation, the energy account, diffusion, more than two patches, a stochastic movement rule."
+  },
+  "evidence": {
+    "sources": [
+      "doi:10.1158/1940-6207.CAPR-11-0004",
+      "claim-sources/cancer-cell-cooperation/models/aktipis-dispersal-commons/model.md"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Proposed by the builder of model aktipis-dispersal-commons (claim-sources/cancer-cell-cooperation/models/aktipis-dispersal-commons; claims cancer-game-2012-dispersal-evolution-01 and -02). The paper has no reuse licence: its rules were read from PMC3273626 and restated. Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent. Dry run of propose.mjs only; not registered."
+    }
+  },
+  "sources": [
+    "doi:10.1158/1940-6207.CAPR-11-0004"
+  ],
+  "claims": [
+    "cancer-game-2012-dispersal-evolution-01"
+  ],
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation-model-builder",
+    "kind": "agent"
+  },
+  "kind": "biological"
+}

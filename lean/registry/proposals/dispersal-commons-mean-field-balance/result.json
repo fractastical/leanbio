@@ -1,0 +1,146 @@
+{
+  "law_id": "dispersal-commons-mean-field-balance",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.DispersalCommonsCapacity.mean_field_balance' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Cancer.DispersalCommonsCapacity.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.DispersalCommonsCapacity.mean_field_balance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.DispersalCommonsCapacity.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.DispersalCommonsCapacity.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type Grid, a hypothesis of Delphi.LeanBio.Cancer.DispersalCommonsCapacity.mean_field_balance"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 4041,
+          "line": 72,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 4078,
+          "line": 73,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4143,
+          "line": 74,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        },
+        {
+          "at": 4175,
+          "line": 74,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "dispersal-commons-mean-field-balance",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem",
+    "status": "candidate",
+    "label": "In the dispersal model's resource accounting, time-averaged total consumption equals total renewal minus the change in stock",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/dispersal-commons-mean-field-balance/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.DispersalCommonsCapacity.mean_field_balance",
+      "structure": null,
+      "commit": "0031164676f6a119579568ec234090c1b43ad3eb",
+      "statement_sha256": "e6abeffadb4561fdda5860eb226e3687a575a378205fd4302b0d4f3f1693e8f8",
+      "content_hash": "640133fb1373fcd5b20b2bfd6ffbd7b7ddf55f6251cc9681efed1f54724108a9"
+    },
+    "statement_en": "Whole-grid accounting of the dispersal model of Aktipis, Maley and Pepper (2012). A grid of P patches is renewed by r units of resource per patch per time step; the cells alive at the start of step t draw C(t) in total; diffusion moves resource between patches without creating or destroying it. The total stock then follows S(t+1) = S(t) - C(t) + P r. For any sequence C and any T >= 1: (1) the time-averaged total consumption over T steps equals P r minus the change of the stock per step, (C(0) + ... + C(T-1))/T = P r - (S(T) - S(0))/T; (2) if the stock at step T equals the stock at step 0, the average is exactly P r. Proved beside it in the same file: with one cell type drawing c > 0 per cell and a stationary stock, the time-averaged number of cells is P r / c (one_type_capacity); with two types drawing c1 and c2, c1 N1 + c2 N2 = P r (two_type_capacity); P r / c is strictly smaller for a larger c (capacity_antitone). This is an identity of the model's bookkeeping, true whatever cells do and uninformative about them. It does not say that a population persists, and it holds only if a cell's draw is not limited by what its patch holds, which is how the paper's Appendix states the rule.",
+    "hypotheses": [],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {},
+      "basis": "A statement about the model's accounting, with no empirical premise, so it holds for any P, r and consumption sequence. The rules it rests on (each cell adds its metabolic rate to its energy and its patch's resource declines by the same amount; every patch is then renewed by a fixed amount; a fixed proportion of each patch's resource is passed to its eight neighbours on a wrapped grid) are those of the paper's Methods, Table 1 and Appendix; the paper models no organism and measures nothing. Two modelling statements are made here and not in the paper's text: a cell's draw is not capped by what its patch holds, and diffusion on the wrapped grid conserves resource. Formalization tag: identity. Not covered: whether any population persists, the movement probability that evolves, births, deaths and mutation except through the cell numbers they produce."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1158/1940-6207.CAPR-11-0004",
+        "claim-sources/cancer-cell-cooperation/models/aktipis-dispersal-commons/model.md"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Proposed by the builder of model aktipis-dispersal-commons (claim-sources/cancer-cell-cooperation/models/aktipis-dispersal-commons; claims cancer-game-2012-dispersal-evolution-01 and -02). The paper has no reuse licence: its rules were read from PMC3273626 and restated. Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent. Dry run of propose.mjs only; not registered."
+      }
+    },
+    "sources": [
+      "doi:10.1158/1940-6207.CAPR-11-0004"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.DispersalCommonsCapacity.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/dispersal-commons-mean-field-balance/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation-model-builder",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-06",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "640133fb1373fcd5b20b2bfd6ffbd7b7ddf55f6251cc9681efed1f54724108a9"
+  },
+  "checked_at": "2026-12-06T00:18:37.061Z"
+}

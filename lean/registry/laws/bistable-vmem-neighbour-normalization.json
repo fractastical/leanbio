@@ -1,0 +1,86 @@
+{
+  "law_id": "bistable-vmem-neighbour-normalization",
+  "version": "1.0.0",
+  "kind": "biological",
+  "class": "theorem-from-hypothesis",
+  "status": "candidate",
+  "label": "Enough coupling to polarized neighbours leaves a bistable cell no depolarized state, and enough mean-field coupling leaves a tissue no mixed state",
+  "level": null,
+  "lean_ref": {
+    "module": "lean/registry/proposals/bistable-vmem-neighbour-normalization/law.lean",
+    "theorem": "Delphi.LeanBio.Cancer.BistableNormalization.neighbour_normalization_law",
+    "structure": null,
+    "commit": "2de2881833c6c83ea779de17c3e81234cd5d6c17",
+    "statement_sha256": "1594cb3d3e766fea6b8141e85d2fdbafef8041fa002b8308aa271bd9588b97ad",
+    "content_hash": "61a5a170df90b9152296baa42613aa0ccdea22443b279afc40d2b69dfec645e0"
+  },
+  "statement_en": "For a cell whose membrane voltage follows the cubic bistable law dV/dt = -g (V - V_hyper)(V - V_thresh)(V - V_depol) with V_hyper < V_thresh < V_depol and g > 0 (the named hypothesis): (1) if the cell is coupled with total conductance k to neighbours held at the polarized voltage V_hyper and k > g (V_depol - V_thresh)^2 / 4, then V_hyper is its only equilibrium and its voltage is driven down from every value above V_hyper; if k is at or below that value an equilibrium above the threshold survives, so the bound is sharp. (2) That bound is smaller than the mirror bound g (V_thresh - V_hyper)^2 / 4 for recruitment by depolarized neighbours exactly when the polarized state has the deeper potential well, which is exactly when the threshold lies above the midpoint of the two stable voltages. (3) If n such cells are coupled all-to-all with conductance w and n w > g ((V_depol - V_hyper)^2 - (V_thresh - V_hyper)(V_depol - V_thresh)) / 3, every equilibrium of the tissue has all cells at one voltage, and that voltage is V_hyper, V_thresh or V_depol: no mixed state is an equilibrium. Not shown: that trajectories converge, how fast, or anything for coupling on a lattice rather than all-to-all.",
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Cancer.BistableNormalization.BistableVmem",
+      "statement": "The cell has two stable resting voltages V_hyper < V_depol separated by an unstable threshold V_thresh, and its ionic current is the cubic g (V - V_hyper)(V - V_thresh)(V - V_depol) with g > 0 (capacitance absorbed into time). Restated field for field from the hypothesis of the registry law bioelectric-bistable-memory (lean/Delphi/BioelectricMemory.lean). Coupling is passive and constant.",
+      "value": "no measured value. Illustrative values -65, -42, -20 mV are used by the registry law and by the anatomical-compiler bistable replay (private repository of MesmerPrism, commit 50fbfb13eb9a27e01b14547c4613d8ed47e811eb, review/visualisation-tools/spheroid/README.md), which calls them illustrative. Measured in Xenopus: oncogene-expressing cells about 11 mV more depolarized than neighbours (n = 5; doi:10.1242/dmm.010835), a difference, not two stable states.",
+      "unit": "mV for voltages; g in 1/(mV^2 s); conductances k and w in 1/s (per unit capacitance)",
+      "source": "Law R, Levin M (2015) Bioelectric memory: modeling resting potential bistability in amphibian embryos and mammalian cells. Theor Biol Med Model 12:22. doi:10.1186/s12976-015-0019-9 (CC0), which finds bistable resting potentials in simulated single-cell conductance models (a model result, not a measurement of two states in one cell); the cubic is the form used by lean/Delphi/BioelectricMemory.lean."
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "Xenopus laevis"
+    ],
+    "life_stages": [
+      "embryo",
+      "tadpole"
+    ],
+    "ranges": {
+      "coupling_to_polarized_neighbours": {
+        "min": "g (V_depol - V_thresh)^2 / 4",
+        "max": null,
+        "unit": "1/s per unit capacitance"
+      }
+    },
+    "basis": "The theorem holds for any cell satisfying the hypothesis. The hypothesis is proposed, not measured, for Xenopus laevis embryonic cells, where oncogene-induced tumour-like structures are depolarized relative to their neighbours and forced hyperpolarization lowers their incidence (doi:10.18632/oncotarget.8036; doi:10.1242/dmm.010835). Whether those cells are bistable, and whether the measured suppression acts through coupling to neighbours, is not established; the 2013 paper reports that a gap-junction blocker did not remove the suppression. Nothing is claimed for mammalian tumours."
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "doi:10.1186/s12976-015-0019-9",
+      "doi:10.18632/oncotarget.8036",
+      "doi:10.1242/dmm.010835",
+      "claim-sources/cancer-cell-cooperation/inputs/sources/voltage.json",
+      "claim-sources/cancer-cell-cooperation/models/bistable-vmem-normalization/model.md"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted for the model bistable-vmem-normalization of the cancer and cell-cooperation project (claims cancer-voltage-2016-optogenetic-tumor-04, -05, -06). Extends the registry law bioelectric-bistable-memory, which covers starts with every cell on one side of the threshold, to mixed starts under clamped-neighbour and mean-field coupling. Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+    }
+  },
+  "sources": [
+    "doi:10.1186/s12976-015-0019-9",
+    "doi:10.18632/oncotarget.8036"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.LeanBio.Cancer.BistableNormalization.witness",
+    "statement": "theorem witness : Nonempty Instance",
+    "file": "lean/registry/proposals/bistable-vmem-neighbour-normalization/law.lean"
+  },
+  "constraints": [],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation",
+    "kind": "agent"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "change": "propose.mjs against lawset 1.8.1: candidate"
+    }
+  ],
+  "content_hash": "61a5a170df90b9152296baa42613aa0ccdea22443b279afc40d2b69dfec645e0"
+}

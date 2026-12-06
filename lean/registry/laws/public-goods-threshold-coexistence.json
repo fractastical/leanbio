@@ -1,0 +1,79 @@
+{
+  "law_id": "public-goods-threshold-coexistence",
+  "version": "1.0.0",
+  "kind": "biological",
+  "class": "theorem-from-hypothesis",
+  "status": "candidate",
+  "label": "If neither the first nor the last producer repays its cost but a producer in a mixed group does, the public goods game has a threshold and a stable mix",
+  "level": null,
+  "lean_ref": {
+    "module": "lean/registry/proposals/public-goods-threshold-coexistence/law.lean",
+    "theorem": "Delphi.LeanBio.Cancer.PublicGoodsCoexistence.threshold_and_coexistence",
+    "structure": null,
+    "commit": "4155bfafc4dd1c17f54b79a5960624fb8c74b1c5",
+    "statement_sha256": "6165a9d2bf5db38ae9dd2a8ebb06d3af7da733f47a17a820d32295f7ec846e95",
+    "content_hash": "fbbc3f8f1556371571b4087dfa7ef8f138f0b298065564deeccef3f22b70b694"
+  },
+  "statement_en": "In the producer/non-producer public goods game (well-mixed population, producer fraction x, groups of m + 1 cells, benefit b(j) with j producers, cost c per producer), suppose that b(1) - b(0) < c, that b(m+1) - b(m) < c, and that at some fraction strictly between 0 and 1 the expected extra benefit a producer adds to its own group exceeds c (the named hypothesis). Then there are fractions 0 < xu < xs < 1 at which producers and non-producers have equal fitness, such that non-producers are fitter at every fraction below xu and at every fraction above xs, and producers are fitter at some fraction between them. So rare producers cannot invade, a population of producers is invaded by non-producers, and above xs selection pushes the producer fraction back down towards xs: a threshold and a mixed equilibrium that is stable from above. Not shown: that there are only two equilibria, that xs attracts from every fraction between xu and xs, or that any dynamics converge.",
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Cancer.PublicGoodsCoexistence.ThresholdGood",
+      "statement": "b(1) - b(0) < c; b(m+1) - b(m) < c; and c < gain(x) for some 0 < x < 1, where gain(x) is the binomial average over j of b(j+1) - b(j). The paper assumes a sigmoid benefit V(j) = 1/(1 + exp(-s(j/n - h))) and 0 < c < 1 and says coexistence follows 'if the cost of producing IGF-II is not too high'; the three inequalities are that condition written without choosing V. The paper's experiment is reported as consistent with it (producers lost when seeded rare or when serum is high, a mixed state otherwise); b and c were not measured as numbers.",
+      "value": "no numerical value: b, c and m are not measured in the source; the paper plots model curves for chosen h, s, c, n (for example h = 0.2, s = 10, n = 30 in its Fig. 3 legend)",
+      "unit": "fitness (growth rate) in arbitrary units; producer fraction dimensionless",
+      "source": "Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game')"
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "Mus musculus"
+    ],
+    "life_stages": [],
+    "ranges": {
+      "producer_fraction": {
+        "min": 0,
+        "max": 1,
+        "unit": "fraction of cells"
+      }
+    },
+    "basis": "The theorem holds for any game satisfying the hypothesis. The hypothesis has been proposed for one system: IGF-II producer and non-producer beta-tumour cell lines from Rip1Tag2 mouse insulinomas, co-cultured in vitro (one lab). The binomial sampling of group members in a well-mixed population is a modelling statement written out here; the paper states the benefit function, the cost and the group, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory. Nothing is claimed for tumours in an animal or a patient."
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "doi:10.1073/pnas.1414653112",
+      "claim-sources/cancer-cell-cooperation/inputs/sources/game.json"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted from the cancer and cell-cooperation extraction (claim-sources/cancer-cell-cooperation, slice 'game'). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+    }
+  },
+  "sources": [
+    "doi:10.1073/pnas.1414653112"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.LeanBio.Cancer.PublicGoodsCoexistence.witness",
+    "statement": "theorem witness : Nonempty Instance",
+    "file": "lean/registry/proposals/public-goods-threshold-coexistence/law.lean"
+  },
+  "constraints": [],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation",
+    "kind": "agent"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "change": "propose.mjs against lawset 1.8.1: candidate"
+    }
+  ],
+  "content_hash": "fbbc3f8f1556371571b4087dfa7ef8f138f0b298065564deeccef3f22b70b694"
+}

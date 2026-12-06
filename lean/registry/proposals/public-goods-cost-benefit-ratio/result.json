@@ -1,0 +1,188 @@
+{
+  "law_id": "public-goods-cost-benefit-ratio",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.PublicGoodsRatio.ratio_controls_outcome' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Cancer.PublicGoodsRatio.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.PublicGoodsRatio.ratio_controls_outcome": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.PublicGoodsRatio.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.PublicGoodsRatio.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type Game, a hypothesis of Delphi.LeanBio.Cancer.PublicGoodsRatio.ratio_controls_outcome"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 9670,
+          "line": 187,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 9691,
+          "line": 187,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 9699,
+          "line": 187,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 9719,
+          "line": 187,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 9755,
+          "line": 188,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 9779,
+          "line": 188,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 9808,
+          "line": 189,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 9818,
+          "line": 189,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "public-goods-cost-benefit-ratio",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "A state variable that scales the benefit or sets the cost of a public good acts only through the cost-to-benefit ratio; past the peak ratio producers are lost at once",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/public-goods-cost-benefit-ratio/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.PublicGoodsRatio.ratio_controls_outcome",
+      "structure": null,
+      "commit": "4155bfafc4dd1c17f54b79a5960624fb8c74b1c5",
+      "statement_sha256": "7b24e1b4a45fc7c7e8e1eea070192a68f2c20dbd88cb63107bec3802e47dec0d",
+      "content_hash": "f8154af5ea52d2489e7c899ac316dace088dd70dffef272eda74c62c83993788"
+    },
+    "statement_en": "In the producer/non-producer public goods game, let a state variable v (serum, or ASSUMED: membrane voltage or junctional coupling) multiply every benefit by a(v) > 0 and set the cost to k(v), leaving the shape of the benefit function and the group size unchanged, and let xp in [0, 1) be a producer fraction at which the expected extra benefit of one more producer, gain(x), is largest (the named hypothesis). Write r(v) = k(v)/a(v). Then at every v: (1) a producer's fitness advantage at fraction x is a(v) (gain(x) - r(v)), so only the ratio r(v) decides who is fitter and a benefit-scaling variable cannot be told apart from a cost-setting one; (2) if r(v) is above gain(xp), non-producers are fitter at every fraction; (3) if r(v) is between the last increment b(m+1) - b(m) and gain(xp), there is an equilibrium xs with xp < xs < 1 above which non-producers are fitter, so the coexisting producer share stays above xp for as long as it exists and cannot be lowered smoothly to zero; (4) if r(v) < r(v') and at v producers are not favoured at or below xu nor at or above xs, every equilibrium at v' lies strictly between xu and xs, so a higher ratio raises the threshold and lowers the coexisting share. Whether voltage or coupling changes a or k at all is not established by this or by any source in the extraction.",
+    "hypotheses": [
+      {
+        "name": "Delphi.LeanBio.Cancer.PublicGoodsRatio.StateModulation",
+        "statement": "a(v) > 0 for every v; 0 <= xp < 1; gain(x) <= gain(xp) for every x in [0, 1]. For v = serum concentration this is the paper's own reading of its experiment (serum supplies other growth factors, so more serum lowers the relative benefit of the IGF-II the cells make and raises its cost/benefit ratio). For v = membrane voltage or gap-junction coupling it is an assumption with no measurement behind it: no source in claim-sources/cancer-cell-cooperation reports the cost or the benefit of producing a growth factor as a function of either.",
+        "value": "no numerical value: a(v), k(v) and xp are not measured in any source",
+        "unit": "v in the units of the chosen state variable; fitness in arbitrary units; xp dimensionless",
+        "source": "Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game') for the serum reading; the voltage and coupling readings are a synthesis made in this project (decisions/ideas.json idea-cancer-cooperation-bioelectric-question), not a published result"
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "producer_fraction": {
+          "min": 0,
+          "max": 1,
+          "unit": "fraction of cells"
+        }
+      },
+      "basis": "The theorem holds for any game and any state variable satisfying the hypothesis; no organism has been shown to satisfy it for voltage or coupling. The serum reading comes from one in-vitro system (mouse insulinoma cell lines, one lab). The binomial sampling of group members in a well-mixed population is a modelling statement written out here; the paper states the benefit function, the cost and the group, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory. If a state variable changes the shape of the benefit function or the size of the sharing group, this law does not apply."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1073/pnas.1414653112",
+        "claim-sources/cancer-cell-cooperation/inputs/sources/game.json"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Drafted from the cancer and cell-cooperation extraction (claim-sources/cancer-cell-cooperation, slice 'game'). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+      }
+    },
+    "sources": [
+      "doi:10.1073/pnas.1414653112"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.PublicGoodsRatio.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/public-goods-cost-benefit-ratio/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "f8154af5ea52d2489e7c899ac316dace088dd70dffef272eda74c62c83993788"
+  },
+  "checked_at": "2026-12-05T13:44:39.233Z"
+}

@@ -1,0 +1,139 @@
+{
+  "law_id": "public-goods-sharing-range",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Cancer.PublicGoodsSharingRange.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type SharedGoodEquilibria, a hypothesis of Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 6184,
+          "line": 117,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "public-goods-sharing-range",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "When one producer is enough to make a shared good, a larger sharing group holds a smaller share of producers at equilibrium",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/public-goods-sharing-range/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share",
+      "structure": null,
+      "commit": "4155bfafc4dd1c17f54b79a5960624fb8c74b1c5",
+      "statement_sha256": "c43bdf9e30b0bb051d78a0443c89dc0d3966f565112fb949a7c9f058225b0b6c",
+      "content_hash": "56d8747c51047c1e4c32754181eca1eb96da6bcc52e747aefc5bc8da28b4d596"
+    },
+    "statement_en": "Take the public goods game in which a group gets the full benefit (one unit) as soon as at least one of its members produces the good, and each producer pays cost c with 0 < c < 1. Let x be a producer fraction in [0, 1] at which producers and non-producers have equal fitness when each cell shares with m other cells, and y one when each cell shares with n other cells, with m < n (the named hypothesis). Then y < x: the larger the group that shares a producer's output, the smaller the share of producers at equilibrium. This is the limit (inflection point near zero, large steepness) of the sigmoid benefit in Archetti, Ferraro and Christofori (2015), who report the same ordering for diffusion range from simulations on Voronoi networks. Reading stronger cell-cell coupling as a larger sharing group is an assumption, and could only apply to goods that pass through junctions; IGF-II does not.",
+    "hypotheses": [
+      {
+        "name": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.SharedGoodEquilibria",
+        "statement": "0 < c < 1; m < n; x and y lie in [0, 1]; producers and non-producers have equal fitness at x in the one-producer-suffices game with m other group members, and at y with n other group members. Existence of such equilibria is assumed, not proved in general (the witness exhibits c = 1/4, m = 1, n = 2, x = 3/4, y = 1/2). The identification of gap-junction or tumour-microtube coupling with the size of the sharing group is an assumption with no measurement behind it in claim-sources/cancer-cell-cooperation.",
+        "value": "no numerical value: neither c nor a sharing-group size is measured in any source",
+        "unit": "fitness in units of the full benefit; group size in cells; producer fraction dimensionless",
+        "source": "Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game') for the model and the simulated effect of diffusion range; the one-producer-suffices benefit and the coupling reading are choices made in this project"
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "producer_fraction": {
+          "min": 0,
+          "max": 1,
+          "unit": "fraction of cells"
+        }
+      },
+      "basis": "The theorem holds for the one-producer-suffices benefit only; for a general sigmoid benefit the source shows the ordering by simulation, not proof. No organism or tissue has been shown to satisfy the hypothesis with coupling as the group-size variable. The binomial sampling of group members in a well-mixed population is a modelling statement written out here; the paper states the benefit function, the cost and the group, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1073/pnas.1414653112",
+        "claim-sources/cancer-cell-cooperation/inputs/sources/game.json"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Drafted from the cancer and cell-cooperation extraction (claim-sources/cancer-cell-cooperation, slice 'game'). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+      }
+    },
+    "sources": [
+      "doi:10.1073/pnas.1414653112"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.PublicGoodsSharingRange.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/public-goods-sharing-range/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "56d8747c51047c1e4c32754181eca1eb96da6bcc52e747aefc5bc8da28b4d596"
+  },
+  "checked_at": "2026-12-05T13:45:41.825Z"
+}

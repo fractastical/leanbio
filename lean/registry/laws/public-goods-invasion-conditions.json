@@ -1,0 +1,65 @@
+{
+  "law_id": "public-goods-invasion-conditions",
+  "version": "1.0.0",
+  "kind": "biological",
+  "class": "theorem",
+  "status": "candidate",
+  "label": "In a producer/non-producer public goods game, who invades whom is decided by the first and last increments of the benefit against the cost",
+  "level": null,
+  "lean_ref": {
+    "module": "lean/registry/proposals/public-goods-invasion-conditions/law.lean",
+    "theorem": "Delphi.LeanBio.Cancer.PublicGoodsInvasion.invasion_conditions",
+    "structure": null,
+    "commit": "4155bfafc4dd1c17f54b79a5960624fb8c74b1c5",
+    "statement_sha256": "75e8da0f623ad50a9f2473fd3dd8e44e0766ceddbbcec877b0a5f090572b89d2",
+    "content_hash": "ffbf3aad8b227eba1a6d6659f5775265f12c3371a77bb33f1772f27666a894e8"
+  },
+  "statement_en": "Take a well-mixed population of cells in which a fraction x are producers of a shared good. Each cell is in a group with m other cells drawn at random; every member of a group with j producers receives benefit b(j), and each producer pays cost c. Then, for any benefit function b, any c and any m: (1) a producer's expected fitness minus a non-producer's is b(1) - b(0) - c at x = 0 and b(m+1) - b(m) - c at x = 1, so producers invade non-producers exactly when the first producer repays its cost and non-producers invade producers exactly when the last producer does not; (2) if every increment b(j+1) - b(j) is below c, non-producers are fitter at every x in [0, 1], and if every increment is above c, producers are; (3) if every increment equals the same d (a linear benefit), the difference is d - c at every x, so selection never changes direction with frequency. This is a property of the model, true whatever cells do; it does not say that any tumour's cells play this game.",
+  "hypotheses": [],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {},
+    "basis": "A statement about the model, with no empirical premise, so it holds for any b, c and m. The model is the one Archetti, Ferraro and Christofori (2015) state for IGF-II producer (+/+) and non-producer (-/-) mouse insulinoma cells in culture: fixed cost, benefit V(j+1) for a producer and V(j) for a non-producer, j producers among the other n - 1 = m cells. The binomial sampling of group members in a well-mixed population is a modelling statement written out here; the paper states the benefit function, the cost and the group, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory. Not covered: spatial structure, mutation, drift, changing population size, more than two types."
+  },
+  "shared_scope": null,
+  "evidence": {
+    "sources": [
+      "doi:10.1073/pnas.1414653112",
+      "claim-sources/cancer-cell-cooperation/inputs/sources/game.json"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Drafted from the cancer and cell-cooperation extraction (claim-sources/cancer-cell-cooperation, slice 'game'). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+    }
+  },
+  "sources": [
+    "doi:10.1073/pnas.1414653112"
+  ],
+  "non_vacuity_witness": {
+    "lean": "Delphi.LeanBio.Cancer.PublicGoodsInvasion.witness",
+    "statement": "theorem witness : Nonempty Instance",
+    "file": "lean/registry/proposals/public-goods-invasion-conditions/law.lean"
+  },
+  "constraints": [],
+  "introduced_in": null,
+  "supersedes": null,
+  "superseded_by": null,
+  "retired_reason": null,
+  "contested_with": [],
+  "approval": null,
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation",
+    "kind": "agent"
+  },
+  "history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-05",
+      "change": "propose.mjs against lawset 1.8.1: candidate"
+    }
+  ],
+  "content_hash": "ffbf3aad8b227eba1a6d6659f5775265f12c3371a77bb33f1772f27666a894e8"
+}

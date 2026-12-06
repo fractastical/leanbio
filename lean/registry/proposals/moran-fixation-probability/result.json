@@ -1,0 +1,174 @@
+{
+  "law_id": "moran-fixation-probability",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.MoranFixation.moran_fixation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Delphi.LeanBio.Cancer.MoranFixation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.MoranFixation.moran_fixation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.MoranFixation.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.MoranFixation.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type Solves, a hypothesis of Delphi.LeanBio.Cancer.MoranFixation.moran_fixation"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 10592,
+          "line": 223,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 10613,
+          "line": 223,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 10686,
+          "line": 225,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 10851,
+          "line": 228,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 10859,
+          "line": 228,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 10877,
+          "line": 228,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 10906,
+          "line": 229,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 10914,
+          "line": 229,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "moran-fixation-probability",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem",
+    "status": "candidate",
+    "label": "In a well-mixed compartment of N cells (Moran process), the fixation probability of mutants of relative fitness r is the unique solution of its recurrence, with the closed form (1 - 1/r^i)/(1 - 1/r^N) and the neutral value i/N",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/moran-fixation-probability/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.MoranFixation.moran_fixation",
+      "structure": null,
+      "commit": "2de2881833c6c83ea779de17c3e81234cd5d6c17",
+      "statement_sha256": "177a08fa208380077a985b037b9f1ed44ba522cadbbc0bfc0676fd9f01fd9f1d",
+      "content_hash": "bfeb62d8d2629b4291d6566a5a264728c9da2493041a419569791e9701c394c3"
+    },
+    "statement_en": "Take a compartment of N >= 1 cells in which, at each step, one cell is chosen to divide with probability proportional to its reproductive rate (r for a mutant, 1 for a wild-type cell, r > 0) and one cell chosen uniformly among the N dies. With i mutants the number goes up by one with probability p_up(i) = [r i/(r i + N - i)] [(N - i)/N] and down by one with probability p_down(i) = [(N - i)/(r i + N - i)] [i/N]. Call x a fixation probability if x(0) = 0, x(N) = 1 and (p_up(i) + p_down(i)) x(i) = p_up(i) x(i+1) + p_down(i) x(i-1) for 0 < i < N. Then: (1) the function x(i) = (sum_{k<i} r^-k)/(sum_{k<N} r^-k) is a fixation probability; (2) it is the only one: every fixation probability equals it at every i <= N; (3) for r different from 1 it equals (1 - r^-i)/(1 - r^-N); (4) for r = 1 it equals i/N; (5) for r > 1 and N >= 2 one mutant fixes with probability strictly above 1/N; (6) for r < 1 and N >= 2, strictly below 1/N. Separately proved in the same file: as r tends to 1 the value for one mutant tends to 1/N, both for the sum form and for the closed form (1 - 1/r)/(1 - 1/r^N) on r different from 1. This is a statement about a finite recurrence; no probability space is constructed, so 'fixation probability' means 'solution of the first-step equations with these boundary values'. It is true whatever cells do and says nothing about whether any tissue is well mixed.",
+    "hypotheses": [],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {},
+      "basis": "A statement about the model, with no empirical premise: it holds for every r > 0 and every N >= 1. The model is the well-mixed reference process of Nowak, Michor and Iwasa (2003), who give the fixation probability of one mutant as (1 - 1/s)/(1 - 1/s^N). The transition probabilities written out here are the standard Moran step (division proportional to reproductive rate, death uniform), a modelling statement of this file; the paper names the Moran process and gives the formula but does not print the transition probabilities. Not covered: mutation during the process, changing N, more than two types, spatial structure, the time to fixation (computed and simulated by the model script, not proved)."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1073/pnas.2535419100",
+        "claim-sources/cancer-cell-cooperation/inputs/sources/policing.json"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Drafted for the model nowak-linear-process of the cancer and cell-cooperation project (claim-sources/cancer-cell-cooperation/models/nowak-linear-process, slice 'policing', claims cancer-policing-2003-linear-process-01 and -02). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+      }
+    },
+    "sources": [
+      "doi:10.1073/pnas.2535419100"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.MoranFixation.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/moran-fixation-probability/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "bfeb62d8d2629b4291d6566a5a264728c9da2493041a419569791e9701c394c3"
+  },
+  "checked_at": "2026-12-05T16:51:59.404Z"
+}

@@ -1,0 +1,182 @@
+{
+  "law_id": "public-goods-growth-peak",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.growth_peaks_at_mixed_frequency' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.growth_peaks_at_mixed_frequency": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.witness": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "via": "bundle Instance has a field of type Game, a hypothesis of Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.growth_peaks_at_mixed_frequency"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [],
+      "outcome": "theorem from standard axioms with no shared-scope hypotheses: consistent with every satisfiable law set"
+    },
+    "bridge": {
+      "ok": true,
+      "note": "no structure"
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 8867,
+          "line": 187,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 8877,
+          "line": 187,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 8897,
+          "line": 188,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 8905,
+          "line": 188,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 8923,
+          "line": 188,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 8959,
+          "line": 189,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 8988,
+          "line": 189,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "public-goods-growth-peak",
+    "version": "1.0.0",
+    "kind": "biological",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "If the last producer adds less to its whole group than it costs, yet a group of producers beats a group of none, the population grows fastest at a mixed producer frequency",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/registry/proposals/public-goods-growth-peak/law.lean",
+      "theorem": "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.growth_peaks_at_mixed_frequency",
+      "structure": null,
+      "commit": "da274ee4d3f45ec851ea304fc8394c30282ad9c9",
+      "statement_sha256": "ca2440460e62b4130ddbd300dc6cbefa94d750fc9041c503374d57c1266c2dcc",
+      "content_hash": "54e8493be300873c17b35e876f9f4407e535494104811de48fed5c212c0d2252"
+    },
+    "statement_en": "In the producer/non-producer public goods game (well-mixed population, producer fraction x, groups of m + 1 cells, benefit b(j) with j producers, cost c per producer), let the mean fitness of the population be x times the producers' fitness plus (1 - x) times the non-producers' fitness. Suppose that (m + 1) * (b(m+1) - b(m)) < c, that is, in a group made only of producers the last one adds less benefit to the whole group than its own cost, and that c < b(m+1) - b(0), that is, a group of producers still does better net of the cost than a group with none (the named hypothesis). Then there is a producer fraction strictly between 0 and 1 at which the mean fitness is at least as high as at every fraction from 0 to 1, and strictly higher than in a population of producers only and than in a population of non-producers only. Not shown: where that fraction lies relative to the stable mixed equilibrium, that it is unique, or that any dynamics reach it.",
+    "hypotheses": [
+      {
+        "name": "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.CostlySaturatingGood",
+        "statement": "(m + 1) * (b(m+1) - b(m)) < c and c < b(m+1) - b(0). The paper assumes a sigmoid benefit V(j) = 1/(1 + exp(-s(j/n - h))), normalised to run from 0 to 1, and 0 < c < 1; with that benefit the second inequality always holds (b(n) - b(0) = 1 > c) and the first holds once the benefit has saturated at j = n. At the paper's Fig. 4A values (h = 0.2, s = 30, c = 0.2, n = 10) the script models/2015-archetti-igf2-public-goods.py computes n * (b(n) - b(n-1)) and checks it against c. Whether the growth benefit of IGF-II in the paper's cells satisfies the inequalities was not measured: b and c are not given as numbers; the paper reports that the measured growth rate of mixed cultures was highest at an intermediate fraction of producers (its Fig. 4C).",
+        "value": "no measured value: b, c and m are not measured in the source; the paper draws model curves for chosen h, s, c, n (h = 0.2, s = 30, c = 0.2, n = 10 in its Fig. 4A legend)",
+        "unit": "fitness (growth rate) in arbitrary units; producer fraction dimensionless",
+        "source": "Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game', and the legend of Fig. 4)"
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "Mus musculus"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "producer_fraction": {
+          "min": 0,
+          "max": 1,
+          "unit": "fraction of cells"
+        }
+      },
+      "basis": "The theorem holds for any game satisfying the hypothesis. The hypothesis has been proposed for one system: IGF-II producer and non-producer beta-tumour cell lines from Rip1Tag2 mouse insulinomas, co-cultured in vitro (one lab). The binomial sampling of group members in a well-mixed population and the definition of mean fitness as the frequency-weighted mean of the two types' fitnesses are modelling statements written out here; the paper states the benefit function, the cost and the group, draws the mean fitness in its Fig. 4A and 4B, and refers to its reference 23 (Archetti and Scheuring 2012, doi:10.1016/j.jtbi.2011.06.018, not fetched) for the theory. Nothing is claimed for tumours in an animal or a patient."
+    },
+    "shared_scope": null,
+    "evidence": {
+      "sources": [
+        "doi:10.1073/pnas.1414653112",
+        "claim-sources/cancer-cell-cooperation/inputs/sources/game.json",
+        "claim-sources/cancer-cell-cooperation/models/archetti-igf2-public-goods/result.json"
+      ],
+      "observations": [],
+      "leanbio": {
+        "note": "Written by the builder of the model archetti-igf2-public-goods (claim-sources/cancer-cell-cooperation/models/archetti-igf2-public-goods) for claim cancer-game-2015-igf2-public-goods-03. The four existing public-goods laws constrain the sign of the fitness difference between the two types; this one constrains the level of the population's mean fitness. Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent."
+      }
+    },
+    "sources": [
+      "doi:10.1073/pnas.1414653112"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.witness",
+      "statement": "theorem witness : Nonempty Instance",
+      "file": "lean/registry/proposals/public-goods-growth-peak/law.lean"
+    },
+    "constraints": [],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cancer-cell-cooperation-model-builder",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-05",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "54e8493be300873c17b35e876f9f4407e535494104811de48fed5c212c0d2252"
+  },
+  "checked_at": "2026-12-05T16:41:49.795Z"
+}

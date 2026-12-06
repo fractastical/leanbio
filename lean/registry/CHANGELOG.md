@@ -4,6 +4,47 @@ Newest first. Each release is an immutable file `lawsets/lawset-<version>.json` 
 content hash, status and kind. `lawsets/current.json` names the current one. Laws are never deleted: a retired
 or contested law keeps its file, so a verdict computed against an older law set can be reproduced exactly.
 
+## Proposal note (2026-12-06, no law set change)
+
+Added twelve laws as `candidate`, `approval: null`, via `propose.mjs --write`, for six models built from the
+cancer and cell-cooperation claim extraction (delphi_private `claim-sources/cancer-cell-cooperation/`, where
+`models/README.md` describes the models and `lean/` holds the source modules). Each law's module is its
+`lean/registry/proposals/<law_id>/law.lean`; the checker's output is beside it in `result.json`.
+
+- `public-goods-invasion-conditions` `1.0.0` (biological, theorem): In a producer/non-producer public goods game, who invades whom is decided by the first and last increments of the benefit against the cost.
+  Theorem `Delphi.LeanBio.Cancer.PublicGoodsInvasion.invasion_conditions`.
+- `public-goods-threshold-coexistence` `1.0.0` (biological, theorem-from-hypothesis): If neither the first nor the last producer repays its cost but a producer in a mixed group does, the public goods game has a threshold and a stable mix.
+  Theorem `Delphi.LeanBio.Cancer.PublicGoodsCoexistence.threshold_and_coexistence`.
+- `public-goods-cost-benefit-ratio` `1.0.0` (biological, theorem-from-hypothesis): A state variable that scales the benefit or sets the cost of a public good acts only through the cost-to-benefit ratio; past the peak ratio producers are lost at once.
+  Theorem `Delphi.LeanBio.Cancer.PublicGoodsRatio.ratio_controls_outcome`.
+- `public-goods-sharing-range` `1.0.0` (biological, theorem-from-hypothesis): When one producer is enough to make a shared good, a larger sharing group holds a smaller share of producers at equilibrium.
+  Theorem `Delphi.LeanBio.Cancer.PublicGoodsSharingRange.sharing_range_lowers_producer_share`.
+- `public-goods-growth-peak` `1.0.0` (biological, theorem-from-hypothesis): If the last producer adds less to its whole group than it costs, yet a group of producers beats a group of none, the population grows fastest at a mixed producer frequency.
+  Theorem `Delphi.LeanBio.Cancer.PublicGoodsGrowthPeak.growth_peaks_at_mixed_frequency`.
+- `adaptive-therapy-competitive-suppression` `1.0.0` (biological, theorem-from-hypothesis): In a two-population competition map, treatment holidays never let resistant cells get ahead of continuous dosing, because sensitive cells suppress them.
+  Theorem `Delphi.LeanBio.Cancer.AdaptiveSuppression.suppression_and_comparison`.
+- `moran-fixation-probability` `1.0.0` (biological, theorem): In a well-mixed compartment of N cells (Moran process), the fixation probability of mutants of relative fitness r is the unique solution of its recurrence, with the closed form (1 - 1/r^i)/(1 - 1/r^N) and the neutral value i/N.
+  Theorem `Delphi.LeanBio.Cancer.MoranFixation.moran_fixation`.
+- `linear-process-cancels-selection` `1.0.0` (biological, theorem): In a line of N cells fed from one stem position (the linear process), a mutant fixes with probability one if it is in the stem position and is lost with probability one otherwise, whatever its fitness; a randomly placed mutant fixes with probability at most 1/N, strictly below the well-mixed value for any fitness advantage.
+  Theorem `Delphi.LeanBio.Cancer.LinearProcess.linear_process_cancels_selection`.
+- `bistable-vmem-neighbour-normalization` `1.0.0` (biological, theorem-from-hypothesis): Enough coupling to polarized neighbours leaves a bistable cell no depolarized state, and enough mean-field coupling leaves a tissue no mixed state.
+  Theorem `Delphi.LeanBio.Cancer.BistableNormalization.neighbour_normalization_law`.
+- `voltage-memory-public-goods` `1.0.0` (biological, theorem-from-hypothesis): If the cost-to-benefit ratio of a public good rises with membrane voltage, the depolarized memory state of a bistable tissue holds strictly fewer producers than the hyperpolarized one.
+  Theorem `Delphi.LeanBio.Cancer.VoltagePublicGoods.memory_state_orders_producer_share`.
+- `dispersal-commons-two-patch-threshold` `1.0.0` (biological, theorem): In a two-patch commons, a cell that keeps moving outlasts one that stays exactly when the depletion it causes at home exceeds its home surplus.
+  Theorem `Delphi.LeanBio.Cancer.DispersalCommonsTwoPatch.two_patch_threshold`.
+- `dispersal-commons-mean-field-balance` `1.0.0` (biological, theorem): In the dispersal model's resource accounting, time-averaged total consumption equals total renewal minus the change in stock.
+  Theorem `Delphi.LeanBio.Cancer.DispersalCommonsCapacity.mean_field_balance`.
+
+For every one of the twelve the checker reported: compiles with no `sorry`, axioms
+`[propext, Classical.choice, Quot.sound]` only, a non-vacuity witness, and its mutants rejected. None is mapped to
+a constraint, none is accepted, and none has been read by an assessor from a provider other than the builder's
+(all twelve statements and their English were written by one model, Claude). A proof here shows that a statement
+follows from a named model; for several of these laws the model built on it found that the measured systems do
+not satisfy the model's premises. The laws are not yet linked to claims in `docs/claims.json`, because the claim
+project is not yet registered there. Mirrored to `fractastical/leanbio` (branch `feat/cancer-cooperation-laws`).
+Law set `1.8.1` is unchanged.
+
 ## Proposal note (2026-12-02, no law set change)
 
 Extends the NeuroEval computational-neuroscience evaluation rubric (`doi:10.5281/zenodo.20690622`,

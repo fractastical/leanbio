@@ -1,0 +1,51 @@
+{
+  "law_id": "voltage-memory-public-goods",
+  "class": "theorem-from-hypothesis",
+  "label": "If the cost-to-benefit ratio of a public good rises with membrane voltage, the depolarized memory state of a bistable tissue holds strictly fewer producers than the hyperpolarized one",
+  "statement_en": "Take the producer/non-producer public goods game and a tissue whose membrane voltage obeys the cubic bistable drift dV/dt = -g (V - Vh)(V - Vt)(V - Vd) with g > 0 and Vh < Vt < Vd. ASSUME (the named hypothesis, with no measurement behind it) that voltage v multiplies every benefit by a(v) > 0 and sets the cost k(v), and that the cost-to-benefit ratio r(v) = k(v)/a(v) rises strictly with v. Then: (1) the hyperpolarized state Vh and the depolarized state Vd are both rest states of the voltage, and the drift points to Vh from anywhere between Vh and Vt and to Vd from anywhere between Vt and Vd, so a uniform tissue sits in one of two voltage states; (2) if xh is the upper equilibrium producer share at Vh (producers and non-producers equally fit at xh, non-producers fitter above it), every equilibrium share xd <= 1 at Vd is strictly below xh, so the depolarized state holds strictly fewer producers and the two states never share a stable share; (3) if the largest gain from switching lies strictly between r(Vh) and r(Vd), producers are favoured at the peak frequency when hyperpolarized and are less fit at every frequency when depolarized, so flipping the voltage memory flips the game between 'producers can persist' and 'producers are lost'. With the ratio falling in v instead, the order in (2) reverses (theorem memory_state_orders_producer_share_anti). Separately, with no hypothesis: if every cell's sharing group is the whole finite population, a producer earns exactly its cost less than a non-producer for any benefit function (whole_population_group_no_gain), so that limit loses its producers and is not the well-mixed limit. Whether voltage changes the cost or the benefit of producing any growth factor is not established by this or by any source in the extraction.",
+  "lean": {
+    "theorem": "Delphi.LeanBio.Cancer.VoltagePublicGoods.memory_state_orders_producer_share",
+    "witness": "Delphi.LeanBio.Cancer.VoltagePublicGoods.witness"
+  },
+  "hypotheses": [
+    {
+      "name": "Delphi.LeanBio.Cancer.VoltagePublicGoods.VoltageCostCoupling",
+      "statement": "0 < g and Vh < Vt < Vd (the tissue's voltage is bistable); a(v) > 0 for every v; v < w implies k(v)/a(v) < k(w)/a(w). The bistable part is the named hypothesis BistableVmem of law bioelectric-bistable-memory, restated. The monotone dependence of the ratio on voltage is an ASSUMPTION with no measurement behind it: no source in claim-sources/cancer-cell-cooperation reports the cost or the benefit of producing a growth factor as a function of membrane voltage, in either direction. The witness uses the spheroid library's illustrative voltages (-65, -42, -20 mV, g = 2/1035 per mV^2 s), a(v) = 1 and an illustrative linear cost.",
+      "value": "no measured value: a(v) and k(v) are not measured in any source; the voltages are the illustrative values of the anatomical-compiler spheroid library",
+      "unit": "v, Vh, Vt, Vd in mV; g in 1/(mV^2 s); fitness in units of the full benefit; producer share dimensionless",
+      "source": "Game: Archetti M, Ferraro DA, Christofori G (2015) Heterogeneity for IGF-II production maintained by public goods dynamics in neuroendocrine pancreatic cancer. PNAS. doi:10.1073/pnas.1414653112 (PMC4330744; no reuse licence, abstract only in claim-sources/cancer-cell-cooperation as game-2015-igf2-public-goods; model read from the free PMC page, Materials and Methods, 'Public Goods Game'). Voltage model: lean/Delphi/BioelectricMemory.lean (law bioelectric-bistable-memory) and MesmerPrism/anatomical-compiler, branch handoff, commit 50fbfb13eb9a27e01b14547c4613d8ed47e811eb, review/visualisation-tools/spheroid/generate_bistable.py (private repository, values cited, nothing copied). The coupling of the two is a synthesis made in this project (model spheroid-voltage-public-goods), not a published result."
+    }
+  ],
+  "scope": {
+    "taxa": [
+      "any"
+    ],
+    "life_stages": [],
+    "ranges": {
+      "producer_fraction": {
+        "min": 0,
+        "max": 1,
+        "unit": "fraction of cells"
+      }
+    },
+    "basis": "The theorem holds for any game, any positive benefit scale, any cost and any bistable cubic satisfying the hypothesis; no organism, cell line or tumour has been shown to satisfy it. It is a corollary of law public-goods-cost-benefit-ratio (part 4, a higher ratio moves every equilibrium inward) applied to the two rest states of the cubic of law bioelectric-bistable-memory; what it adds is the join, not new mathematics. The binomial sampling of group members in a well-mixed population is a modelling statement, as in public-goods-cost-benefit-ratio. Existence of the equilibria is assumed (premises_satisfiable exhibits one pair). A spatially structured spheroid is outside the theorem and is tested by simulation only (claim-sources/cancer-cell-cooperation/models/spheroid-voltage-public-goods)."
+  },
+  "evidence": {
+    "sources": [
+      "doi:10.1073/pnas.1414653112",
+      "claim-sources/cancer-cell-cooperation/models/spheroid-voltage-public-goods/model.md"
+    ],
+    "observations": [],
+    "leanbio": {
+      "note": "Proposed by the builder of model spheroid-voltage-public-goods (claim-sources/cancer-cell-cooperation/models/spheroid-voltage-public-goods). Not grounded through OpenResearch (role A2). Not assessed by another provider (role A9): the Lean statement and this English statement were written by the same agent. Dry run of propose.mjs only; not registered."
+    }
+  },
+  "sources": [
+    "doi:10.1073/pnas.1414653112"
+  ],
+  "origin": {
+    "by_role": "agent:cancer-cell-cooperation-model-builder",
+    "kind": "agent"
+  },
+  "kind": "biological"
+}
