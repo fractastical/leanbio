@@ -12,7 +12,7 @@
 [![](https://img.shields.io/badge/License-Apache_2.0-darkgreen)](LICENSE)
 
 [![](https://img.shields.io/badge/Lean-v4.35.0-blue)](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
-[![](https://img.shields.io/badge/Law_set-1.6.0-blue)](lean/registry/lawsets/current.json)
+[![](https://img.shields.io/badge/Law_set-1.8.1-blue)](lean/registry/lawsets/current.json)
 [![build](https://github.com/fractastical/leanbio/actions/workflows/build.yml/badge.svg)](https://github.com/fractastical/leanbio/actions/workflows/build.yml)
 [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/fractastical/leanbio)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/fractastical/leanbio)
@@ -128,10 +128,14 @@ personal identifier. `node lean/registry/release.mjs <semver> "<note>"` cuts a n
 
 ## Status
 
-Law set 1.6.0: 64 laws (36 accepted, 16 candidate, 7 proposed, 3 contested, 2 retired) across
-scaling, flight, physiology, population genetics, cell geometry, crystallography and pattern formation.
+Law set 1.8.1 pins 59 laws (36 accepted, 10 candidate, 7 proposed, 3 contested, 3 retired at release).
+The registry (`lean/registry/laws/`) holds 82 law files in total (36 accepted, 34 candidate, 6 proposed,
+3 contested, 3 retired) — the 59 pinned laws plus 23 unpinned `candidate` laws awaiting a law-set release
+(and 2 pinned laws updated on disk since 1.8.1) — across allometry, bioelectricity, biomechanics,
+morphogenesis, physiology, population genetics, relational biology, structural biology and meta.
 The current list, with the claims, data tests and images each law is joined to, is at
-[delphibio.org/laws](https://delphibio.org/laws/).
+[delphibio.org/laws](https://delphibio.org/laws/), and API documentation is at
+[fractastical.github.io/leanbio](https://fractastical.github.io/leanbio/).
 
 `lean/ThompsonLaws/` (12 modules: cell packing, spirals, Murray's law, hollow tubes, hygromorph mechanics,
 magnitude) and `lean/DarwinLaws/` (4) are the theorem sets attached to *On Growth and Form* and *On the Origin
