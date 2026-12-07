@@ -7,6 +7,7 @@
 ## Candidate laws of biology, machine-checked in Lean 4
 
 [![](https://img.shields.io/badge/The-Laws-darkgreen)](https://delphibio.org/laws/)
+[![](https://img.shields.io/badge/Blog-Introducing_LeanBio-darkgreen)](https://delphibio.org/blog/introducing-leanbio.html)
 [![](https://img.shields.io/badge/Delphi-delphibio.org-darkgreen)](https://delphibio.org)
 [![](https://img.shields.io/badge/How_To-Contribute-darkgreen)](CONTRIBUTING.md)
 [![](https://img.shields.io/badge/License-Apache_2.0-darkgreen)](LICENSE)
@@ -66,7 +67,7 @@ One file per law, pinned to a module path and a statement hash. Laws move `propo
 </tr>
 </table>
 
-A proof here shows that a statement follows from a named model; whether organisms satisfy the model is an empirical question, answered elsewhere by data tests. LeanBio follows [Physlib](https://github.com/leanprover-community/physlib)'s conventions and shares its toolchain and Mathlib pin (`v4.35.0`), so a result can move between the two without a port. The laws, joined to the claims, data tests and images, are at [delphibio.org/laws](https://delphibio.org/laws/).
+A proof here shows that a statement follows from a named model; whether organisms satisfy the model is an empirical question, answered elsewhere by data tests. LeanBio follows [Physlib](https://github.com/leanprover-community/physlib)'s conventions and shares its toolchain and Mathlib pin (`v4.35.0`), so a result can move between the two without a port. For the motivation and an overview of the library, read the [announcement post](https://delphibio.org/blog/introducing-leanbio.html); the laws, joined to the claims, data tests and images, are at [delphibio.org/laws](https://delphibio.org/laws/).
 
 ## What is in it
 
