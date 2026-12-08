@@ -1,0 +1,180 @@
+{
+  "schema": "leanbio.proof-of-render-receipt/0.1.0",
+  "generated_at": "2026-12-08T12:27:53.988Z",
+  "picture": {
+    "what": "Logarithmic spiral r = e^(k*theta) with whorl ratio 3 (Thompson's figure for the Nautilus), as a bright band on a dark ground",
+    "file": "out/nautilus-spiral-256.ppm",
+    "format": "binary PPM (P6), 8-bit RGB, rows from the top",
+    "sha256": "76fd8be0d7a6d0f3ea1419d9406861db5756e8dec81c4ad0f68dbe7c14a709b5",
+    "bytes": 196623,
+    "width": 256,
+    "height": 256,
+    "square": "[-3, 3]^2, one sample at each pixel centre",
+    "pixels": 65536,
+    "certified_grey": 65536,
+    "not_certified_red": 0,
+    "neither_grey_nor_red": 0
+  },
+  "produced_by": {
+    "command": "lake env lean --run Main.lean 256 3 out/nautilus-spiral-256.ppm",
+    "executor": "Lean interpreter (no C compiler, no Float)",
+    "seconds_measured": 872
+  },
+  "claim": {
+    "statement": "Each pixel of the file is either pure red, or a grey level v such that the defined picture, shade nautilusK, at the pixel's sample point is within 3/512 of (v + 1/2)/256. The defined picture never exceeds 1, and away from the pole it equals 1 exactly on LeanBio's logSpiral 1 k, where k has whorl ratio exactly 3.",
+    "theorems": {
+      "pixel_half": [
+        "ProofOfRender.Spiral.render_correct",
+        "ProofOfRender.Spiral.approx_pixel",
+        "ProofOfRender.Spiral.pixel_error",
+        "ProofOfRender.Spiral.body_getElem?"
+      ],
+      "leanbio_half": [
+        "ProofOfRender.Spiral.shade_eq_one_iff",
+        "ProofOfRender.Spiral.shade_le_one",
+        "ProofOfRender.Spiral.align_eq_one_iff",
+        "ProofOfRender.Spiral.whorlRatio_nautilusK"
+      ]
+    },
+    "not_established": [
+      "That this file is the value of ProofOfRender.Spiral.ppm: that rests on running the program, which the kernel does not check.",
+      "Anything between sample points: each pixel is one point, not an average over its area.",
+      "That a Nautilus shell follows this curve (claim thompson1917-ch11-10 is empirical).",
+      "A single theorem joining the two halves: they share the definitions in ProofOfRender.Shade but cannot be imported into one Lean environment.",
+      "The PNG copy."
+    ]
+  },
+  "axioms": {
+    "pixel_half": {
+      "command": "lake env lean AuditCorrect.lean",
+      "exit_code": 0,
+      "entries": [
+        {
+          "theorem": "ProofOfRender.Spiral.approx_pixel",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.pixel_error",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.body_getElem?",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.render_correct",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "standard_axioms_only": true
+    },
+    "leanbio_half": {
+      "command": "lake env lean AuditSpiral.lean",
+      "exit_code": 0,
+      "entries": [
+        {
+          "theorem": "ProofOfRender.Spiral.align_le_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.align_eq_one_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.neg_one_le_align",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.shade_le_one",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.shade_eq_one_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.shade_logSpiral",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "ProofOfRender.Spiral.whorlRatio_nautilusK",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "standard_axioms_only": true
+    }
+  },
+  "independent_float_check": {
+    "kind": "corroboration, not proof: every grey pixel recomputed in double precision by this script",
+    "pixels_compared": 65536,
+    "bound": "3/512",
+    "max_abs_deviation": 0.0039062333710407904,
+    "violations": 0
+  },
+  "versions": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "interval": "2562d37bb6a763245cc1db1862ad7a6b00af8638",
+    "quantize_copied_from": "girving/ray-render@9979eff532eed6eec997445810894c6d6338fbb5 Render/Color.lean",
+    "leanbio_commit": "c921e72920143c59813031c1336de59d43c05e30"
+  },
+  "sources_sha256": {
+    "ProofOfRender/Shade.lean": "f2f9aea0c515c376eaf7dafdef2483fbf8c89c1523aa2d4425a04ee99d4aa467",
+    "ProofOfRender/Spiral.lean": "2e9ca19bff35abb06c86ef51b20030b84945b66d9050ba0c817b24cf074b72f4",
+    "ProofOfRender/Quantize.lean": "d48f7525854d108240af9a6e3e61280f696cb82cd1f322a0ebfd827e17d17433",
+    "ProofOfRender/SpiralRender.lean": "c4b166d6cc5519d94a0c57e26bb34924e65de6b2ee93e3319431c3be8421dab3",
+    "ProofOfRender/SpiralCorrect.lean": "de279f0d04680f6db6d67088ed216ca7aff6f596727d2291af191437bfd91db4",
+    "Main.lean": "bfc60cc125dde9bfa552910d41f4e86fe9cdf8a202f6d9fab5dbd4f5d45e38f0",
+    "lakefile.toml": "ba28c9888eccf37b6d6254d3edcb41505e9b75b29491ae90a24cea174485f329",
+    "lake-manifest.json": "b72861b7d3ada5456622b811f6c96b0fa2c0024a13fcaf1e30fd75e3dcc72a66"
+  },
+  "png_copy": {
+    "file": "out/nautilus-spiral-256.png",
+    "sha256": "a7687556d2bb1c76f3c441843691e43d150c33c6d6020d9ef3b9f694224eea96",
+    "note": "for viewing only; not covered by the theorems"
+  }
+}

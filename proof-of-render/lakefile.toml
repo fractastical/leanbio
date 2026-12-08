@@ -1,0 +1,18 @@
+name = "proofofrender"
+reservoir = false
+version = "0.1.0"
+# Share the parent project's packages so Mathlib is neither downloaded nor rebuilt (as docbuild/ does).
+packagesDir = "../.lake/packages"
+
+[[require]]
+name = "leanbio"
+path = ".."
+
+# Verified interval arithmetic over software floats. Same Mathlib commit as LeanBio (56a00585, v4.35.0).
+[[require]]
+name = "interval"
+git = "https://github.com/girving/interval"
+rev = "2562d37bb6a763245cc1db1862ad7a6b00af8638"
+
+[[lean_lib]]
+name = "ProofOfRender"
