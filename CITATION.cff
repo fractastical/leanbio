@@ -8,7 +8,7 @@ authors:
 title: "LeanBio: Lean 4 library of candidate laws of biology"
 version: "0.1.0"
 date-released: 2026-12-06
-url: "https://delphibio.org/leanbio/"
+url: "https://delphibio.org/blog/introducing-leanbio.html"
 repository-code: "https://github.com/fractastical/leanbio"
 license: Apache-2.0
 abstract: "An open Apache 2.0 Lean 4 library formalizing candidate laws of biology and elimination certificates across allometry, bioelectricity, biomechanics, ecology, morphogenesis, physiology, population genetics, relational biology, and structural biology, built on Mathlib and Physlib conventions."

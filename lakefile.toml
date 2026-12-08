@@ -1,7 +1,7 @@
 name = "leanbio"
 version = "0.1.0"
 description = "Lean for biology: candidate laws of biology, machine-checked in Lean 4 (Apache 2.0; Mathlib and Physlib conventions)."
-homepage = "https://delphibio.org/leanbio/"
+homepage = "https://delphibio.org/blog/introducing-leanbio.html"
 license = "Apache-2.0"
 readmeFile = "README.md"
 reservoir = true

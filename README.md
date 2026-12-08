@@ -7,7 +7,6 @@
 ## Candidate laws of biology, machine-checked in Lean 4
 
 [![](https://img.shields.io/badge/The-Laws-darkgreen)](https://delphibio.org/laws/)
-[![](https://img.shields.io/badge/Hub-delphibio.org%2Fleanbio-darkgreen)](https://delphibio.org/leanbio/)
 [![](https://img.shields.io/badge/API-doc--gen4-darkgreen)](https://fractastical.github.io/leanbio/)
 [![](https://img.shields.io/badge/Blog-Introducing_LeanBio-darkgreen)](https://delphibio.org/blog/introducing-leanbio.html)
 [![](https://img.shields.io/badge/Delphi-delphibio.org-darkgreen)](https://delphibio.org)
