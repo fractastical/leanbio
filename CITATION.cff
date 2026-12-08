@@ -1,11 +1,26 @@
 cff-version: 1.2.0
-message: "If you use this library, please cite it as below."
+message: "If you use LeanBio, please cite it as below."
 authors:
 - family-names: "Dietz"
   given-names: "Joel"
 - family-names: "Shenoy"
   given-names: "Amit"
-title: "LeanBio: candidate laws of biology, machine-checked in Lean 4"
-date-released: 2026-11-09
-url: "https://github.com/fractastical/leanbio"
+title: "LeanBio: Lean 4 library of candidate laws of biology"
+version: "0.1.0"
+date-released: 2026-12-06
+url: "https://delphibio.org/leanbio/"
+repository-code: "https://github.com/fractastical/leanbio"
 license: Apache-2.0
+abstract: "An open Apache 2.0 Lean 4 library formalizing candidate laws of biology and elimination certificates across allometry, bioelectricity, biomechanics, ecology, morphogenesis, physiology, population genetics, relational biology, and structural biology, built on Mathlib and Physlib conventions."
+keywords:
+- Lean 4
+- LeanBio
+- mathematical biology
+- formal verification
+- computational biology
+- bioelectricity
+- biomechanics
+- morphogenesis
+- population genetics
+- Mathlib
+- Physlib

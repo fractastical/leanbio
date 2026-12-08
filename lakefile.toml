@@ -1,5 +1,25 @@
 name = "leanbio"
 version = "0.1.0"
+description = "Lean for biology: candidate laws of biology, machine-checked in Lean 4 (Apache 2.0; Mathlib and Physlib conventions)."
+homepage = "https://delphibio.org/leanbio/"
+license = "Apache-2.0"
+readmeFile = "README.md"
+reservoir = true
+keywords = [
+  "biology",
+  "leanbio",
+  "mathematical-biology",
+  "formal-verification",
+  "bioelectricity",
+  "biomechanics",
+  "morphogenesis",
+  "population-genetics",
+  "allometry",
+  "computational-biology",
+  "systems-biology",
+  "physlib",
+  "mathlib",
+]
 defaultTargets = ["LeanBio", "Delphi", "ThompsonLaws", "DarwinLaws"]
 
 # Same toolchain and Mathlib pin as Physlib (leanprover-community/physlib), so results can move
