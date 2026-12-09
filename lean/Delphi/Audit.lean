@@ -18,6 +18,8 @@ import Delphi.Constraints
 import Delphi.BioelectricMemory
 import Delphi.PassiveRCNetwork
 import Delphi.LeakyIntegrateFire
+import Delphi.RigidBodyKinematics
+import Delphi.CoulombContact
 
 #print axioms Delphi.NeutralChain.fixedBy_tendsto
 #print axioms Delphi.NeutralChain.fixedBy_sub_le
@@ -126,3 +128,14 @@ import Delphi.LeakyIntegrateFire
 #print axioms Delphi.LeakyIntegrateFire.LIFNeuron.refractory_entropy_rate_le
 #print axioms Delphi.LeakyIntegrateFire.LIFNeuron.spike_capacity_rules_out
 #print axioms Delphi.LeakyIntegrateFire.lifNeuron_nonvacuous
+#print axioms Delphi.RigidBodyKinematics.rigid_body_kinematics_law
+#print axioms Delphi.RigidBodyKinematics.FreeFallBody.energy_conserved
+#print axioms Delphi.RigidBodyKinematics.FreeFallBody.height_le_apex
+#print axioms Delphi.RigidBodyKinematics.FreeFallBody.ballistic_energy_rules_out
+#print axioms Delphi.RigidBodyKinematics.FreeFallBody.ballistic_apex_rules_out
+#print axioms Delphi.RigidBodyKinematics.freeFallBody_nonvacuous
+#print axioms Delphi.CoulombContact.coulomb_contact_law
+#print axioms Delphi.CoulombContact.InclinedCoulombBlock.stick_iff_tan_le_mu
+#print axioms Delphi.CoulombContact.InclinedCoulombBlock.coulomb_cone_rules_out
+#print axioms Delphi.CoulombContact.InclinedCoulombBlock.incline_stick_rules_out
+#print axioms Delphi.CoulombContact.inclinedCoulombBlock_nonvacuous

@@ -1,0 +1,250 @@
+{
+  "law_id": "coulomb-ground-contact",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.CoulombContact.coulomb_contact_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Delphi.CoulombContact.inclinedCoulombBlock_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.CoulombContact.coulomb_contact_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.CoulombContact.inclinedCoulombBlock_nonvacuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.CoulombContact.inclinedCoulombBlock_nonvacuous",
+      "statement": "theorem inclinedCoulombBlock_nonvacuous : Nonempty InclinedCoulombBlock",
+      "via": "names the declaration"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "quantities": [
+        "areaExponent",
+        "eta",
+        "finRatio",
+        "gc_cosTheta",
+        "gc_gravity_mps2",
+        "gc_mass_kg",
+        "gc_mu",
+        "gc_sinTheta",
+        "massExponent",
+        "o2Delivery",
+        "oxycaloric",
+        "uptakeInAir",
+        "wingLoadingExponent"
+      ],
+      "outcome": "jointly consistent (witness constructed)",
+      "witness": [
+        "joint_0",
+        "joint_1"
+      ],
+      "contradicts": [],
+      "file_sha256": "6cba0bde82e0a6372fcd731914d0fa84d9b05ce5d901f4fff4b60f1f80bcd489",
+      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:180:59: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:180:70: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:180:59: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:180:70: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:167: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:178: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:238: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:249: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:307: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:318: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-coulomb-ground-contact-47596-mxg0tnyn/Joint.lean:182:377: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g"
+    },
+    "bridge": {
+      "ok": true,
+      "forward": true,
+      "backward": true
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 1839,
+          "line": 44,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1861,
+          "line": 45,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1886,
+          "line": 46,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1902,
+          "line": 47,
+          "from": "≤",
+          "to": ">",
+          "rejected": true
+        },
+        {
+          "at": 1924,
+          "line": 48,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1973,
+          "line": 49,
+          "from": "=",
+          "to": "≠",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "coulomb-ground-contact",
+    "version": "1.0.0",
+    "kind": "physical",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "Dry Coulomb ground contact: positive normal reaction, static stick threshold tan θ ≤ μ, and sliding acceleration bound",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/Delphi/CoulombContact.lean",
+      "theorem": "Delphi.CoulombContact.coulomb_contact_law",
+      "structure": "Delphi.CoulombContact.InclinedCoulombBlock",
+      "commit": "253f76fcd7972f39ad787388fd3bfe84bbd2241a",
+      "statement_sha256": "d3180c2712257efd493075a1879d52d70baf15464933720cc17279e7cc81e2c2",
+      "content_hash": "1d4115e1337f8e5760eecc44c17d1d1dfbd2a14f23628512cbe8e78f96273a33"
+    },
+    "statement_en": "For a rigid block of mass m > 0 on a planar surface inclined with direction cosines sin θ ≥ 0, cos θ > 0, sin^2 θ + cos^2 θ = 1 under uniform gravity g > 0 and dry Coulomb friction coefficient μ > 0 (named hypothesis InclinedCoulombBlock): (1) equilibrium normal reaction Fn = m g cos θ is strictly positive; (2) static dry-Coulomb stick (m g sin θ ≤ μ Fn) holds if and only if tan θ = sin θ / cos θ ≤ μ (GC2); (3) any contact state violating |Ft| ≤ μ Fn rules out dry Coulomb stick/contact (GC1); (4) above the friction angle (tan θ > μ), downslope sliding acceleration a = g(sin θ - μ cos θ) is strictly positive and strictly less than the frictionless acceleration g sin θ.",
+    "hypotheses": [
+      {
+        "name": "Delphi.CoulombContact.InclinedCoulombBlock",
+        "statement": "Rigid body of mass m > 0 resting or sliding on a planar inclined surface with isotropic dry Coulomb friction μ > 0 under uniform gravity g > 0.",
+        "unit": "kg; m/s^2; 1",
+        "source": "Stewart (2000) SIAM Review 42(1):3-39, doi:10.1137/S0036144599360110; Todorov, Erez & Tassa (2012) IEEE/RSJ IROS, doi:10.1109/IROS.2012.6386109 (both verified via Crossref 2026-12-09)."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "gc_mass_kg": {
+          "min": 1e-7,
+          "max": 10000,
+          "unit": "kg"
+        },
+        "gc_mu": {
+          "min": 0.0001,
+          "max": 5,
+          "unit": "1"
+        }
+      },
+      "basis": "Planar isotropic dry Coulomb contact without wet/capillary adhesion, claw interlocking, viscoelastic pad hysteresis, or impact restitution."
+    },
+    "shared_scope": {
+      "atoms": [
+        "0 < q.gc_mass_kg",
+        "0 < q.gc_gravity_mps2",
+        "0 < q.gc_mu",
+        "0 ≤ q.gc_sinTheta",
+        "0 < q.gc_cosTheta",
+        "q.gc_sinTheta ^ 2 + q.gc_cosTheta ^ 2 = 1"
+      ],
+      "quantities": {
+        "gc_mass_kg": {
+          "unit": "kg",
+          "description": "contacting rigid body mass"
+        },
+        "gc_gravity_mps2": {
+          "unit": "m/s^2",
+          "description": "uniform gravitational acceleration"
+        },
+        "gc_mu": {
+          "unit": "1",
+          "description": "dry Coulomb friction coefficient"
+        },
+        "gc_sinTheta": {
+          "unit": "1",
+          "description": "sine of plane inclination angle"
+        },
+        "gc_cosTheta": {
+          "unit": "1",
+          "description": "cosine of plane inclination angle"
+        }
+      },
+      "bridge": "coulomb-ground-contact: bridge_fwd/bridge_bwd (generated by propose.mjs)",
+      "witness_values": {
+        "gc_mass_kg": "1",
+        "gc_gravity_mps2": "9.81",
+        "gc_mu": "0.5",
+        "gc_sinTheta": "0.6",
+        "gc_cosTheta": "0.8"
+      }
+    },
+    "evidence": {
+      "sources": [
+        "doi:10.1137/S0036144599360110",
+        "doi:10.1109/IROS.2012.6386109"
+      ],
+      "observations": [
+        "Checked against pinned upstream MuJoCo 3.3.7 elliptic-cone Newton contact controls (horizontal rest, 20 deg static stick, 35 deg kinetic slide, per-step Coulomb cone inequality) in studio/artifacts/solvers/ground-contact-receipt.json."
+      ],
+      "note": "A machine-checked proof of dry Coulomb contact bounds from InclinedCoulombBlock; does not model biological wet adhesion or tarsal claw interlocking."
+    },
+    "sources": [
+      "doi:10.1137/S0036144599360110",
+      "doi:10.1109/IROS.2012.6386109"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.CoulombContact.inclinedCoulombBlock_nonvacuous",
+      "statement": "theorem inclinedCoulombBlock_nonvacuous : Nonempty InclinedCoulombBlock",
+      "file": "lean/Delphi/CoulombContact.lean"
+    },
+    "constraints": [
+      "GC1",
+      "GC2"
+    ],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cursor-session",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-09",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "1d4115e1337f8e5760eecc44c17d1d1dfbd2a14f23628512cbe8e78f96273a33"
+  },
+  "checked_at": "2026-12-09T11:05:58.639Z"
+}
