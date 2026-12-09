@@ -77,7 +77,6 @@ A proof here shows that a statement follows from a named model; whether organism
 | `lean/LeanBio/` | canonical entrypoints and domain modules organized by **biological type** (`Allometry`, `Bioelectricity`, `Biomechanics`, `Ecology`, `Morphogenesis`, `Physiology`, `PopulationGenetics`, `StructuralBiology`, `RelationalBiology`, `Meta`), after Physlib |
 | `lean/Delphi/` | registry-pinned Lean modules (`lean_ref.module` is hashed in law sets), re-exported by biological domain under `lean/LeanBio/` |
 | `lean/Delphi/Certificates/` | elimination certificates: theorems of the form `*_rules_out` that show a design violates a law under stated parameters |
-| `lean/DarwinLaws/`, `lean/ThompsonLaws/` | deprecated source-named compatibility shims re-exporting modules moved into `lean/LeanBio/<Domain>/` |
 | `lean/registry/` | the law registry: one JSON file per law, pinned to a module path and a statement hash, tagged by `domain`, with a lifecycle (`proposed → candidate → accepted → contested → retired`) and versioned law sets. Nothing is ever deleted; laws are retired, never removed. See [lean/registry/README.md](lean/registry/README.md) |
 | `lean/laws.json`, `lean/constraints.json`, `lean/empirical.json` | the pre-registry law list, the engineering constraints each law backs, and the empirical observations the registry was bootstrapped from |
 | `lean/morphology-grounding.json` | the anatomy terms (Uberon) the theorems are grounded on |
@@ -150,10 +149,11 @@ The current list, with the claims, data tests and images each law is joined to, 
 [delphibio.org/laws](https://delphibio.org/laws/), and API documentation is at
 [fractastical.github.io/leanbio](https://fractastical.github.io/leanbio/).
 
-`lean/ThompsonLaws/` (12 modules: cell packing, spirals, Murray's law, hollow tubes, hygromorph mechanics,
-magnitude) and `lean/DarwinLaws/` (4) are the theorem sets attached to *On Growth and Form* and *On the Origin
-of Species* in Delphi, moved here 2026-11-12 with their namespaces. Not yet moved: `WolframLaws` (three modules
-that do not compile and prove no claim) and the `Patterns` generators. Five of the laws are physics (Boyle, Fick, Bragg, the crystallographic restriction,
+The theorem modules originally attached to *On Growth and Form* (12 modules: cell packing, spirals, Murray's law,
+hollow tubes, hygromorph mechanics, magnitude) and *On the Origin of Species* (4 modules) now live by biological
+domain under `lean/LeanBio/` (with compatibility re-exports under `lean/ThompsonLaws/` and `lean/DarwinLaws/` for
+older per-claim links). Not yet moved: `WolframLaws` (three modules that do not compile and prove no claim) and the
+`Patterns` generators. Five of the laws are physics (Boyle, Fick, Bragg, the crystallographic restriction,
 Plateau's rules). Checked against Physlib `31a3730` on 10 November 2026: Physlib has none of them,
 so LeanBio still states them. Boyle is the nearest miss. Physlib proves `P V = n R T` and notes that
 Boyle follows, without proving it, while LeanBio takes `P V` constant as a hypothesis of the
