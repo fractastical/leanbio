@@ -2,22 +2,22 @@
  "about": "Snapshot of the fields scripts/law-links/build.mjs uses from two public Delphi files. Written by `node scripts/law-links/build.mjs --refresh`; do not edit. `laws` is from the law graph; `claims` (label, data-test runs, dataset names) is from the data embedded in the claim graph page, for the claims the law graph joins to a law or a law file here declares.",
  "law_graph": {
   "url": "https://delphibio.org/laws/graph.json",
-  "retrieved_at": "2026-12-01T22:32:28Z",
-  "last_modified": "Tue, 01 Dec 2026 22:31:40 GMT",
-  "bytes": 554265,
-  "sha256": "d32508a8f052a9a894261df0773a5b1443ba56fc6c00726673663a1dde466d3d",
+  "retrieved_at": "2026-12-09T16:28:08Z",
+  "last_modified": "Wed, 09 Dec 2026 12:53:16 GMT",
+  "bytes": 661778,
+  "sha256": "a61d151b6ef2f20f66daefb2cee3045e50b2e4a524f8a2512a78bbed86be9ec8",
   "lawset": "1.8.1",
-  "source_fingerprint": "sha256:54d3166bb70fb288274bbec430b5639ad524258616db1909b7fe30b1653480ab",
-  "laws": 78
+  "source_fingerprint": "sha256:74e961712a08c40042083eb0f2b1a60a42ea2f9672343f31d2a6e7fee96d9732",
+  "laws": 84
  },
  "claim_page": {
   "url": "https://delphibio.org/claim-graph.html",
-  "retrieved_at": "2026-12-01T22:32:28Z",
+  "retrieved_at": "2026-12-09T16:28:08Z",
   "available": true,
-  "last_modified": "Tue, 01 Dec 2026 22:31:40 GMT",
-  "bytes": 19434616,
-  "sha256": "257350716ef938d10d6cb4251947fde6a274767089747b74e1355d2c9d496e09",
-  "built": "2026-12-01 19:51",
+  "last_modified": "Wed, 09 Dec 2026 12:53:16 GMT",
+  "bytes": 19534221,
+  "sha256": "a18c1f98d34afd64b2ce382bcb5a7bae96a845bd919e82dd9597f08951328455",
+  "built": "2026-12-08 12:02",
   "claims_on_page": 4691
  },
  "laws": [
@@ -457,7 +457,36 @@
    "version": "1.0.0",
    "status": "candidate",
    "label": "Bistable Vmem pattern memory: threshold barrier and cut-invariant gap-junction network",
-   "claims": [],
+   "claims": [
+    {
+     "id": "levin-2016-allen-whitepaper-08",
+     "label": "Voltage-gated channels and gap junctions form circuits distinct from GRNs",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "levin-2016-allen-whitepaper-12",
+     "label": "Brief bioelectric perturbation permanently rewrites planaria to regenerate two heads",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "levin-2022-tame-15",
+     "label": "Two-headed planarian state persists through further cutting despite wild-type genome",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "levin-2022-tame-21",
+     "label": "Voltage-sensitive channels and gap junctions form rewritable dynamical memories",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    }
+   ],
    "tests": [],
    "taxa": [
     {
@@ -524,6 +553,20 @@
      "data_kind": "physical"
     }
    ],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "coulomb-ground-contact",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Dry Coulomb ground contact: positive normal reaction, static stick threshold tan θ ≤ μ, and sliding acceleration bound",
+   "claims": [],
+   "tests": [],
    "taxa": [
     {
      "name": "any",
@@ -1305,6 +1348,49 @@
    ]
   },
   {
+   "law_id": "lif-spiking-state-bounds",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "LIF spiking neuron: subthreshold trapping, refractory rate ceiling, and spike-train capacity",
+   "claims": [
+    {
+     "id": "hodgkin1952-01",
+     "label": "Each ionic current is a driving force times a conductance",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "hodgkin1952-04",
+     "label": "The equations reproduce the action potential and its propagation velocity",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "levin-2022-tame-25",
+     "label": "Developmental bioelectricity preceded and gave rise to nervous systems",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    },
+    {
+     "id": "levin-2023-glue-06",
+     "label": "Neural bioelectric machinery was an evolutionary pivot from navigating morphospace",
+     "via": "declared",
+     "status": "untested",
+     "proof": null
+    }
+   ],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
    "law_id": "maynardsmith-hawk-dove",
    "version": "1.1.0",
    "status": "candidate",
@@ -1383,6 +1469,20 @@
    "version": "1.0.0",
    "status": "retired",
    "label": "Thompson's muscle-power premise P = f p M (retired)",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "passive-rc-network",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Passive RC gap-junction network: voltage envelope, topology-invariant spatial mean decay, and uncoupled rest invariance",
    "claims": [],
    "tests": [],
    "taxa": [
@@ -1708,6 +1808,20 @@
    ]
   },
   {
+   "law_id": "rigid-body-kinematics",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Rigid-body ballistic kinematics: mechanical energy conservation, apex ceiling, and positive flight range",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
    "law_id": "rosen-replication-condition",
    "version": "1.0.0",
    "status": "candidate",
@@ -1759,6 +1873,34 @@
    "taxa": [
     {
      "name": "any",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "sena-electrotropism-history-dependence",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Root electrotropism depends on field history: no current-field-only or step-size-only response model fits",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Arabidopsis thaliana",
+     "resolved": false
+    }
+   ]
+  },
+  {
+   "law_id": "sena-regeneration-field-interior-optimum",
+   "version": "1.0.0",
+   "status": "candidate",
+   "label": "Field-enhanced root regeneration is not monotone in field strength, so its optimum lies strictly inside (0, 5) V/cm",
+   "claims": [],
+   "tests": [],
+   "taxa": [
+    {
+     "name": "Arabidopsis thaliana",
      "resolved": false
     }
    ]
@@ -2190,6 +2332,14 @@
     }
    ]
   },
+  "hodgkin1952-01": {
+   "label": "Each ionic current is a driving force times a conductance",
+   "runs": []
+  },
+  "hodgkin1952-04": {
+   "label": "The equations reproduce the action potential and its propagation velocity",
+   "runs": []
+  },
   "hygromorph-bilayer-curvature": {
    "label": "Bilayer curvature from differential swelling (Timoshenko)",
    "runs": [
@@ -2253,6 +2403,30 @@
   },
   "kimura-substitution-rate": {
    "label": "Neutral substitution rate equals the mutation rate",
+   "runs": []
+  },
+  "levin-2016-allen-whitepaper-08": {
+   "label": "Voltage-gated channels and gap junctions form circuits distinct from GRNs",
+   "runs": []
+  },
+  "levin-2016-allen-whitepaper-12": {
+   "label": "Brief bioelectric perturbation permanently rewrites planaria to regenerate two heads",
+   "runs": []
+  },
+  "levin-2022-tame-15": {
+   "label": "Two-headed planarian state persists through further cutting despite wild-type genome",
+   "runs": []
+  },
+  "levin-2022-tame-21": {
+   "label": "Voltage-sensitive channels and gap junctions form rewritable dynamical memories",
+   "runs": []
+  },
+  "levin-2022-tame-25": {
+   "label": "Developmental bioelectricity preceded and gave rise to nervous systems",
+   "runs": []
+  },
+  "levin-2023-glue-06": {
+   "label": "Neural bioelectric machinery was an evolutionary pivot from navigating morphospace",
    "runs": []
   },
   "maynardsmith-hawk-dove": {

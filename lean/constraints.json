@@ -4222,6 +4222,240 @@
     "reached": 0
    },
    "whyNoCandidate": "no enumerated candidate commits spike-train bin width, firing rate, and information rate"
+  },
+  {
+   "id": "RB1",
+   "status": "verified",
+   "lemma": "Delphi.RigidBodyKinematics.FreeFallBody.ballistic_energy_rules_out",
+   "law": "Delphi.RigidBodyKinematics.rigid_body_kinematics_law",
+   "module": "lean/Delphi/RigidBodyKinematics.lean",
+   "property": "whether a drag-free ballistic trajectory conserves translational mechanical energy",
+   "relation": "1/2 m (vx^2 + vz^2) + m g z = 1/2 m (vx0^2 + vz0^2) + m g z0",
+   "symbols": {
+    "m": "rb_mass_kg",
+    "g": "rb_gravity_mps2",
+    "vx0": "rb_initVx_mps",
+    "vz0": "rb_initVz_mps",
+    "z0": "rb_initHeight_m"
+   },
+   "requires": [
+    "rb_mass_kg",
+    "rb_gravity_mps2",
+    "rb_initVx_mps",
+    "rb_initVz_mps",
+    "rb_initHeight_m"
+   ],
+   "appliesWhen": [
+    "drag_free_uniform_gravity_ballistic"
+   ],
+   "rule": "eliminated when reported mechanical energy E(vx, vz, z) differs from initial mechanical energy E0",
+   "canEliminate": "a rigid-body motion trajectory violating energy conservation under conservative uniform gravity",
+   "kernelCheckable": true,
+   "label": "Ballistic mechanical energy conservation under uniform gravity",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Under FreeFallBody, E(vx0, vzAt t, heightAt t) = E(vx0, vz0, z0) identically for all t; any state with E != E0 rules out the conservative ballistic trajectory."
+    ],
+    "assumed": [
+     "Uniform vertical gravity, zero aerodynamic drag, no external impulse or impact."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "free rigid body under uniform gravity g > 0 with m > 0 and zero drag"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits ballistic trajectory samples"
+  },
+  {
+   "id": "RB2",
+   "status": "verified",
+   "lemma": "Delphi.RigidBodyKinematics.FreeFallBody.ballistic_apex_rules_out",
+   "law": "Delphi.RigidBodyKinematics.rigid_body_kinematics_law",
+   "module": "lean/Delphi/RigidBodyKinematics.lean",
+   "property": "whether a ballistic jump or throw exceeds the energy-limited apex height z0 + vz0^2 / (2 g)",
+   "relation": "z(t) <= z0 + vz0^2 / (2 g)",
+   "symbols": {
+    "g": "rb_gravity_mps2",
+    "vz0": "rb_initVz_mps",
+    "z0": "rb_initHeight_m"
+   },
+   "requires": [
+    "rb_gravity_mps2",
+    "rb_initVz_mps",
+    "rb_initHeight_m"
+   ],
+   "appliesWhen": [
+    "drag_free_uniform_gravity_ballistic"
+   ],
+   "rule": "eliminated when claimed height z strictly exceeds z0 + vz0^2 / (2 g)",
+   "canEliminate": "a ballistic jump claim asserting higher apex height than launch vertical velocity permits under gravity g",
+   "kernelCheckable": true,
+   "label": "Ballistic apex height ceiling z0 + vz0^2 / (2 g)",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Under FreeFallBody, heightAt t <= apexHeight for all t, attained at t* = vz0 / g; any z > apexHeight rules out the ballistic trajectory."
+    ],
+    "assumed": [
+     "Uniform vertical gravity, no mid-flight thrust or lift."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "free rigid body launched vertically at vz0 > 0 under uniform gravity g > 0"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits ballistic apex height"
+  },
+  {
+   "id": "GC1",
+   "status": "verified",
+   "lemma": "Delphi.CoulombContact.InclinedCoulombBlock.coulomb_cone_rules_out",
+   "law": "Delphi.CoulombContact.coulomb_contact_law",
+   "module": "lean/Delphi/CoulombContact.lean",
+   "property": "whether a reported planar contact reaction violates the dry Coulomb friction cone |Ft| <= mu * Fn",
+   "relation": "|Ft| <= mu * Fn with Fn = m g cos theta",
+   "symbols": {
+    "m": "gc_mass_kg",
+    "g": "gc_gravity_mps2",
+    "mu": "gc_mu",
+    "cosTheta": "gc_cosTheta"
+   },
+   "requires": [
+    "gc_mass_kg",
+    "gc_gravity_mps2",
+    "gc_mu",
+    "gc_cosTheta"
+   ],
+   "appliesWhen": [
+    "planar_dry_coulomb_contact"
+   ],
+   "rule": "eliminated when Fn = m g cos theta and |Ft| > mu * Fn",
+   "canEliminate": "a dry-contact reaction claiming tangential traction above mu * Fn without adhesion or interlocking",
+   "kernelCheckable": true,
+   "label": "Dry Coulomb friction cone bound |Ft| <= mu * Fn",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Under InclinedCoulombBlock, Fn = m g cos theta > 0 and any |Ft| > mu * Fn rules out |Ft| <= maxStaticFriction."
+    ],
+    "assumed": [
+     "Planar isotropic dry Coulomb friction with no capillary adhesion or mechanical claw interlocking."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "rigid body on a planar surface with isotropic dry friction mu > 0"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits dry contact tangential and normal reactions"
+  },
+  {
+   "id": "GC2",
+   "status": "verified",
+   "lemma": "Delphi.CoulombContact.InclinedCoulombBlock.incline_stick_rules_out",
+   "law": "Delphi.CoulombContact.coulomb_contact_law",
+   "module": "lean/Delphi/CoulombContact.lean",
+   "property": "whether a rigid body can remain statically stuck on an incline steeper than arctan(mu)",
+   "relation": "m g sin theta <= mu m g cos theta <-> tan theta <= mu",
+   "symbols": {
+    "mu": "gc_mu",
+    "sinTheta": "gc_sinTheta",
+    "cosTheta": "gc_cosTheta"
+   },
+   "requires": [
+    "gc_mu",
+    "gc_sinTheta",
+    "gc_cosTheta"
+   ],
+   "appliesWhen": [
+    "planar_dry_coulomb_contact"
+   ],
+   "rule": "eliminated when tan theta = sin theta / cos theta > mu",
+   "canEliminate": "a dry static-perching claim on a slope steeper than the friction angle arctan(mu)",
+   "kernelCheckable": true,
+   "label": "Inclined-plane dry static stick threshold tan theta <= mu",
+   "lawAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "lemmaAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+   ],
+   "empirical": null,
+   "proofScope": {
+    "kernelChecked": [
+     "Under InclinedCoulombBlock, downslopeWeight <= maxStaticFriction iff sinTheta / cosTheta <= mu; tan theta > mu rules out static stick."
+    ],
+    "assumed": [
+     "Planar isotropic dry Coulomb friction without adhesive footpads or claws."
+    ]
+   },
+   "faithfulness": "not assessed",
+   "verdicts": [],
+   "assumptionsText": [
+    "rigid body on an inclined plane with sin theta >= 0, cos theta > 0, and dry friction mu > 0"
+   ],
+   "openProblemRulings": {
+    "eliminated": 0,
+    "consistent": 0,
+    "cannotRule": 0,
+    "reached": 0
+   },
+   "whyNoCandidate": "no enumerated candidate commits incline angle and dry friction coefficient"
   }
  ]
 }

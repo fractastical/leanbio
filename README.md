@@ -142,8 +142,8 @@ personal identifier. `node lean/registry/release.mjs <semver> "<note>"` cuts a n
 ## Status
 
 Law set 1.8.1 pins 59 laws (36 accepted, 10 candidate, 7 proposed, 3 contested, 3 retired at release).
-The registry (`lean/registry/laws/`) holds 82 law files in total (36 accepted, 34 candidate, 6 proposed,
-3 contested, 3 retired) — the 59 pinned laws plus 23 unpinned `candidate` laws awaiting a law-set release
+The registry (`lean/registry/laws/`) holds 84 law files in total (36 accepted, 36 candidate, 6 proposed,
+3 contested, 3 retired) — the 59 pinned laws plus 25 unpinned `candidate` laws awaiting a law-set release
 (and 2 pinned laws updated on disk since 1.8.1) — across allometry, bioelectricity, biomechanics,
 morphogenesis, physiology, population genetics, relational biology, structural biology and meta.
 The current list, with the claims, data tests and images each law is joined to, is at

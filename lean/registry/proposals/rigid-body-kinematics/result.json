@@ -1,0 +1,233 @@
+{
+  "law_id": "rigid-body-kinematics",
+  "status": "candidate",
+  "lawset": "1.8.1",
+  "steps": {
+    "forbidden": {
+      "ok": true,
+      "found": []
+    },
+    "build": {
+      "ok": true,
+      "output": "'Delphi.RigidBodyKinematics.rigid_body_kinematics_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Delphi.RigidBodyKinematics.freeFallBody_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "axioms": {
+      "ok": true,
+      "printed": {
+        "Delphi.RigidBodyKinematics.rigid_body_kinematics_law": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Delphi.RigidBodyKinematics.freeFallBody_nonvacuous": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "witness": {
+      "ok": true,
+      "name": "Delphi.RigidBodyKinematics.freeFallBody_nonvacuous",
+      "statement": "theorem freeFallBody_nonvacuous : Nonempty FreeFallBody",
+      "via": "names the declaration"
+    },
+    "joint": {
+      "ok": true,
+      "lawset": "1.8.1",
+      "peers": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "quantities": [
+        "areaExponent",
+        "eta",
+        "finRatio",
+        "massExponent",
+        "o2Delivery",
+        "oxycaloric",
+        "rb_gravity_mps2",
+        "rb_initVx_mps",
+        "rb_initVz_mps",
+        "rb_mass_kg",
+        "uptakeInAir",
+        "wingLoadingExponent"
+      ],
+      "outcome": "jointly consistent (witness constructed)",
+      "witness": [
+        "joint_0",
+        "joint_1"
+      ],
+      "contradicts": [],
+      "file_sha256": "fe362d986c270786d8d9d90f3c40e8b88880e471fd4bf186089b8b2b043c915d",
+      "output": "/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:200:51: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:200:62: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:200:51: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:200:62: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:195: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:206: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:266: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:277: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:335: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:346: warning: Unused tactic linter: `(norm_num at *; linarith)` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000gn/T/delphi-registry/propose-rigid-body-kinematics-47579-mxg0tnbe/Joint.lean:202:404: warning: Unused tactic linter: `linarith` does nothing.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n/var/folders/by/1507l5kx2hzfgpxp6g0dk0tm0000g"
+    },
+    "bridge": {
+      "ok": true,
+      "forward": true,
+      "backward": true
+    },
+    "mutants": {
+      "ok": true,
+      "results": [
+        {
+          "at": 1769,
+          "line": 45,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1791,
+          "line": 46,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1816,
+          "line": 47,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        },
+        {
+          "at": 1839,
+          "line": 48,
+          "from": "<",
+          "to": "≥",
+          "rejected": true
+        }
+      ]
+    }
+  },
+  "reasons": [],
+  "law": {
+    "law_id": "rigid-body-kinematics",
+    "version": "1.0.0",
+    "kind": "physical",
+    "class": "theorem-from-hypothesis",
+    "status": "candidate",
+    "label": "Rigid-body ballistic kinematics: mechanical energy conservation, apex ceiling, and positive flight range",
+    "level": null,
+    "lean_ref": {
+      "module": "lean/Delphi/RigidBodyKinematics.lean",
+      "theorem": "Delphi.RigidBodyKinematics.rigid_body_kinematics_law",
+      "structure": "Delphi.RigidBodyKinematics.FreeFallBody",
+      "commit": "253f76fcd7972f39ad787388fd3bfe84bbd2241a",
+      "statement_sha256": "5450e387f6a82ccc9a22844eda361b0d0c12e74ffbfa5a5d3636c58cc7038c9f",
+      "content_hash": "cbc9053edbe02051992d180ee5f88e4ca796fea67f3ab271c8df749706cbbfce"
+    },
+    "statement_en": "For a free rigid body of positive mass m > 0 launched under uniform vertical gravity g > 0 from height z0 with positive horizontal and upward initial velocities vx0 > 0, vz0 > 0 (named hypothesis FreeFallBody): (1) translational mechanical energy E(t) = 1/2 m (vx0^2 + vz(t)^2) + m g z(t) is conserved identically for all t (RB1); (2) trajectory height never exceeds the ballistic apex H = z0 + vz0^2 / (2 g) (RB2), attains H exactly at t* = vz0 / g, and returns to z0 at flight time T = 2 vz0 / g; (3) level-ground ballistic range R = 2 vx0 vz0 / g is strictly positive.",
+    "hypotheses": [
+      {
+        "name": "Delphi.RigidBodyKinematics.FreeFallBody",
+        "statement": "Free rigid body of mass m > 0 under uniform vertical gravity g > 0 with zero aerodynamic drag and positive horizontal and upward initial launch velocity components.",
+        "unit": "kg; m/s^2; m; m/s",
+        "source": "Bennet-Clark (1975) J. Exp. Biol. 63(1):53-83, doi:10.1242/jeb.63.1.53; Todorov, Erez & Tassa (2012) IEEE/RSJ IROS, doi:10.1109/IROS.2012.6386109 (both verified via Crossref 2026-12-09)."
+      }
+    ],
+    "scope": {
+      "taxa": [
+        "any"
+      ],
+      "life_stages": [],
+      "ranges": {
+        "rb_mass_kg": {
+          "min": 1e-7,
+          "max": 10000,
+          "unit": "kg"
+        },
+        "rb_gravity_mps2": {
+          "min": 0.1,
+          "max": 30,
+          "unit": "m/s^2"
+        }
+      },
+      "basis": "Conservative uniform-gravity ballistic point-center-of-mass kinematics (drag-free). Excludes aerodynamic drag, buoyancy, Magnus lift, Coriolis forces, and ground impact."
+    },
+    "shared_scope": {
+      "atoms": [
+        "0 < q.rb_mass_kg",
+        "0 < q.rb_gravity_mps2",
+        "0 < q.rb_initVx_mps",
+        "0 < q.rb_initVz_mps"
+      ],
+      "quantities": {
+        "rb_mass_kg": {
+          "unit": "kg",
+          "description": "rigid body mass"
+        },
+        "rb_gravity_mps2": {
+          "unit": "m/s^2",
+          "description": "uniform downward gravitational acceleration"
+        },
+        "rb_initHeight_m": {
+          "unit": "m",
+          "description": "initial launch height above reference plane"
+        },
+        "rb_initVx_mps": {
+          "unit": "m/s",
+          "description": "initial horizontal launch speed"
+        },
+        "rb_initVz_mps": {
+          "unit": "m/s",
+          "description": "initial upward launch speed"
+        }
+      },
+      "bridge": "rigid-body-kinematics: bridge_fwd/bridge_bwd (generated by propose.mjs)",
+      "witness_values": {
+        "rb_mass_kg": "0.001",
+        "rb_gravity_mps2": "9.81",
+        "rb_initHeight_m": "0",
+        "rb_initVx_mps": "2",
+        "rb_initVz_mps": "2"
+      }
+    },
+    "evidence": {
+      "sources": [
+        "doi:10.1242/jeb.63.1.53",
+        "doi:10.1109/IROS.2012.6386109"
+      ],
+      "observations": [
+        "Checked against pinned upstream MuJoCo 3.3.7 6-DOF rigid-body controls (sphere free-fall in air, 1 g locust-scale ballistic launch, viscous-fluid Riccati drag, torque-free rotational invariants) in studio/artifacts/solvers/motion-rigid-body-receipt.json."
+      ],
+      "note": "A machine-checked proof of conservative ballistic invariants from FreeFallBody; does not establish drag-free flight for any real organism."
+    },
+    "sources": [
+      "doi:10.1242/jeb.63.1.53",
+      "doi:10.1109/IROS.2012.6386109"
+    ],
+    "non_vacuity_witness": {
+      "lean": "Delphi.RigidBodyKinematics.freeFallBody_nonvacuous",
+      "statement": "theorem freeFallBody_nonvacuous : Nonempty FreeFallBody",
+      "file": "lean/Delphi/RigidBodyKinematics.lean"
+    },
+    "constraints": [
+      "RB1",
+      "RB2"
+    ],
+    "introduced_in": null,
+    "supersedes": null,
+    "superseded_by": null,
+    "retired_reason": null,
+    "contested_with": [],
+    "approval": null,
+    "origin": {
+      "by_role": "agent:cursor-session",
+      "kind": "agent"
+    },
+    "history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-09",
+        "change": "propose.mjs against lawset 1.8.1: candidate"
+      }
+    ],
+    "content_hash": "cbc9053edbe02051992d180ee5f88e4ca796fea67f3ab271c8df749706cbbfce"
+  },
+  "checked_at": "2026-12-09T11:05:58.867Z"
+}
