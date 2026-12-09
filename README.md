@@ -150,10 +150,9 @@ The current list, with the claims, data tests and images each law is joined to, 
 [fractastical.github.io/leanbio](https://fractastical.github.io/leanbio/).
 
 The theorem modules originally attached to *On Growth and Form* (12 modules: cell packing, spirals, Murray's law,
-hollow tubes, hygromorph mechanics, magnitude) and *On the Origin of Species* (4 modules) now live by biological
-domain under `lean/LeanBio/` (with compatibility re-exports under `lean/ThompsonLaws/` and `lean/DarwinLaws/` for
-older per-claim links). Not yet moved: `WolframLaws` (three modules that do not compile and prove no claim) and the
-`Patterns` generators. Five of the laws are physics (Boyle, Fick, Bragg, the crystallographic restriction,
+hollow tubes, hygromorph mechanics, magnitude) and *On the Origin of Species* (4 modules) live by biological domain
+under `lean/LeanBio/` (with compatibility re-exports under `lean/ThompsonLaws/` and `lean/DarwinLaws/` for older
+per-claim links). Five of the laws are physics (Boyle, Fick, Bragg, the crystallographic restriction,
 Plateau's rules). Checked against Physlib `31a3730` on 10 November 2026: Physlib has none of them,
 so LeanBio still states them. Boyle is the nearest miss. Physlib proves `P V = n R T` and notes that
 Boyle follows, without proving it, while LeanBio takes `P V` constant as a hypothesis of the
