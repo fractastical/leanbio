@@ -157,6 +157,8 @@ swim-bladder theorem rather than proving it. The search and the per-law result a
 [docs/physlib-overlap.md](docs/physlib-overlap.md). When Physlib ships one of the five, LeanBio
 should depend on it instead of restating it.
 
+For related Lean biology projects (FormalGen, LeanGenetics, Viridis Canon, K-Lean, Ptyche), our working paper with Tobias Kuhn, and the broader bibliography, see [fractastical/delphi `FURTHER_READING.md`](https://github.com/fractastical/delphi/blob/main/FURTHER_READING.md).
+
 ## License
 
 Apache 2.0, as Mathlib and Physlib. See [LICENSE](LICENSE). Contributions, including AI-assisted
