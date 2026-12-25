@@ -8,6 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkReplay } from './check-replay.mjs';
+import { check } from './bioelectric-check.mjs';
 
 function makeSyntheticFixedReplay({ mutate = null } = {}) {
   const Cm = 1e-11, gleak = 2e-11, Eleak = -70, Vstart = -38;
@@ -147,4 +148,57 @@ test('bistable extension decodes voltageQ and evaluates BM3 across same-side, mi
   const bad = await checkReplay(base, { toleranceMv: 0.002 });
   assert.equal(bad.bistable.same_side_bm3_all_hold, false);
   assert.equal(bad.bistable.runs[0].cases.full.BM3.computed_verdict, 'violated');
+
+  // Issue #33 regression: threshold equal to depolarized equilibrium violates BistableVmem (V_hyper < V_thresh < V_depol)
+  const badThresh = structuredClone(base);
+  badThresh.bistable.thresholdMv = -20;
+  const invalid = await checkReplay(badThresh, { toleranceMv: 0.002 });
+  const invalidRow = invalid.bistable.runs[0].cases.full.BM3;
+  assert.equal(invalidRow.computed_verdict, 'cannot-evaluate');
+  assert.equal(invalidRow.verdict, 'not-in-lawset');
+  assert.equal(invalidRow.scope_in_range, false);
+  assert.match(invalidRow.scope_reason, /V_hyper < V_thresh < V_depol/);
+  assert.equal(invalid.bistable.same_side_bm3_all_hold, null);
+  assert.equal(invalid.bistable.mixed_runs_outside_one_basin, null);
+
+  const missingLow = structuredClone(base);
+  missingLow.bistable.lowMv = undefined;
+  await assert.rejects(checkReplay(missingLow, { toleranceMv: 0.002 }), /lowMv/);
+});
+
+test('BM3 requires finite strictly ordered equilibria (V_hyper < V_thresh < V_depol)', () => {
+  const bm = (patch = {}) => check({
+    V_hyper_mV: -65, V_thresh_mV: -42, V_depol_mV: -20,
+    tissue_vmem_min_mV: -60, tissue_vmem_max_mV: -45, vmem_after_cut_mV: -50,
+    ...patch,
+  }).find(r => r.id === 'BM3');
+
+  for (const t of [-66, -65, -20, -19]) {
+    const r = bm({ V_thresh_mV: t });
+    assert.equal(r.computed_verdict, 'cannot-evaluate');
+    assert.equal(r.verdict, 'not-in-lawset');
+    assert.equal(r.scope_check.in_scope, false);
+    assert.match(r.scope_check.reason, /V_hyper < V_thresh < V_depol/);
+  }
+  for (const k of ['V_hyper', 'V_thresh', 'V_depol']) {
+    for (const v of [undefined, null, NaN, Infinity, '-42']) {
+      const r = bm({ [k + '_mV']: v, vmem_after_cut_mV: -40 });
+      assert.equal(r.computed_verdict, 'cannot-evaluate');
+      assert.equal(r.scope_check.in_scope, false);
+      assert.ok(r.missing_inputs.includes(k));
+    }
+  }
+  const above = { tissue_vmem_min_mV: -40, tissue_vmem_max_mV: -30 };
+  assert.equal(bm({ ...above, vmem_after_cut_mV: -39 }).computed_verdict, 'holds');
+  assert.equal(bm({ ...above, vmem_after_cut_mV: -42 }).computed_verdict, 'violated');
+  assert.equal(bm({ vmem_after_cut_mV: -42 }).computed_verdict, 'violated');
+  assert.equal(bm({ tissue_vmem_max_mV: -42 }).computed_verdict, 'cannot-evaluate');
+});
+
+test('passive threshold scans without V_hyper/V_depol return cannot-evaluate and out-of-scope', async () => {
+  const r = await checkReplay(makeSyntheticFixedReplay(), { vThreshList: [-35] });
+  const row = r.traces[0].constraints.BM3[0];
+  assert.equal(row.computed_verdict, 'cannot-evaluate');
+  assert.equal(row.scope_in_range, false);
+  assert.deepEqual(row.missing_inputs, ['V_hyper', 'V_depol']);
 });

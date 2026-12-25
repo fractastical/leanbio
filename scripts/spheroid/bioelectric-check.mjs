@@ -242,15 +242,25 @@ export function check(spec = {}) {
       checkRange(Vh, -100, -40, 'V_hyper'),
       checkRange(Vd, -40, 20, 'V_depol'),
     ].filter(Boolean);
-    const bmScope = { in_scope: bmRangeIssues.length === 0, reason: bmRangeIssues.length ? bmRangeIssues.join('; ') : null };
     const miss = [];
+    if (Vh === null) miss.push('V_hyper');
     if (Vt === null) miss.push('V_thresh');
+    if (Vd === null) miss.push('V_depol');
     if (lo === null) miss.push('tissue_vmem_min_mV');
     if (hi === null) miss.push('tissue_vmem_max_mV');
     if (after === null) miss.push('vmem_after_cut_mV');
+    const order = 'V_hyper < V_thresh < V_depol';
+    const hasLevels = Vh !== null && Vt !== null && Vd !== null;
+    const badOrder = hasLevels && !(Vh < Vt && Vt < Vd);
+    const missingLevels = [Vh === null && 'V_hyper', Vt === null && 'V_thresh', Vd === null && 'V_depol'].filter(Boolean);
+    if (missingLevels.length) bmRangeIssues.push('missing or non-finite: ' + missingLevels.join(', '));
+    else if (badOrder) bmRangeIssues.push(order);
+    const bmScope = { in_scope: bmRangeIssues.length === 0, reason: bmRangeIssues.length ? bmRangeIssues.join('; ') : null };
     const srcs = [BIOELECTRIC_SOURCES.cervera2015, BIOELECTRIC_SOURCES.oviedo2010];
     if (miss.length) {
-      rows.push(makeRow('BM3', 'cannot-evaluate', {}, miss, 'the lowest and highest cell potential in the fragment at the time of the cut or blockade are design inputs', null, srcs, bmScope));
+      rows.push(makeRow('BM3', 'cannot-evaluate', {}, miss, 'BM3 needs three finite equilibria (V_hyper, V_thresh, V_depol) and finite initial/later cell potentials', null, srcs, bmScope));
+    } else if (badOrder) {
+      rows.push(makeRow('BM3', 'cannot-evaluate', { V_hyper: Vh, V_thresh: Vt, V_depol: Vd }, [order], `BistableVmem requires strict ordering ${order}`, null, srcs, bmScope));
     } else if (lo > hi) {
       rows.push(makeRow('BM3', 'cannot-evaluate', { tissue_vmem_min_mV: lo, tissue_vmem_max_mV: hi }, ['tissue_vmem_min_mV <= tissue_vmem_max_mV'], null, null, [BIOELECTRIC_SOURCES.cervera2015], bmScope));
     } else if (lo <= Vt && Vt <= hi) {

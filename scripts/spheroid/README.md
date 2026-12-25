@@ -7,7 +7,7 @@ bistable-extended `physicell-spheroid-replay.json` exported from `OPEN-BISTABLE.
 - **`RC1`** (`Delphi.PassiveRC.PassiveRCNetwork.envelope_exit_rules_out`): passive RC voltage envelope invariance.
 - **`RC2`** (`Delphi.PassiveRC.PassiveRCNetwork.mean_decay_mismatch_rules_out`): topology-invariant spatial mean decay at `tau = C_m / g_leak`.
 - **`RC3`** (`Delphi.PassiveRC.PassiveRCNetwork.uncoupled_spread_rules_out`): uncoupled rest invariance (`G_ij = 0`).
-- **`BM3`** (`Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out`): one-basin cut invariance on `bistable.runs[]` at `bistable.thresholdMv` (and on passive traces only for explicitly passed `--v-thresh`).
+- **`BM3`** (`Delphi.BioelectricMemory.GapJunctionNetwork.cut_basin_exit_rules_out`): one-basin cut invariance on `bistable.runs[]` requiring finite strictly ordered equilibria (`lowMv < thresholdMv < highMv`). Passive `--v-thresh` rows lack `V_hyper`/`V_depol` and report `cannot-evaluate` (`scope_in_range: false`).
 
 ## Usage
 

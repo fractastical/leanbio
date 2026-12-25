@@ -386,6 +386,9 @@ export async function checkReplay(replay, opts = {}) {
   let bistableSection = null;
   if (replay.bistable && Array.isArray(replay.bistable.runs)) {
     const b = replay.bistable;
+    if (!Number.isFinite(b.lowMv) || !Number.isFinite(b.precisionMv) || b.precisionMv <= 0) {
+      throw new Error('bistable.voltageQ decoding requires finite lowMv and positive finite precisionMv');
+    }
     const times = replay.timeSeconds;
     const nCells = replay.cells?.length;
     const hasBM3 = !!(bmChecker && bmChecker.META && bmChecker.META.BM3);
@@ -448,13 +451,18 @@ export async function checkReplay(replay, opts = {}) {
     });
 
     const sameSideRuns = runResults.filter(r => r.kind === 'same-side');
-    const sameSideBm3AllHold = hasBM3 && sameSideRuns.length > 0
-      ? sameSideRuns.every(r => Object.values(r.cases).every(c => c.BM3.computed_verdict === 'holds'))
-      : null;
     const mixedRuns = runResults.filter(r => r.kind !== 'same-side');
-    const mixedAllOutsideOneBasin = hasBM3 && mixedRuns.length > 0
-      ? mixedRuns.every(r => Object.values(r.cases).every(c => c.BM3.computed_verdict === 'cannot-evaluate'))
-      : null;
+    const summarizeBistable = (runs, predicate) => {
+      if (!hasBM3 || runs.length === 0 || runs.some(r => Object.keys(r.cases).length === 0)) return null;
+      const cases = runs.flatMap(r => Object.values(r.cases));
+      if (cases.some(c => c.BM3.scope_in_range !== true)) return null;
+      return cases.every(predicate);
+    };
+    const sameSideBm3AllHold = summarizeBistable(sameSideRuns, c => c.BM3.computed_verdict === 'holds');
+    const mixedAllOutsideOneBasin = summarizeBistable(
+      mixedRuns,
+      c => c.BM3.computed_verdict === 'cannot-evaluate' && c.initial_min_mV <= b.thresholdMv && b.thresholdMv <= c.initial_max_mV,
+    );
 
     bistableSection = {
       schema: b.schema || null,
